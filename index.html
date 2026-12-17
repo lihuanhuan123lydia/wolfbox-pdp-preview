@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="cmp">
+<html lang="zh-CN" data-theme="cmp" data-style="a">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WOLFBOX · 四款产品详情页模板预览</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@500&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Barlow+Condensed:wght@500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@500&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Barlow+Condensed:wght@500;600;700&family=Oswald:wght@500;600;700&family=Archivo:wght@600;700;800&family=Anton&family=Sora:wght@600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.loli.net/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@500&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Barlow+Condensed:wght@500;600;700&family=Oswald:wght@500;600;700&family=Archivo:wght@600;700;800&family=Anton&family=Sora:wght@600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ============ tokens ============ */
 :root{
@@ -15,6 +16,7 @@
   --mono:'IBM Plex Mono',ui-monospace,monospace;
   --maxw:1460px; --gutter:26px;
   --linew:1px;
+  --hl:var(--accent);
 }
 html[data-theme="cam"]{
   --bg:#05080F; --bg-soft:#080D16; --surface:#0C121D; --surface2:#121A28; --surface3:#182233;
@@ -47,6 +49,39 @@ html[data-theme="cmp"]{
   --radius:6px; --radius-sm:4px; --stage-bg:#1D1A14;
   --display:'Oswald','Inter',sans-serif;
   --shadow:0 18px 46px rgba(0,0,0,.5);
+}
+/* ===== style B : 每个品类的第二套 UI 方向 ===== */
+html[data-theme="cmp"][data-style="b"]{
+  --bg:#F5F5F3; --bg-soft:#EDEDE9; --surface:#FFFFFF; --surface2:#F1F1ED; --surface3:#E6E6E1;
+  --text:#131310; --muted:#6B6B61; --line:rgba(19,19,16,.15);
+  --accent:#131310; --accent2:#A8F000; --accent-ink:#F5F5F3; --hl:#5C5C52;
+  --radius:0px; --radius-sm:0px; --stage-bg:#EDEDE9;
+  --display:'Archivo','Inter',sans-serif;
+  --shadow:none;
+}
+html[data-theme="light"][data-style="b"]{
+  --bg:#18110A; --bg-soft:#1F1710; --surface:#241B12; --surface2:#2D2218; --surface3:#392B1F;
+  --text:#F7EBDC; --muted:#B29B82; --line:rgba(247,235,220,.16);
+  --accent:#E9A93C; --accent2:#C0562B; --accent-ink:#1A1008; --hl:#E9A93C;
+  --radius:0px; --radius-sm:0px; --stage-bg:#241B12;
+  --display:'Anton','Oswald',sans-serif;
+  --shadow:none;
+}
+html[data-theme="cam"][data-style="b"]{
+  --bg:#F1F5FA; --bg-soft:#E8EEF6; --surface:#FFFFFF; --surface2:#EFF4FA; --surface3:#E2EAF4;
+  --text:#0C1626; --muted:#5B6C86; --line:rgba(12,22,38,.14);
+  --accent:#1D4ED8; --accent2:#0EA5E9; --accent-ink:#FFFFFF; --hl:#1D4ED8;
+  --radius:0px; --radius-sm:0px; --stage-bg:#E8EEF6;
+  --display:'Sora','Inter',sans-serif;
+  --shadow:none;
+}
+html[data-theme="steps"][data-style="b"]{
+  --bg:#F8F6F2; --bg-soft:#F1EEE8; --surface:#FFFFFF; --surface2:#F3F0EA; --surface3:#E9E4DB;
+  --text:#1A1A18; --muted:#777269; --line:rgba(26,26,24,.14);
+  --accent:#1A1A18; --accent2:#8C6A3F; --accent-ink:#F8F6F2; --hl:#8C6A3F;
+  --radius:0px; --radius-sm:0px; --stage-bg:#EFEBE4;
+  --display:'Manrope','Inter',sans-serif;
+  --shadow:none;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -109,19 +144,74 @@ a{color:inherit}
 .sidecol::-webkit-scrollbar-thumb{background:var(--surface3);border-radius:99px}
 .sidecol::-webkit-scrollbar-track{background:transparent}
 
+/* ===== style B : per-theme background textures ===== */
+html[data-theme="cmp"][data-style="b"] body::after{background-image:linear-gradient(rgba(19,19,16,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(19,19,16,.055) 1px,transparent 1px);background-size:56px 56px;opacity:.7}
+html[data-theme="light"][data-style="b"] body::after{background-image:radial-gradient(circle at 22% 0%,rgba(233,169,60,.20),transparent 46%);opacity:.7}
+html[data-theme="cam"][data-style="b"] body::after{background-image:linear-gradient(rgba(29,78,216,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(29,78,216,.075) 1px,transparent 1px);background-size:48px 48px;opacity:.8}
+html[data-theme="steps"][data-style="b"] body::after{background-image:repeating-linear-gradient(135deg,rgba(140,106,63,.11) 0 1px,transparent 1px 16px);opacity:.7}
+
+/* ===== style B : editorial / minimal UI language ===== */
+html[data-style="b"] .maincol{counter-reset:sec}
+html[data-style="b"] .sec{counter-increment:sec}
+html[data-style="b"] .kicker::before{width:auto;height:auto;background:none;content:counter(sec,decimal-leading-zero);
+  font:500 11px/1 var(--mono);color:var(--hl);letter-spacing:.1em}
+html[data-style="b"] .card{box-shadow:none;border:1px solid var(--line);background:var(--surface)}
+html[data-style="b"] .card::before{height:2px;background:var(--accent2)}
+html[data-style="b"] .feat{background:transparent;border:1px solid var(--line);padding:0;overflow:visible}
+html[data-style="b"] .feat .f-img{border-radius:0;margin-bottom:13px;background:var(--surface2)}
+html[data-style="b"] .ov-media{border-radius:0;border:1px solid var(--line)}
+html[data-style="b"] .tbl-wrap{background:transparent;border:1px solid var(--line);border-radius:0;padding:0 16px}
+html[data-style="b"] .faq-item{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;margin-bottom:0}
+html[data-style="b"] .faq-q .plus{border-radius:0;background:transparent;border:1px solid var(--line);font-size:13px}
+html[data-style="b"] .rev{background:transparent;border:1px solid var(--line);border-radius:0;padding:18px}
+html[data-style="b"] .box-panel{background:transparent;border:1px solid var(--line);border-radius:0}
+html[data-style="b"] .bundle{background:transparent;border:1px solid var(--line);border-radius:0}
+html[data-style="b"] .btn{border-radius:0;text-transform:uppercase;letter-spacing:.09em;font-size:13px;padding:13px 20px}
+html[data-style="b"] .cta .btn{padding:15px 20px;font-size:13px}
+html[data-style="b"] .chip{border-radius:0;border:1px solid var(--line)}
+html[data-style="b"] .c-point{background:transparent;border-top:2px solid var(--hl);border-radius:0;padding:12px 0 13px}
+html[data-style="b"] .c-points{grid-template-columns:1fr 1fr;gap:0 28px}
+html[data-style="b"] .c-point b{font-size:15px}
+html[data-style="b"] .stage{border-radius:0;border:1px solid var(--line)}
+html[data-style="b"] .thumb{border-radius:0}
+html[data-style="b"] .thumb.on{box-shadow:none;outline:2px solid var(--hl);outline-offset:-2px}
+html[data-style="b"] .tab{border-radius:0}
+html[data-style="b"] .tab.on{background:transparent;color:var(--text);box-shadow:inset 0 -2px 0 var(--hl)}
+html[data-style="b"] .tab.on b,html[data-style="b"] .tab.on span{color:var(--text)}
+html[data-style="b"] .tab:hover{background:var(--surface2)}
+html[data-style="b"] .sec h2{text-transform:uppercase;letter-spacing:.015em}
+html[data-style="b"] .radio,html[data-style="b"] .filter-box select{border-radius:0}
+html[data-style="b"] .veh-chip{border-radius:0}
+html[data-style="b"] .quicknav,html[data-style="b"] .switchbtn,html[data-style="b"] .sheet-card{border-radius:0}
+html[data-style="b"] .stage-badge,html[data-style="b"] .save-badge{border-radius:0}
+html[data-style="b"] .promo{border-radius:0;background:transparent;border:1px solid var(--accent2)}
+html[data-style="b"] .promo .code{border-radius:0;background:var(--surface2)}
+html[data-style="b"] .tile{border-radius:0}
+html[data-style="b"] .art-big{letter-spacing:-.01em}
+html[data-theme="cmp"][data-style="b"] .art-big{background:none;color:var(--text);font-weight:800;text-transform:uppercase;letter-spacing:-.005em}
+html[data-theme="cmp"][data-style="b"] .art-big::after{content:'';display:block;height:4px;width:96px;margin-top:16px;background:var(--accent2)}
+html[data-theme="light"][data-style="b"] .art-big{font-family:'Anton','Oswald',sans-serif;font-weight:400;font-style:normal;
+  text-transform:uppercase;line-height:.95;color:var(--text);letter-spacing:.004em}
+html[data-theme="light"][data-style="b"] .art-big::after{content:'';display:block;height:3px;width:72px;background:var(--accent);
+  margin-top:16px;border-radius:0}
+html[data-theme="cam"][data-style="b"] .art-big{background:none;color:var(--text);font-weight:700;letter-spacing:-.02em}
+html[data-theme="cam"][data-style="b"] .art-big::after{content:'';display:block;height:3px;width:88px;margin-top:16px;background:var(--accent)}
+html[data-theme="steps"][data-style="b"] .art-big{font-weight:800;text-transform:none;letter-spacing:-.025em;line-height:1}
+html[data-theme="steps"][data-style="b"] .art-big::after{content:'';display:block;height:2px;width:110px;margin-top:16px;background:var(--accent2)}
+
 /* ============ sections ============ */
 .sec{margin:0 0 62px;scroll-margin-top:118px}
 .sec-head{margin-bottom:20px}
 .kicker{display:flex;align-items:center;gap:9px;font:500 11px/1 var(--mono);letter-spacing:.2em;
-  text-transform:uppercase;color:var(--accent);margin-bottom:11px}
-.kicker::before{content:'';width:22px;height:2px;background:var(--accent);display:block}
+  text-transform:uppercase;color:var(--hl);margin-bottom:11px}
+.kicker::before{content:'';width:22px;height:2px;background:var(--hl);display:block}
 .sec h2{font-family:var(--display);font-size:clamp(25px,3vw,36px);line-height:1.08;margin:0;font-weight:700}
 html[data-theme="light"] .sec h2{font-weight:600;letter-spacing:-.01em}
 html[data-theme="steps"] .sec h2,html[data-theme="cmp"] .sec h2{text-transform:uppercase;letter-spacing:.02em}
 .lead{color:var(--muted);max-width:64ch;margin:12px 0 0;font-size:15px;line-height:1.65}
 
-/* gallery */
-.gallery{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:14px}
+/* gallery : 缩略图在大图左侧 */
+.gallery{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;align-items:start}
 .stage{position:relative;border-radius:var(--radius);overflow:hidden;background:var(--stage-bg);aspect-ratio:4/3}
 .stage img{width:100%;height:100%;object-fit:cover}
 .stage-badge{position:absolute;left:14px;bottom:14px;background:color-mix(in srgb,var(--accent) 92%,#000);
@@ -137,7 +227,7 @@ html[data-theme="steps"] .sec h2,html[data-theme="cmp"] .sec h2{text-transform:u
 
 /* art words */
 .art{margin-top:30px;padding:34px 0 4px;position:relative}
-.art-lead{font:500 12px/1 var(--mono);letter-spacing:.3em;text-transform:uppercase;color:var(--accent)}
+.art-lead{font:500 12px/1 var(--mono);letter-spacing:.3em;text-transform:uppercase;color:var(--hl)}
 .art-big{font-family:var(--display);font-weight:700;font-size:clamp(34px,6.2vw,76px);line-height:.96;
   margin:14px 0 0;white-space:pre-line;letter-spacing:-.015em}
 .art-sub{margin-top:14px;color:var(--muted);font-size:15px;letter-spacing:.02em}
@@ -277,7 +367,7 @@ html[data-theme="steps"] .c-title,html[data-theme="cmp"] .c-title{text-transform
 .c-points-label{font:500 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:11px}
 .c-points{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .c-point{background:var(--surface2);border-radius:var(--radius-sm);padding:11px 12px}
-.c-point b{display:block;font-family:var(--display);font-size:16px;font-weight:700;color:var(--accent);line-height:1.15}
+.c-point b{display:block;font-family:var(--display);font-size:16px;font-weight:700;color:var(--hl);line-height:1.15}
 html[data-theme="light"] .c-point b{color:var(--accent);font-weight:600}
 html[data-theme="steps"] .c-point b,html[data-theme="cmp"] .c-point b{text-transform:uppercase}
 .c-point span{display:block;font-size:12.5px;font-weight:600;margin-top:4px}
@@ -330,6 +420,41 @@ html[data-theme="steps"] .c-point b,html[data-theme="cmp"] .c-point b{text-trans
 .bundle-foot{margin-top:12px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:12px}
 .bundle-foot b{color:var(--text);font-size:13px}
 
+/* ============ style switch (A/B) + mobile preview switch ============ */
+.stylebar{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface);flex:0 0 auto}
+.sbtn{border:0;background:transparent;color:var(--muted);padding:9px 15px;cursor:pointer;white-space:nowrap;
+  font:600 12.5px/1 var(--body);transition:.2s;display:flex;align-items:center;gap:7px}
+.sbtn span{font:500 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.sbtn:hover{background:var(--surface2);color:var(--text)}
+.sbtn::before{content:'';width:9px;height:9px;border-radius:50%;background:var(--sdot,var(--accent));flex:0 0 auto}
+.sbtn.on{background:var(--accent);color:var(--accent-ink)}
+.sbtn.on span{color:var(--accent-ink)}
+html[data-style="b"] .stylebar{border-radius:0}
+html[data-style="b"] .sbtn.on{background:transparent;color:var(--text);box-shadow:inset 0 -2px 0 var(--hl)}
+html[data-style="b"] .sbtn.on span{color:var(--hl)}
+
+.switchbtn{position:fixed;right:20px;bottom:22px;z-index:60;display:none;align-items:center;gap:9px;
+  padding:13px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);
+  font:600 14px/1 var(--body);cursor:pointer;box-shadow:0 12px 34px rgba(0,0,0,.28)}
+.switchbtn .ic2{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;position:relative;flex:0 0 auto}
+.switchbtn .ic2::before{content:'';position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;
+  background:currentColor;border-radius:50%}
+
+/* preview sheet (mobile) */
+.pv-group{margin-bottom:18px}
+.pv-gname{font-family:var(--display);font-size:15px;font-weight:700;margin-bottom:8px;display:flex;
+  align-items:center;justify-content:space-between;gap:10px}
+.pv-gname em{font-style:normal;font:500 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.pv-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--surface2);
+  border:1px solid transparent;border-radius:12px;padding:11px 13px;margin-bottom:7px;cursor:pointer;color:var(--text)}
+html[data-style="b"] .pv-item{border-radius:0}
+.pv-item.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--surface2))}
+.pv-dot{width:12px;height:12px;border-radius:50%;flex:0 0 auto}
+.pv-l{flex:1;min-width:0}
+.pv-l b{display:block;font-size:13.5px;font-weight:700;font-family:var(--display)}
+.pv-l i{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:2px}
+.pv-cur{font:600 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+
 /* ============ mobile quick nav ============ */
 .quicknav{position:fixed;left:20px;bottom:22px;z-index:60;display:inline-flex;align-items:center;gap:9px;
   padding:13px 19px;border-radius:999px;border:0;background:var(--accent);color:var(--accent-ink);
@@ -369,19 +494,27 @@ footer.site-foot a{color:var(--accent)}
   .ov-grid,.inst,.contact{grid-template-columns:1fr}
   .themetag{display:none}
 }
+@media (max-width:900px){
+  .stylebar{display:none}
+  .switchbtn{display:inline-flex}
+}
 @media (max-width:640px){
   :root{--gutter:16px}
   .topbar-in{padding:10px var(--gutter);gap:10px}
   .brand{font-size:16px;letter-spacing:.12em}
   .tab b{font-size:12px}
-  .gallery{grid-template-columns:1fr}
-  .thumbs{flex-direction:row;max-height:none;overflow-x:auto}
-  .thumb{width:62px}
-  .quicknav{left:14px;right:14px;bottom:14px;justify-content:center;padding:15px 18px}
+  .tab span{display:none}
+  .gallery{grid-template-columns:58px minmax(0,1fr);gap:10px}
+  .thumbs{max-height:none;overflow:visible;gap:7px}
+  .thumb{width:100%}
+  .quicknav{left:14px;right:auto;bottom:14px;justify-content:flex-start;padding:14px 16px;font-size:13px}
+  .switchbtn{right:14px;bottom:14px;padding:14px 16px;font-size:13px}
   .card{padding:18px}
   .c-points{grid-template-columns:1fr 1fr}
   .price{font-size:27px}
   .contact{padding:22px}
+  .sheet-card{padding:20px 16px 26px}
+  .pv-gname em{display:none}
 }
 </style>
 </head>
@@ -391,6 +524,7 @@ footer.site-foot a{color:var(--accent)}
   <div class="topbar-in">
     <a class="brand" href="#top"><span class="dot"></span>WOLFBOX</a>
     <div class="switcher" id="switcher"></div>
+    <div class="stylebar" id="stylebar"></div>
     <div class="themetag" id="themetag"></div>
   </div>
 </header>
@@ -404,11 +538,21 @@ footer.site-foot a{color:var(--accent)}
 </main>
 
 <footer class="site-foot">
-  模板预览 · 四个品类各自独立视觉方向 · 文案与参数取自 wolfbox.com 实时商品页 ·
+  模板预览 · 四个品类 × 每类两套 UI 风格（共 8 套） · 文案与参数取自 wolfbox.com 实时商品页 ·
   <a href="https://wolfbox.com" target="_blank" rel="noopener">wolfbox.com</a>
 </footer>
 
 <button class="quicknav" id="quicknavBtn"><span class="ic"></span>快速筛选目录</button>
+<button class="switchbtn" id="switchBtn"><span class="ic2"></span>预览切换</button>
+
+<div class="sheet" id="pvSheet" hidden>
+  <div class="sheet-card" style="position:relative">
+    <button class="sheet-close" id="pvClose" aria-label="关闭">×</button>
+    <h4>预览切换</h4>
+    <p>4 个品类 × 2 套 UI 风格，点任意一项即可切换。</p>
+    <div id="pvList"></div>
+  </div>
+</div>
 
 <div class="sheet" id="sheet" hidden>
   <div class="sheet-card" style="position:relative">
@@ -2005,21 +2149,35 @@ const PAYLOAD = {
 };
 
 const META = {
-  cmp:   {zh:'充气泵',   en:'HyperFlow 60D',        style:'越野便利硬核感',       styleEn:'Off-road utility'},
-  light: {zh:'露营灯',   en:'TL2000 Camping Light', style:'露营生活感',           styleEn:'Camp life'},
-  cam:   {zh:'记录仪',   en:'G900 TriPro Bumper',   style:'电子科技感',           styleEn:'Tech electronics'},
-  steps: {zh:'电动踏板', en:'Power Running Boards',  style:'改装科技生活便利感',   styleEn:'Mod-tech convenience'}
+  cmp:   {zh:'充气泵',   en:'HyperFlow 60D',        cat:'越野硬核', styles:{
+            a:{label:'越野硬核工业风', en:'Off-road industrial', dot:'#E2621B'},
+            b:{label:'极简机能黑白风', en:'Minimal utility mono', dot:'#A8F000'}}},
+  light: {zh:'露营灯',   en:'TL2000 Camping Light', cat:'露营生活', styles:{
+            a:{label:'暖调露营生活风', en:'Warm camp life', dot:'#D98E2B'},
+            b:{label:'夜营复古海报风', en:'Night camp poster', dot:'#E9A93C'}}},
+  cam:   {zh:'记录仪',   en:'G900 TriPro Bumper',   cat:'电子科技', styles:{
+            a:{label:'赛博电子霓虹风', en:'Cyber neon', dot:'#22D3EE'},
+            b:{label:'清爽仪表科技风', en:'Clean instrument tech', dot:'#1D4ED8'}}},
+  steps: {zh:'电动踏板', en:'Power Running Boards',  cat:'改装便利', styles:{
+            a:{label:'机能运动橙风', en:'Sport utility orange', dot:'#FF5A1F'},
+            b:{label:'高级简约金属风', en:'Premium minimal metal', dot:'#8C6A3F'}}}
 };
 const ORDER = ['cmp','light','cam','steps'];
+const STYLES = ['a','b'];
 const SEC_LABEL = {
   showcase:'展示视频', overview:'综合卖点', features:'核心卖点', specs:'规格参数',
   fitment:'车型适配', install:'安装指导', contact:'联系我们', faq:'常见问题', reviews:'用户评价'
 };
 
-let cur = ORDER[0];
+let cur = ORDER[0], curStyle = 'a';
 const $ = s => document.querySelector(s);
 const money = n => '$' + Number(n).toFixed(2);
 const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* Shopify CDN 缩图：缩略图/大图各取合适宽度，加载更快 */
+const sz = (src,w) => {
+  if(!src || !/^https:\/\/cdn\.shopify\.com\//.test(src)) return src;
+  return src + (src.indexOf('?')>=0 ? '&' : '?') + 'width=' + w;
+};
 
 /* ---------- helpers ---------- */
 function videoTile(d){
@@ -2072,7 +2230,7 @@ function bundleHTML(d){
   }
   const max = Math.max(...o.items.map(i=>i.price));
   const rows = o.items.map((it,i)=>{
-    const img = imgs[i] ? imgs[i].src : '';
+    const img = imgs[i] ? sz(imgs[i].src,160) : '';
     const save = max - it.price;
     return `<div class="bundle-row">
       ${img?`<img src="${img}" alt="">`:''}
@@ -2088,7 +2246,7 @@ function cardHTML(d){
   const hasOld = d.compareAt && d.compareAt > d.price;
   const range = d.priceRange && d.priceRange[0]!==d.priceRange[1] ? `${money(d.priceRange[0])} – ${money(d.priceRange[1])}` : null;
   return `<div class="card">
-    <div class="c-eyebrow">${esc(META[cur].en)} · ${esc(META[cur].style)}</div>
+    <div class="c-eyebrow">${esc(META[cur].en)} · ${esc(META[cur].styles[curStyle].label)}</div>
     <h1 class="c-title">${esc(d.title)}</h1>
     <p class="c-sub">${esc(d.subtitle)}</p>
     <div class="rating">
@@ -2135,16 +2293,16 @@ function galleryHTML(d){
   const imgs = d.gallery.filter(m=>m.type==='image');
   const main = imgs[0];
   const thumbs = d.gallery.map((m,i)=>{
-    const src = m.type==='image' ? m.src : (m.poster||'');
+    const src = m.type==='image' ? sz(m.src,220) : sz(m.poster||'',220);
     return `<button class="thumb${i===0?' on':''}" data-mi="${i}" title="${esc(m.alt||'')}">
       ${src?`<img src="${src}" alt="${esc(m.alt||'')}" decoding="async">`:''}
       ${m.type!=='image'?'<span class="vdot">▶</span>':''}</button>`;
   }).join('');
   return `<section class="sec" id="gallery">
     <div class="gallery">
-      <div class="stage"><img id="stageImg" src="${main.src}" alt="${esc(main.alt||'')}">
-        <span class="stage-badge">${esc(d.promo.label)}</span></div>
       <div class="thumbs" id="thumbs">${thumbs}</div>
+      <div class="stage"><img id="stageImg" src="${sz(main.src,1400)}" alt="${esc(main.alt||'')}">
+        <span class="stage-badge">${esc(d.promo.label)}</span></div>
     </div>
     ${artHTML(d)}
   </section>`;
@@ -2152,7 +2310,7 @@ function galleryHTML(d){
 function showcaseHTML(d){
   const tiles = showcaseTiles(d);
   const html = tiles.map((t,i)=>`<button class="tile" data-tile="${i}">
-      ${t.poster?`<img src="${t.poster}" alt="${esc(t.label)}" loading="lazy">`:''}
+      ${t.poster?`<img src="${sz(t.poster,700)}" alt="${esc(t.label)}" loading="lazy">`:''}
       ${t.kind!=='image'?`<span class="play"><i>▶</i></span>`:''}
       ${t.tag?`<span class="tag">${esc(t.tag)}</span>`:''}
       <span class="cap"><b>${esc(t.label)}</b></span>
@@ -2166,7 +2324,7 @@ function showcaseHTML(d){
 function overviewHTML(d){
   const ov = d.overview;
   const imgs = d.gallery.filter(m=>m.type==='image');
-  const pic = {src: d.ovImg, alt: (imgs[2]||imgs[0]).alt};
+  const pic = {src: sz(d.ovImg,1000), alt: (imgs[2]||imgs[0]).alt};
   return `<section class="sec" id="overview">
     <div class="sec-head"><div class="kicker">Overview</div><h2>${esc(ov.title)}</h2><p class="lead">${esc(ov.lead)}</p></div>
     <div class="ov-grid">
@@ -2179,7 +2337,7 @@ function featuresHTML(d){
   return `<section class="sec" id="features">
     <div class="sec-head"><div class="kicker">Core features</div><h2>核心卖点展示</h2></div>
     <div class="feat-grid">${d.features.map(f=>`<div class="feat">
-      ${f.img?`<div class="f-img"><img src="${f.img}" alt="${esc(f.title)}" loading="lazy"></div>`:''}
+      ${f.img?`<div class="f-img"><img src="${sz(f.img,800)}" alt="${esc(f.title)}" loading="lazy"></div>`:''}
       <h3>${esc(f.title)}</h3><p>${esc(f.desc)}</p></div>`).join('')}</div>
   </section>`;
 }
@@ -2262,15 +2420,30 @@ function buildNav(){
   nav.innerHTML = ids.map(id=>`<a href="#${id}" data-nav="${id}">${SEC_LABEL[id]||id}</a>`).join('');
   sheet.innerHTML = ids.map(id=>`<button class="sheet-item" data-goto="${id}">${SEC_LABEL[id]||id}<span>${id.toUpperCase()}</span></button>`).join('');
 }
+function buildPV(){
+  $('#pvList').innerHTML = ORDER.map(p=>`
+    <div class="pv-group">
+      <div class="pv-gname"><span>${META[p].zh} · ${META[p].en}</span><em>${META[p].styles.a.label} / ${META[p].styles.b.label}</em></div>
+      ${STYLES.map(s=>`<button class="pv-item${(cur===p&&curStyle===s)?' on':''}" data-pv="${p}|${s}">
+        <span class="pv-dot" style="background:${META[p].styles[s].dot}"></span>
+        <span class="pv-l"><b>风格 ${s.toUpperCase()}</b><i>${META[p].styles[s].label}</i></span>
+        ${(cur===p&&curStyle===s)?'<span class="pv-cur">当前</span>':''}
+      </button>`).join('')}
+    </div>`).join('');
+}
 function render(){
   const d = PAYLOAD[cur];
   document.documentElement.dataset.theme = cur;
+  document.documentElement.dataset.style = curStyle;
   $('#switcher').innerHTML = ORDER.map(p=>`<button class="tab${p===cur?' on':''}" data-pid="${p}">
-      <b>${META[p].zh} · ${META[p].en}</b><span>${META[p].style}</span></button>`).join('');
-  $('#themetag').innerHTML = `<i>◆</i> ${META[cur].style} / ${META[cur].styleEn}`;
+      <b>${META[p].zh} · ${META[p].cat}</b><span>${META[p].en}</span></button>`).join('');
+  $('#stylebar').innerHTML = STYLES.map(s=>`<button class="sbtn${s===curStyle?' on':''}" data-style="${s}"
+      style="--sdot:${META[cur].styles[s].dot}"><b>风格 ${s.toUpperCase()}</b></button>`).join('');
+  $('#themetag').innerHTML = `<i>◆</i> ${META[cur].styles[curStyle].label} / ${META[cur].styles[curStyle].en}`;
   $('#maincol').innerHTML = renderMain(d);
   $('#sidecol').innerHTML = cardHTML(d);
   buildNav();
+  buildPV();
   bind();
   window.scrollTo({top:0,behavior:'auto'});
 }
@@ -2279,13 +2452,15 @@ function render(){
 function bind(){
   // switcher
   document.querySelectorAll('#switcher .tab').forEach(b=>b.onclick=()=>{cur=b.dataset.pid; render();});
+  // style A/B
+  document.querySelectorAll('#stylebar .sbtn').forEach(b=>b.onclick=()=>{curStyle=b.dataset.style; render();});
   // gallery thumbs
   const g = PAYLOAD[cur].gallery;
   document.querySelectorAll('#thumbs .thumb').forEach(b=>{
     b.onclick=()=>{
       const m = g[+b.dataset.mi];
       if(m.type==='image'){
-        $('#stageImg').src = m.src; $('#stageImg').alt = m.alt||'';
+        $('#stageImg').src = sz(m.src,1400); $('#stageImg').alt = m.alt||'';
         document.querySelectorAll('#thumbs .thumb').forEach(x=>x.classList.remove('on'));
         b.classList.add('on');
       } else {
@@ -2362,6 +2537,14 @@ $('#quicknavBtn').onclick = ()=>{
 };
 $('#sheetClose').onclick = ()=>{ $('#sheet').hidden = true; };
 $('#sheet').onclick = e=>{ if(e.target.id==='sheet') $('#sheet').hidden = true; };
+$('#switchBtn').onclick = ()=>{ buildPV(); $('#pvSheet').hidden = false; };
+$('#pvList').addEventListener('click', e=>{
+  const b = e.target.closest('.pv-item'); if(!b) return;
+  const kv=b.dataset.pv.split('|'); cur=kv[0]; curStyle=kv[1];
+  $('#pvSheet').hidden = true; render();
+});
+$('#pvClose').onclick = ()=>{ $('#pvSheet').hidden = true; };
+$('#pvSheet').onclick = e=>{ if(e.target.id==='pvSheet') $('#pvSheet').hidden = true; };
 
 render();
 </script>
