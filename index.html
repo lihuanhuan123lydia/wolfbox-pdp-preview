@@ -269,10 +269,6 @@ html[data-style="b"] .tile{border-radius:0}
 html[data-style="b"] .radio{border-radius:0;background:transparent;border-bottom:1px solid var(--line)}
 html[data-style="b"] .radio:hover{background:var(--surface2)}
 html[data-style="b"] .newsletter{border-radius:0}
-html[data-style="b"] .live-g{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:18px 0}
-html[data-style="b"] .live-stat{background:transparent;border-radius:0;border-left:1px solid var(--line);text-align:left}
-html[data-style="b"] .live-n{background:transparent;color:var(--text);border:1px solid var(--line)}
-html[data-style="b"] .live-img img{background:transparent;border-radius:0}
 /* ---- 风格 B · 品类差异：cmp 蓝图编号 / light 海报大字 / cam 极简参数表 / steps 金属矩阵 ---- */
 html[data-theme="cmp"][data-style="b"] .art-big{background:none;color:var(--text);font-weight:800;text-transform:uppercase;letter-spacing:-.005em}
 html[data-theme="cmp"][data-style="b"] .art-big::after{content:'';display:block;height:4px;width:96px;margin-top:16px;background:var(--accent2)}
@@ -472,6 +468,10 @@ html[data-theme="steps"] .contact h3,html[data-theme="cmp"] .contact h3{text-tra
 .faq-item.open .plus{transform:rotate(45deg)}
 .faq-a{padding:0 18px 17px;color:var(--muted);font-size:14px;line-height:1.65;display:none}
 .faq-item.open .faq-a{display:block}
+.faq-extra{display:block;margin-top:11px;padding:10px 13px;border-left:2px solid var(--accent);
+  background:var(--surface2);border-radius:0 var(--r-sm) var(--r-sm) 0;font-size:13px;line-height:1.65;color:var(--muted)}
+.faq-extra b{display:block;font:700 10.5px/1 var(--sci);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:5px}
 
 /* reviews */
 .rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px}
@@ -660,63 +660,113 @@ footer.site-foot{border-top:var(--linew) solid var(--line);padding:26px var(--gu
   text-align:center;position:relative;z-index:1}
 footer.site-foot a{color:var(--accent)}
 
-/* ============ 原版版块清单（原版详情页内容组件全览 · 供 UI 一一对应重设计）============ */
-.live-stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:0 0 28px}
-.live-stat{background:var(--surface2);border:var(--linew) solid var(--line);border-radius:var(--radius-sm);padding:14px 12px;text-align:center}
-.live-stat b{display:block;font:700 25px/1 var(--display);color:var(--text)}
-.live-stat span{display:block;margin-top:7px;font:600 10.5px/1 var(--sci);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.live-tocwrap{margin:0 0 36px}
-.live-toc-h{margin:0 0 12px;font:700 12px/1 var(--sci);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.live-scroll{overflow-x:auto;overflow-y:hidden}
-.live-toc td code{font:500 11px/1.4 var(--mono);color:var(--accent2);word-break:break-all}
-.live-toc-n{color:var(--muted);font:500 12px/1 var(--mono);width:44px}
-.live-toc-c{color:var(--muted);font-size:12.5px;white-space:nowrap}
-.live-toc-sub{display:inline-block;margin-left:6px;font:500 10.5px/1 var(--mono);color:var(--muted);opacity:.8}
-.live-groups{display:flex;flex-direction:column;gap:18px}
-.live-g{background:var(--surface);border:var(--linew) solid var(--line);border-radius:var(--radius);padding:20px 22px 22px}
-.live-gh{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding-bottom:14px;border-bottom:var(--linew) solid var(--line);margin-bottom:16px}
-.live-n{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 6px;border-radius:var(--r-full);background:var(--accent);color:var(--accent-ink);font:700 11px/1 var(--sci)}
-.live-gt{flex:1 1 240px;min-width:0}
-.live-gt h3{margin:0;font:700 17px/1.35 var(--display);color:var(--text)}
-.live-gctx{display:block;margin-top:5px;font-size:12px;color:var(--muted)}
-.live-sec{font:500 11px/1.4 var(--mono);color:var(--accent2);background:var(--surface3);border-radius:var(--r-xs);padding:5px 8px;word-break:break-all}
-.live-tags{display:flex;flex-wrap:wrap;gap:6px;width:100%}
-.live-tag{font:600 10.5px/1 var(--sci);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:var(--linew) solid var(--line);border-radius:var(--r-xs);padding:5px 8px}
-.live-body{display:flex;flex-direction:column;gap:12px}
-.live-h{margin:6px 0 0;font:700 13px/1.45 var(--sci);letter-spacing:.08em;text-transform:uppercase;color:var(--text)}
-.live-p{margin:0;font-size:14px;line-height:1.68;color:var(--text);opacity:.92}
-.live-ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
-.live-li{font-size:13.5px;line-height:1.6;color:var(--muted)}
-.live-q{margin:0;padding:10px 14px;border-left:2px solid var(--accent);background:var(--surface2);border-radius:0 var(--r-xs) var(--r-xs) 0;font-size:13.5px;line-height:1.6;color:var(--text)}
-.live-img{margin:0}
-.live-img img{display:block;width:100%;max-height:260px;object-fit:contain;background:var(--stage-bg);border-radius:var(--radius-sm);border:var(--linew) solid var(--line)}
-.live-img figcaption{margin-top:7px;font-size:12px;color:var(--muted)}
-.live-vid{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:var(--linew) dashed var(--line);border-radius:var(--radius-sm);padding:12px 14px;background:var(--surface2)}
-.live-vid-k{font:700 10.5px/1 var(--sci);letter-spacing:.1em;background:var(--accent);color:var(--accent-ink);border-radius:var(--r-xs);padding:5px 7px}
-.live-vid a{font:500 11.5px/1.5 var(--mono);color:var(--text);word-break:break-all;flex:1 1 220px}
-.live-vid-tag{font-size:11.5px;color:var(--muted)}
-.live-acc{border:var(--linew) solid var(--line);border-radius:var(--radius-sm);padding:0 14px;background:var(--surface2)}
-.live-acc summary{cursor:pointer;list-style:none;padding:12px 0;font:600 13.5px/1.5 var(--body);color:var(--text)}
-.live-acc summary::-webkit-details-marker{display:none}
-.live-acc summary::after{content:'+';float:right;color:var(--accent);font-weight:700}
-.live-acc[open] summary::after{content:'\2212'}
-.live-acc p{margin:0;padding:0 0 14px;font-size:13px;line-height:1.65;color:var(--muted)}
-.live-link{display:flex;flex-direction:column;gap:3px;padding:9px 12px;border:var(--linew) solid var(--line);border-radius:var(--radius-sm);font-size:13.5px;color:var(--text);text-decoration:none;background:var(--surface2)}
-.live-link-u{font:500 11px/1.4 var(--mono);color:var(--muted);word-break:break-all}
-.live-ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.live-ctrl-l{font:700 10.5px/1 var(--sci);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.live-ctrl .chips{display:flex;flex-wrap:wrap;gap:6px}
-.live-field{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--text)}
-.live-field-l{font:700 10.5px/1 var(--sci);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.live-src{margin:22px 0 0;font-size:12.5px;color:var(--muted)}
-.live-src a{color:var(--accent);word-break:break-all}
-/* 风格 B：更克制的发丝线语言 */
-html[data-style="b"] .live-g{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:18px 0}
-html[data-style="b"] .live-stat{background:transparent;border-radius:0;border-left:1px solid var(--line);text-align:left}
-html[data-style="b"] .live-n{background:transparent;color:var(--text);border:1px solid var(--line)}
-html[data-style="b"] .live-img img{background:transparent;border-radius:0}
-@media (max-width:1023px){ .live-stats{grid-template-columns:repeat(3,minmax(0,1fr))} }
-@media (max-width:767px){ .live-stats{grid-template-columns:repeat(2,minmax(0,1fr))} .live-g{padding:16px 14px 18px} .live-toc-c{white-space:normal} }
+/* ============ 原版内容融合组件（把原版版块并入本页各区段）============ */
+.fuse{margin:26px 0 0;padding-top:18px;border-top:1px dashed var(--line)}
+.fuse-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 14px}
+.fuse-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 15%,transparent)}
+.fuse-bar b{font:700 11px/1 var(--sci);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.fuse-txt{font-size:12.5px;color:var(--muted)}
+.fuse-l{display:block;font:700 10.5px/1 var(--sci);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 9px}
+.fuse-src{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11px;color:var(--muted)}
+.fuse-src code{font:500 10.5px/1 var(--mono);color:var(--accent2);background:var(--surface2);
+  border-radius:var(--r-xs);padding:3px 6px;word-break:break-all}
+.fuse-bul{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.fuse-bul li{font-size:13px;line-height:1.6;color:var(--muted)}
+.fuse-notes{margin:10px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.fuse-notes li{font-size:13px;line-height:1.6;color:var(--text)}
+.fuse-note{margin:8px 0 0;font-size:12px;line-height:1.6;color:var(--muted)}
+.fuse-media{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}
+.fuse-media img{width:100%;border-radius:var(--radius-sm);background:var(--stage-bg);object-fit:contain}
+.fuse-vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px}
+.fuse-vidbox{display:flex;align-items:center;gap:10px;padding:13px 15px;border-radius:var(--radius-sm);
+  background:var(--surface2);border:var(--linew) solid var(--line);cursor:pointer;
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s ease,background .3s ease}
+.fuse-vidbox:hover{transform:translateY(-3px);border-color:var(--accent)}
+.fvb-play{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;flex:0 0 28px;
+  border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:11px}
+.fvb-k{font:700 10px/1 var(--sci);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.fvb-l{font-size:12.5px;color:var(--text)}
+.fuse-merge{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.fuse-blocks{display:flex;flex-direction:column;gap:20px}
+.fuse-h{font:700 13px/1.4 var(--sci);letter-spacing:.08em;text-transform:uppercase;color:var(--text);margin:0 0 10px}
+.fuse-img{margin:12px 0 0}
+.fuse-img img{display:block;width:100%;max-height:420px;object-fit:contain;background:var(--stage-bg);
+  border-radius:var(--radius-sm)}
+.fuse-img.fuse-wide img{max-height:560px}
+.fuse-mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.fuse-mod{background:var(--surface);border:var(--linew) solid var(--line);border-radius:var(--radius-sm);overflow:hidden}
+.fm-img img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:var(--stage-bg)}
+.fuse-fvid{margin-bottom:10px}
+.fm-vidwrap{padding:14px 16px 0}
+.fuse-fvid .fuse-vidbox,.fm-vidwrap .fuse-vidbox{background:var(--surface2)}
+html[data-style="b"] .fuse-fvid .fuse-vidbox,html[data-style="b"] .fm-vidwrap .fuse-vidbox{background:transparent;border-radius:0}
+.fm-b{padding:14px 16px 16px}
+.fm-b h4{margin:0 0 8px;font:700 15px/1.35 var(--display);color:var(--text)}
+.fm-b p{margin:0 0 8px;font-size:13px;line-height:1.6;color:var(--muted)}
+.fuse-media-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:12px}
+.fuse-mcard img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:var(--stage-bg);
+  border-radius:var(--radius-sm)}
+.fmc-l{display:block;margin-top:7px;font-size:12px;color:var(--muted)}
+.fuse-acc{border:var(--linew) solid var(--line);border-radius:var(--radius-sm);padding:0 14px;
+  background:var(--surface2);margin-top:8px}
+.fuse-acc summary{cursor:pointer;list-style:none;padding:11px 0;font:600 13px/1.5 var(--body);color:var(--text)}
+.fuse-acc summary::-webkit-details-marker{display:none}
+.fuse-acc summary::after{content:'+';float:right;color:var(--accent);font-weight:700}
+.fuse-acc[open] summary::after{content:'\2212'}
+.fuse-acc p{margin:0;padding:0 0 12px;font-size:13px;line-height:1.65;color:var(--muted)}
+.fuse-modal-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.fm-item{padding:14px 16px;background:var(--surface2);border-radius:var(--radius-sm)}
+.fm-item b{display:block;font:700 13.5px/1.4 var(--display);color:var(--text);margin-bottom:6px}
+.fm-item p{margin:0;font-size:12.5px;line-height:1.6;color:var(--muted)}
+.fuse-links{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.fuse-linkrow{display:flex;flex-direction:column;gap:2px;padding:10px 12px;text-decoration:none;
+  border:var(--linew) solid var(--line);border-radius:var(--radius-sm);font-size:13.5px;color:var(--text)}
+.fuse-linkrow:hover{border-color:var(--accent)}
+.fl-t{font-weight:600}
+.fl-d{font-size:12px;color:var(--muted)}
+.fuse-setup-rows{display:flex;flex-direction:column;gap:8px}
+.fs-row{display:flex;align-items:center;gap:10px;padding:8px 10px;
+  border:var(--linew) solid var(--line);border-radius:var(--radius-sm)}
+.fs-row.is-pop{border-color:var(--accent);background:var(--tint)}
+.fs-row img{width:40px;height:40px;flex:0 0 40px;object-fit:contain;border-radius:6px;background:var(--surface2)}
+.fs-t{flex:1;font-size:12.5px;line-height:1.45;color:var(--text)}
+.fs-p{font:700 13px/1 var(--display);color:var(--accent)}
+.fuse-code,.fuse-off{display:flex;align-items:center;gap:10px;margin-top:10px}
+.fuse-code b,.fuse-off b{font:700 13px/1 var(--display);color:var(--accent)}
+.fuse-xs{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.fuse-xs-row{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--text)}
+.fuse-xs-row img{width:34px;height:34px;flex:0 0 34px;object-fit:contain;border-radius:6px;background:var(--surface2)}
+.fx-t{font-size:12.5px;line-height:1.4}
+.fx-d{font-size:11px;color:var(--muted)}
+.fuse-coupon{margin-top:12px;border:var(--linew) solid var(--line);border-radius:var(--radius-sm);
+  background:var(--surface2);padding:0 13px}
+.fuse-coupon summary{cursor:pointer;list-style:none;padding:10px 0;font:600 12.5px/1.5 var(--body);color:var(--text)}
+.fuse-coupon summary::-webkit-details-marker{display:none}
+.fuse-cq{display:flex;flex-direction:column;gap:10px;padding-bottom:12px}
+.fuse-cqi b{display:block;font:600 12.5px/1.5 var(--body);color:var(--text)}
+.fuse-cqi p{margin:3px 0 0;font-size:12px;line-height:1.6;color:var(--muted);white-space:pre-line}
+.fuse-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:14px;padding-top:0;border-top:0}
+.fuse-nav .fuse-l{margin:0}
+.fuse-chip{text-decoration:none}
+.fuse-chips{margin-top:10px}
+.fuse-trust{margin-top:14px;padding-top:14px}
+.fuse-desc{margin-top:18px}
+.fuse-faq{margin-top:0;padding-top:0;border-top:0;margin-bottom:14px}
+.cover-map{margin:36px 0 0;padding:16px 18px;border:var(--linew) solid var(--line);
+  border-radius:var(--radius);background:var(--surface2)}
+.cover-map summary{cursor:pointer;list-style:none;font:700 12px/1.5 var(--sci);letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted)}
+.cover-map summary::-webkit-details-marker{display:none}
+.cm-tbl{margin-top:12px}
+.cm-z{color:var(--accent2);font-weight:600}
+/* 风格 B：发丝线语言，去掉填充块 */
+html[data-style="b"] .fuse-acc,html[data-style="b"] .fuse-coupon,html[data-style="b"] .fs-row,
+html[data-style="b"] .fm-item,html[data-style="b"] .fuse-vidbox,html[data-style="b"] .cover-map{
+  background:transparent;border-radius:0}
+html[data-style="b"] .fuse-mod{background:transparent;border-radius:0}
+html[data-style="b"] .cover-map{border-width:0 0 1px;padding-left:0;padding-right:0}
 
 /* ============ 关键数字艺术字区 Figures（眉标 + 巨型渐变数字 + 压缩标签 + 注脚）============ */
 .fig-band{position:relative;overflow:hidden;border-radius:var(--radius);padding:30px 28px 24px;
@@ -788,19 +838,19 @@ html[data-style="b"] .fig-foot{border-top-color:var(--line)}
   transition:opacity .72s cubic-bezier(.2,.7,.2,1),transform .72s cubic-bezier(.2,.7,.2,1);
   transition-delay:var(--rd,0ms)}
 .reveal.in{opacity:1;transform:none}
-.card,.feat,.box-item,.rev,.live-g,.radio,.veh-chip,.chip,.thumb,.tile,.faq-item,.ticker,.fig-band{
+.card,.feat,.box-item,.rev,.fuse-block,.fuse-mod,.radio,.veh-chip,.chip,.thumb,.tile,.faq-item,.ticker,.fig-band{
   transition:transform .38s cubic-bezier(.2,.7,.2,1),box-shadow .38s ease,background .28s ease,
              border-color .28s ease,color .28s ease,opacity .5s ease}
 .feat:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(20,30,50,.14)}
 .box-item:hover{transform:translateY(-4px)}
 .rev:hover{transform:translateY(-4px)}
-.live-g:hover{transform:translateX(3px)}
+.fuse-mod:hover{transform:translateY(-4px)}
 .fig-item:hover{transform:translateY(-4px)}
-.feat .f-img img,.ov-media img,.live-img img,.tile img{transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+.feat .f-img img,.ov-media img,.fuse-img img,.tile img{transition:transform .65s cubic-bezier(.2,.7,.2,1)}
 .feat:hover .f-img img{transform:scale(1.07)}
 .feat:hover .f-img{overflow:hidden}
 .ov-media:hover img{transform:scale(1.04)}
-.live-img:hover img{transform:scale(1.03)}
+.fuse-img:hover img{transform:scale(1.03)}
 .stage img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .stage:hover img{transform:scale(1.03)}
 .promo{position:relative;overflow:hidden}
@@ -8418,7 +8468,7 @@ const STYLES = ['a','b'];
 const SEC_LABEL = {
   showcase:'展示视频', overview:'综合卖点', features:'核心卖点', specs:'规格参数',
   fitment:'车型适配', box:'包装清单', install:'安装指导', contact:'联系我们', faq:'常见问题', reviews:'用户评价',
-  live:'原版版块', figures:'关键数字'
+  figures:'关键数字'
 };
 
 let cur = ORDER[0], curStyle = 'a';
@@ -8530,6 +8580,8 @@ function cardHTML(d){
     </div>
     <div class="trust">${d.trust.map(t=>`<div>${esc(t)}</div>`).join('')}</div>
     ${bundleHTML(d)}
+    ${fuseBuy(d)}
+    ${fuseTrust()}
   </div>`;
 }
 
@@ -8577,6 +8629,7 @@ function showcaseHTML(d){
     <div class="sec-head"><div class="kicker">See it in action</div>
       <h2>${esc(d.video.title)}</h2><p class="lead">${esc(d.video.sub)}</p></div>
     <div class="showcase" id="showcaseGrid">${html}</div>
+    ${fuseShowcase()}
   </section>`;
 }
 function overviewHTML(d){
@@ -8585,24 +8638,30 @@ function overviewHTML(d){
   const pic = {src: sz(d.ovImg,1000), alt: (imgs[2]||imgs[0]).alt};
   return `<section class="sec" id="overview">
     <div class="sec-head"><div class="kicker">Overview</div><h2>${esc(ov.title)}</h2><p class="lead">${esc(ov.lead)}</p></div>
+    ${fuseNav()}
     <div class="ov-grid">
       <ul class="bullets">${ov.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>
       <div class="ov-media"><img src="${pic.src}" alt="${esc(pic.alt||'')}" loading="lazy"></div>
     </div>
+    ${fuseOverview()}
   </section>`;
 }
 function featuresHTML(d){
   return `<section class="sec" id="features">
     <div class="sec-head"><div class="kicker">Core features</div><h2>核心卖点展示</h2></div>
-    <div class="feat-grid">${d.features.map(f=>`<div class="feat">
+    <div class="feat-grid">${d.features.map((f,i)=>`<div class="feat">
       ${f.img?`<div class="f-img"><img src="${sz(f.img,800)}" alt="${esc(f.title)}" loading="lazy"></div>`:''}
-      <h3>${esc(f.title)}</h3><p>${esc(f.desc)}</p></div>`).join('')}</div>
+      <h3>${esc(f.title)}</h3><p>${esc(f.desc)}</p>
+      ${fuseFeaturesMerge(d,i)}
+    </div>`).join('')}</div>
+    ${fuseFeaturesExtra(d)}
   </section>`;
 }
 function specsHTML(d){
   return `<section class="sec" id="specs">
     <div class="sec-head"><div class="kicker">Specifications</div><h2>规格参数</h2></div>
     <div class="specs">${d.specs.map(s=>`<div class="spec"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('')}</div>
+    ${fuseSpecs()}
   </section>`;
 }
 function fitmentHTML(d){
@@ -8613,6 +8672,7 @@ function fitmentHTML(d){
       ${f.note?`<p class="lead">${esc(f.note)}</p>`:''}</div>
     <div class="tbl-wrap"><table><thead><tr>${f.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead>
       <tbody>${f.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    ${fuseFitment()}
   </section>`;
 }
 function installHTML(d){
@@ -8629,6 +8689,7 @@ function installHTML(d){
         ${i.guide?`<a class="guide-link" href="${esc(i.guide)}" target="_blank" rel="noopener">Open installation guide →</a>`:''}
       </div>
     </div>
+    ${fuseInstall()}
   </section>`;
 }
 function boxHTML(d){
@@ -8657,6 +8718,7 @@ function boxHTML(d){
       <p class="lead">开箱即用：下列配件随整机装在包装箱内，无需额外购买。</p></div>
     <div class="box-grid">${rows}</div>
     ${vhtml}
+    ${fuseBox()}
   </section>`;
 }
 function contactHTML(d){
@@ -8672,16 +8734,24 @@ function contactHTML(d){
         <a class="btn btn-ghost" href="https://helpcenter.wolfbox.com/" target="_blank" rel="noopener">Help Center</a>
       </div>
     </div>
+    ${fuseContact()}
   </section>`;
 }
 function faqHTML(d){
-  if(!d.faq || !d.faq.length) return '';
+  const f = fuseFaq(d);
+  const extras=(f && f.extras) || {};
+  const own = (d.faq||[]).map((x,i)=>{
+    const ex=extras[fuseNorm(x.q)];
+    return `<div class="faq-item${i===0?' open':''}">
+      <button class="faq-q">${esc(x.q)}<span class="plus">+</span></button>
+      <div class="faq-a">${fuseMd(x.a)}${ex?`<span class="faq-extra"><b>原版补充</b>${esc(ex)}</span>`:''}</div></div>`;
+  }).join('');
+  if(!own && !(f && f.items)) return '';
   return `<section class="sec" id="faq">
     <div class="sec-head"><div class="kicker">FAQ</div><h2>常见问题</h2></div>
     <div class="faq-search"><input id="faqSearch" type="search" placeholder="Search..." aria-label="搜索常见问题"></div>
-    <div id="faqList">${d.faq.map((f,i)=>`<div class="faq-item${i===0?' open':''}">
-      <button class="faq-q">${esc(f.q)}<span class="plus">+</span></button>
-      <div class="faq-a">${esc(f.a)}</div></div>`).join('')}</div>
+    ${f.bar}
+    <div id="faqList">${own}${(f && f.items) || ''}</div>
   </section>`;
 }
 function reviewsHTML(d){
@@ -8693,99 +8763,566 @@ function reviewsHTML(d){
       <div class="stars">${'★'.repeat(x.stars)}</div>
       <p>${esc(x.text)}</p>
       <div class="who">${esc(x.n)} · ${esc(x.date)}</div></div>`).join('')}</div>
+    ${fuseReviews()}
   </section>`;
 }
 
-/* ---------- 原版详情页版块全览（原版内容组件逐块对照） ---------- */
-const LIVE_TAGS = {p:'段落', li:'列表', img:'图片', video:'视频', table:'表格', acc:'折叠问答', link:'链接', ctrl:'控件', field:'字段'};
-function liveNode(n){
-  const t = n.t;
-  if(t==='head')  return `<h4 class="live-h">${esc(n.x)}</h4>`;
-  if(t==='p')     return `<p class="live-p">${esc(n.x)}</p>`;
-  if(t==='quote') return `<blockquote class="live-q">${esc(n.x)}</blockquote>`;
-  if(t==='img')   return `<figure class="live-img"><img src="${sz(n.src,700)}" alt="${esc(n.x||'')}" loading="lazy"><figcaption>${esc(n.x||'图片 / Image')}</figcaption></figure>`;
-  if(t==='video'){
-    const src = n.src||'';
-    let kind='MP4';
-    if(/vimeo/i.test(src)) kind='Vimeo';
-    else if(/youtu/i.test(src)) kind='YouTube';
-    else if(/shopify\.com\/videos/.test(src)) kind='Shopify MP4';
-    return `<div class="live-vid"><span class="live-vid-k">${kind}</span><a href="${esc(src)}" target="_blank" rel="noopener">${esc(src)}</a><span class="live-vid-tag">视频组件 · Video</span></div>`;
-  }
-  if(t==='table'){
-    const rows = n.rows||[];
-    if(!rows.length) return '';
-    return `<div class="tbl-wrap live-scroll"><table><thead><tr>${rows[0].map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead>
-      <tbody>${rows.slice(1).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-  }
-  if(t==='acc')  return `<details class="live-acc"><summary>${esc(n.q)}</summary><p>${esc(n.a)}</p></details>`;
-  if(t==='link') return `<a class="live-link" href="${esc(n.href||'#')}" target="_blank" rel="noopener">${esc(n.x)}<span class="live-link-u">${esc(n.href||'')}</span></a>`;
-  if(t==='ctrl'){
-    const items=(n.items||[]).slice(0,60);
-    return `<div class="live-ctrl"><span class="live-ctrl-l">${esc(n.label||'控件')}</span><div class="chips">${items.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div></div>`;
-  }
-  if(t==='field')return `<div class="live-field"><span class="live-field-l">表单字段 · Field</span><span>${esc(n.x)}</span></div>`;
-  return '';
+/* ---------- 原版内容融合引擎：把 wolfbox.com 原版版块按语义并入现有区段组件 ---------- */
+const FUSE_ZONE_LABEL = {
+  buy:'购买卡', trust:'服务保障', features:'核心卖点', specs:'规格参数', fitment:'车型适配',
+  box:'包装清单', install:'安装指导', faq:'常见问题', reviews:'用户评价', showcase:'展示视频',
+  contact:'联系我们', overview:'产品概览', newsletter:'订阅区', nav:'页内导航'
+};
+let FUSE = null;
+function fuseNorm(s){
+  return String(s==null?'':s).toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,' ').trim();
 }
-function liveBody(nodes, ownTitle){
-  let out='', buf=[];
-  const flush=()=>{ if(buf.length){ out += `<ul class="live-ul">${buf.map(x=>`<li class="live-li">${esc(x)}</li>`).join('')}</ul>`; buf=[]; } };
+function liveGroups(){
+  const L = (typeof LIVE!=='undefined' && LIVE) ? LIVE[cur] : null;
+  return (L && L.groups) ? L.groups : [];
+}
+function fuseFlat(s){
+  return String(s==null?'':s).replace(/\*\*/g,'').replace(/\s+/g,' ').trim();
+}
+function fuseMd(s){
+  return esc(String(s==null?'':s)).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+}
+function fuseCleanLi(x){
+  return String(x||'').replace(/^[•·\-–]\s*/,'').replace(/\s+/g,' ').trim();
+}
+function fuseSplitTitle(s){
+  const t=String(s||'').trim();
+  const m=t.match(/^([A-Z0-9][A-Z0-9 &/.'-]{2,44}?)(?=\s+[A-Z]?[a-z])/);
+  if(m) return [m[1].trim(), t.slice(m[1].length).trim()];
+  return [t,''];
+}
+function fuseChipsOf(nodes){
+  const out=[];
   for(const n of nodes){
-    if(n.t==='li'){ buf.push(n.x); continue; }
-    flush();
-    if(n.t==='head' && n.lv<=2 && n.x===ownTitle) continue;  /* 避免版块标题在正文里重复 */
-    out += liveNode(n);
+    if(n.t!=='ctrl') continue;
+    for(const it of (n.items||[])){
+      const s=String(it||'').trim();
+      if(!s) continue;
+      if(/^(add to cart|buy it now|clear|save|show more|view more|view|select option|select your vehicle|−|\+)$/i.test(s)) continue;
+      out.push(s);
+    }
   }
-  flush();
   return out;
 }
-function liveGroup(g,i){
-  const c = g.counts||{};
-  const tags = Object.keys(LIVE_TAGS).filter(k=>c[k]).map(k=>`<span class="live-tag">${LIVE_TAGS[k]} ${c[k]}</span>`).join('');
-  const own = g.self ? '' : `<span class="live-gctx">承接上版标题：${esc(g.ctx||'')}</span>`;
-  return `<article class="live-g">
-    <header class="live-gh">
-      <span class="live-n">${String(i+1).padStart(2,'0')}</span>
-      <div class="live-gt"><h3>${esc(g.title||'（无标题版块）')}</h3>${own}</div>
-      <code class="live-sec">${esc(g.sec)}</code>
-      <div class="live-tags">${tags}</div>
-    </header>
-    <div class="live-body">${liveBody(g.nodes||[], g.own||'')}</div>
-  </article>`;
+function fuseOwnFeatureTitles(d){
+  return ((d&&d.features)||[]).map(f=>fuseNorm(f.title));
 }
-function liveHTML(d){
-  const L = (typeof LIVE!=='undefined' && LIVE) ? LIVE[cur] : null;
-  if(!L || !L.groups || !L.groups.length) return '';
-  const s = L.stats||{};
-  const toc = L.groups.map((g,i)=>`<tr>
-      <td class="live-toc-n">${String(i+1).padStart(2,'0')}</td>
-      <td>${esc(g.title||'（无标题版块）')}${g.self?'':'<span class="live-toc-sub">└ 承接</span>'}</td>
-      <td><code>${esc(g.sec)}</code></td>
-      <td class="live-toc-c">${(g.counts.p||0)} 段 · ${(g.counts.img||0)} 图 · ${(g.counts.video||0)} 视频 · ${(g.counts.table||0)} 表 · ${(g.counts.acc||0)} 问答</td>
-    </tr>`).join('');
-  return `<section class="sec" id="live">
-    <div class="sec-head">
-      <div class="kicker">Live page blocks · 原版版块</div>
-      <h2>原版详情页版块全览</h2>
-      <p class="lead">这里是 wolfbox.com 原版详情页上出现的<b>全部</b>版块与内容组件，按原版顺序排列，并标注原始 Shopify section id，便于 UI 逐块一一对应重新设计。文案保持线上英文原文，未做翻译。</p>
-    </div>
-    <div class="live-stats">
-      <div class="live-stat"><b data-count="${s.sections||0}">0</b><span>原版版块</span></div>
-      <div class="live-stat"><b data-count="${s.nodes||0}">0</b><span>内容块</span></div>
-      <div class="live-stat"><b data-count="${s.images||0}">0</b><span>图片</span></div>
-      <div class="live-stat"><b data-count="${s.videos||0}">0</b><span>视频</span></div>
-      <div class="live-stat"><b data-count="${s.tables||0}">0</b><span>表格</span></div>
-      <div class="live-stat"><b data-count="${s.accordions||0}">0</b><span>折叠问答</span></div>
-    </div>
-    <div class="live-tocwrap">
-      <h4 class="live-toc-h">版块索引 · Block index</h4>
-      <div class="tbl-wrap live-scroll"><table class="live-toc">
-        <thead><tr><th>#</th><th>原版版块</th><th>Section ID</th><th>内容构成</th></tr></thead>
-        <tbody>${toc}</tbody></table></div>
-    </div>
-    <div class="live-groups">${L.groups.map((g,i)=>liveGroup(g,i)).join('')}</div>
-    <p class="live-src">来源页：<a href="${esc(L.url||'')}" target="_blank" rel="noopener">${esc(L.url||'')}</a></p>
-  </section>`;
+/* ---- 版块路由：按 Shopify section id + 标题语义判断落到哪个区段 ---- */
+function fuseGroupZone(g, ownFeat){
+  const sec=g.sec||'', t=(g.title||'').trim(), tn=fuseNorm(t);
+  if(sec==='quick_nav') return 'nav';
+  if(/newsletter/.test(sec)) return 'newsletter';
+  if(/faq|collapsible_content|7tekjq/.test(sec)) return 'faq';
+  if(/key_features_modal/.test(sec)) return /coupon/i.test(t)?'buy':'features';
+  if(/compare_table|60d_spec|rich_text_heading_VB3DAn|custom_liquid_Dq9gBn/.test(sec)) return 'specs';
+  if(/NhNngL/.test(sec)) return 'fitment';
+  if(/Yq8BjB|pzMyqy/.test(sec)) return 'box';
+  if(/ReRyG4/.test(sec)) return 'reviews';
+  if(/MNTdUm|purevideo|waGP3L/.test(sec)) return 'install';
+  if(/CAfJmT|JXJDXT/.test(sec)) return 'contact';
+  if(/recommend/.test(sec)) return 'reviews';
+  if(/^(how to|setup|installation guide|setup guide)/i.test(tn)) return 'install';
+  if(ownFeat && ownFeat.indexOf(tn)>=0) return 'features';
+  if(/cloud_service|multi_column|multicolumn|pro_feature_tabs|feature_grid|rich_text|video_spec_grid|image_pair|banner_with_text|image_banner|image_with_text_overlay/.test(sec)) return 'features';
+  return 'showcase';
+}
+function fuseBlockZone(b, ownFeat){
+  const sec=b.sec||'';
+  const all=((b.t||'')+' '+(b.gTitle||'')+' '+(b.ctx||'')).toLowerCase();
+  const title=((b.t||'')+' '+(b.gTitle||'')).toLowerCase();
+  if(/which setup|compare|comparison|对比|选配/.test(title)) return 'specs';
+  if(sec==='quick_nav') return 'nav';
+  if(/coupon/.test(all)) return 'buy';
+  if(/fitment/.test(all)) return 'fitment';
+  if(/buy it with|select addons|build your setup/.test(all)) return 'buy';
+  if(/^(how to|setup|installation guide|setup guide)/i.test(fuseNorm(b.t||''))) return 'install';
+  if(b.nodes.some(n=>n.t==='acc')) return 'faq';
+  return fuseGroupZone({sec, title:b.gTitle||''}, ownFeat);
+}
+function fuseParseSetup(item){
+  let s=String(item||'').trim();
+  const popular=/^popular\b/i.test(s);
+  s=s.replace(/^popular\s*/i,'').replace(/^[✓✔]\s*/,'');
+  const m=s.match(/^(.*?)\s*LIST PRICE\s*\$?\s*([\d,.]+)/i);
+  if(!m) return null;
+  return {name:m[1].trim(), price:'$'+m[2].replace(/,/g,''), popular};
+}
+/* ---- 主商品区（main）：抽屉式的套装对比、交叉推荐、优惠券、车型选择器、服务条款 ---- */
+function fuseMainExtra(g){
+  const nodes=g.nodes||[];
+  const out={xsell:[],notes:[],codes:[],coupon:[],setup:[],setupImgs:[],setupTable:null,setupNote:'',
+             vehFields:[],yearChips:[],addonOff:[],accOverview:[],accTrust:[],accSpecs:[],accInstall:[],
+             accFeatures:[],links:[],fitNote:''};
+  let ctx='', subCtx='', couponQ=null;
+  const usedImg={};
+  for(let i=0;i<nodes.length;i++){
+    const n=nodes[i];
+    if(n.t==='head'){
+      const x=(n.x||'').trim();
+      if(n.lv<=1){ ctx=''; subCtx=''; continue; }
+      if(n.lv===2){ ctx=x; subCtx=''; } else { subCtx=x; }
+      if(/coupon instructions/i.test(x)){ couponQ=null; continue; }
+      if(/^\s*\d+[.)]\s*/.test(x)){ couponQ={q:x.replace(/^\s*\d+[.)]\s*/,''),a:''}; out.coupon.push(couponQ); continue; }
+      if(/fitment notes/i.test(x)){ out.fitNote=out.fitNote||x; continue; }
+      if(/\$?\d+(\.\d+)?\s*off/i.test(x)) out.addonOff.push(x);
+      continue;
+    }
+    if(n.t==='acc'){
+      const q=n.q||'', a=n.a||'';
+      if(/description/i.test(q)) out.accOverview.push({q,a});
+      else if(/spec/i.test(q)) out.accSpecs.push({q,a});
+      else if(/install/i.test(q)) out.accInstall.push({q,a});
+      else if(/feature/i.test(q)) out.accFeatures.push({q,a});
+      else out.accTrust.push({q,a});
+      continue;
+    }
+    if(n.t==='p'){
+      if(couponQ){ couponQ.a=n.x; continue; }
+      if(/fitment notes/i.test(ctx+subCtx)){ out.notes.push(n.x); continue; }
+      if(/build your setup/i.test(ctx)){ out.setupNote=n.x; continue; }
+      continue;
+    }
+    if(n.t==='table'){
+      if(/build your setup/i.test(ctx+subCtx)){ out.setupTable=n.rows||[]; continue; }
+      continue;
+    }
+    if(n.t==='ctrl'){
+      const items=(n.items||[]).map(x=>String(x||'').trim()).filter(Boolean);
+      if(items.length && /^year$/i.test(items[0])){ out.yearChips=items.slice(1); continue; }
+      for(const it of items){
+        if(/^copy code:/i.test(it)){ out.codes.push(it.replace(/^copy code:\s*/i,'')); continue; }
+        if(/list price/i.test(it)){ const s=fuseParseSetup(it); if(s) out.setup.push(s); continue; }
+        if(/select your vehicle to check fitment/i.test(it)){ if(!out.fitNote) out.fitNote=it; continue; }
+      }
+      continue;
+    }
+    if(n.t==='field'){
+      if(/^(year|make|model)$/i.test((n.x||'').trim())) out.vehFields.push(n.x.trim());
+      continue;
+    }
+    if(n.t==='link'){
+      const nm=(n.x||'').trim(), href=n.href||'';
+      if(/\/products\//.test(href)){
+        if(/^view$/i.test(nm)) continue;
+        if(out.xsell.some(x=>x.href===href)) continue;
+        let img=null, note='';
+        for(let j=Math.max(0,i-3); j<i; j++){
+          const p=nodes[j];
+          if(p.t==='img' && !usedImg[j] && !img){ img=p.src; usedImg[j]=1; }
+        }
+        for(let j=i+1; j<Math.min(nodes.length,i+3); j++){
+          const p=nodes[j];
+          if(p.t==='p' && !note){ note=p.x; break; }
+        }
+        out.xsell.push({name:nm, href, img, note});
+        continue;
+      }
+      if(/\/pages\//.test(href) || /find your vehicle/i.test(nm)){ out.links.push({x:nm, href}); continue; }
+      continue;
+    }
+  }
+  const imgs=[];
+  for(const n of nodes) if(n.t==='img') imgs.push(n.src);
+  out.setupImgs=imgs;
+  return out;
+}
+function fuseBuild(d){
+  const groups=liveGroups(), zones={}, map=[];
+  const ownFeat=fuseOwnFeatureTitles(d);
+  const put=(zone,b)=>{
+    const z=zones[zone]||(zones[zone]={blocks:[],secs:[]});
+    z.blocks.push(b);
+    if(b.sec && z.secs.indexOf(b.sec)<0) z.secs.push(b.sec);
+  };
+  for(const g of groups){
+    if(g.sec==='main'){
+      const ex=fuseMainExtra(g);
+      if(ex.setup.length) put('buy',{t:'Build Your Setup',sec:'main',gTitle:g.title||'',nodes:[],setup:ex.setup,setupImgs:ex.setupImgs,note:ex.setupNote});
+      if(ex.setupTable) put('specs',{t:'Build Your Setup · 配置对比',sec:'main',gTitle:g.title||'',nodes:[{t:'table',rows:ex.setupTable}]});
+      if(ex.xsell.length) put('buy',{t:'Buy it with',sec:'main',gTitle:g.title||'',nodes:[],xsell:ex.xsell});
+      if(ex.codes.length) put('buy',{t:'Promo code',sec:'main',gTitle:g.title||'',nodes:[],codes:ex.codes});
+      if(ex.coupon.length) put('buy',{t:'Coupon Instructions',sec:'main',gTitle:g.title||'',nodes:[],coupon:ex.coupon});
+      if(ex.addonOff.length) put('buy',{t:'Add-ons',sec:'main',gTitle:g.title||'',nodes:[],addonOff:ex.addonOff});
+      if(ex.vehFields.length||ex.yearChips.length||ex.fitNote)
+        put('fitment',{t:'Vehicle selector',sec:'main',gTitle:g.title||'',nodes:[],
+          chips:ex.vehFields.concat(ex.yearChips),note:ex.fitNote});
+      if(ex.notes.length) put('fitment',{t:'Fitment Notes',sec:'main',gTitle:g.title||'',nodes:[],paras:ex.notes});
+      if(ex.accOverview.length) put('overview',{t:'Description',sec:'main',gTitle:g.title||'',nodes:[],acc:ex.accOverview});
+      if(ex.accTrust.length) put('trust',{t:'Shipping & Warranty',sec:'main',gTitle:g.title||'',nodes:[],acc:ex.accTrust});
+      if(ex.accSpecs.length) put('specs',{t:'Specifications',sec:'main',gTitle:g.title||'',nodes:[],acc:ex.accSpecs});
+      if(ex.accInstall.length) put('install',{t:'Installation',sec:'main',gTitle:g.title||'',nodes:[],acc:ex.accInstall});
+      if(ex.accFeatures.length) put('features',{t:'Features',sec:'main',gTitle:g.title||'',nodes:[],acc:ex.accFeatures});
+      if(ex.links.length) put('contact',{t:'Support',sec:'main',gTitle:g.title||'',nodes:[],links:ex.links});
+      map.push({sec:'main',title:g.title||'',zone:'buy'});
+      continue;
+    }
+    const own=(g.own||'').trim(), ctx=(g.ctx||'').trim(), blocks=[];
+    let cur=null;
+    const mk=(t)=>{ cur={t:t||'',gTitle:g.title||'',own,ctx,sec:g.sec,nodes:[]}; blocks.push(cur); };
+    for(const n of (g.nodes||[])){
+      if(n.t==='head'){
+        if(n.lv<=1) continue;
+        const x=(n.x||'').trim();
+        if(x && own && x===own){ if(!cur) mk(''); continue; }
+        mk(x);
+        continue;
+      }
+      if(!cur) mk('');
+      cur.nodes.push(n);
+    }
+    const live=blocks.filter(b=>b.nodes.length);
+    for(const b of live){ b.zone=fuseBlockZone(b,ownFeat); put(b.zone,b); }
+    map.push({sec:g.sec,title:g.title||own||ctx||'',zone: live.length? live[0].zone : fuseGroupZone(g,ownFeat)});
+  }
+  return {zones,map};
+}
+/* ---------- 通用渲染件 ---------- */
+function fuseSecs(blocks){
+  const secs=[];
+  for(const b of (blocks||[])) if(b.sec && secs.indexOf(b.sec)<0) secs.push(b.sec);
+  return secs;
+}
+function fuseSrc(blocks){
+  const secs=fuseSecs(blocks);
+  if(!secs.length) return '';
+  return `<span class="fuse-src">原版 ${secs.map(s=>`<code>${esc(s)}</code>`).join('')}</span>`;
+}
+function fuseBar(zone, blocks, txt){
+  return `<div class="fuse-bar"><i class="fuse-dot"></i><b>原版内容已融合</b>
+    <span class="fuse-txt">${esc(txt||('并入「'+(FUSE_ZONE_LABEL[zone]||zone)+'」'))}</span>
+    ${fuseSrc(blocks)}</div>`;
+}
+function fuseTable(rows){
+  if(!rows||!rows.length) return '';
+  const n=(rows[0]||[]).length;
+  if(!n) return '';
+  const pad=r=>{ const c=(r||[]).slice(0,n); while(c.length<n) c.push(''); return c; };
+  return `<div class="tbl-wrap fuse-scroll"><table><thead><tr>${pad(rows[0]).map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead>
+    <tbody>${rows.slice(1).map(r=>`<tr>${pad(r).map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+function fuseVideoBox(n, label){
+  const src=(n&&n.src)||'';
+  const isEmbed=/player\.vimeo\.com|youtube\.com|youtu\.be/i.test(src);
+  const kind=isEmbed?'embed':'mp4';
+  const tag=/vimeo/i.test(src)?'Vimeo':(/youtu/i.test(src)?'YouTube':'MP4');
+  return `<div class="fuse-vidbox" data-lb="${kind}" data-lbsrc="${esc(src)}" role="button" tabindex="0">
+    <span class="fvb-play"><i>&#9654;</i></span><span class="fvb-k">${tag}</span>
+    ${label?`<span class="fvb-l">${esc(label)}</span>`:''}</div>`;
+}
+function fuseAcc(items){
+  return items.map(a=>`<details class="fuse-acc"><summary>${esc(a.q)}</summary><p>${esc(a.a)}</p></details>`).join('');
+}
+function fuseBlockTitle(s){
+  return s.title||s.t||s.own||s.ctx||'';
+}
+/* 把一个原版块的文字/图片/视频并进已有卡片 */
+function fuseMergeHTML(blocks){
+  const bullets=[], media=[], vids=[];
+  for(const b of blocks) for(const n of b.nodes){
+    if(n.t==='li') bullets.push(fuseCleanLi(n.x));
+    else if(n.t==='p') bullets.push(n.x);
+    else if(n.t==='img') media.push(n);
+    else if(n.t==='video') vids.push(n);
+  }
+  if(!bullets.length && !media.length && !vids.length) return '';
+  return `<div class="fuse-merge">
+    ${media.length?`<div class="fuse-media">${media.map(m=>`<img src="${sz(m.src,700)}" alt="${esc(m.x||'')}" loading="lazy">`).join('')}</div>`:''}
+    ${vids.length?`<div class="fuse-vids">${vids.map(v=>fuseVideoBox(v,'')).join('')}</div>`:''}
+    ${bullets.length?`<ul class="fuse-bul">${bullets.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+    ${fuseSrc(blocks)}</div>`;
+}
+/* ---------- 各区段融合渲染 ---------- */
+function fuseNav(){
+  const F=FUSE&&FUSE.zones.nav; if(!F) return '';
+  const links=[];
+  for(const b of F.blocks) for(const n of b.nodes) if(n.t==='link') links.push(n);
+  if(!links.length) return '';
+  return `<div class="fuse fuse-nav"><span class="fuse-l">原版快捷导航</span>
+    <div class="chips">${links.map(l=>`<a class="chip fuse-chip" href="${esc(l.href||'#')}">${esc(l.x)}</a>`).join('')}</div></div>`;
+}
+function fuseOverview(){
+  const F=FUSE&&FUSE.zones.overview; if(!F) return '';
+  const items=[];
+  for(const b of F.blocks) (b.acc||[]).forEach(a=>items.push(a));
+  if(!items.length) return '';
+  return `<div class="fuse fuse-desc">${fuseBar('overview',F.blocks)}
+    ${items.map(a=>`<details class="fuse-acc"><summary>${esc(a.q)}</summary><p>${esc(a.a)}</p></details>`).join('')}</div>`;
+}
+function fuseTrust(){
+  const F=FUSE&&FUSE.zones.trust; if(!F) return '';
+  const items=[];
+  for(const b of F.blocks) (b.acc||[]).forEach(a=>items.push(a));
+  if(!items.length) return '';
+  return `<div class="fuse fuse-trust"><span class="fuse-l">原版服务条款</span>${fuseAcc(items)}</div>`;
+}
+function fuseFeaturesMerge(d, idx){
+  const F=FUSE&&FUSE.zones.features; if(!F) return '';
+  const feat=((d&&d.features)||[])[idx]; if(!feat) return '';
+  const k=fuseNorm(feat.title);
+  const blocks=F.blocks.filter(b=>!/key features/i.test(b.gTitle||'') && b.t && fuseNorm(b.t)===k);
+  if(!blocks.length) return '';
+  return fuseMergeHTML(blocks);
+}
+function fuseFeatureCard(b){
+  return fuseSubBlocks(b).map(s=>{
+    const imgs=s.nodes.filter(n=>n.t==='img'), vids=s.nodes.filter(n=>n.t==='video');
+    const bullets=s.nodes.filter(n=>n.t==='li').map(n=>fuseCleanLi(n.x)).filter(Boolean);
+    const paras=s.nodes.filter(n=>n.t==='p').map(n=>n.x);
+    const accs=s.nodes.filter(n=>n.t==='acc');
+    const chips=fuseChipsOf(s.nodes);
+    const title=fuseBlockTitle(s);
+    if(!imgs.length && !vids.length && !bullets.length && !paras.length && !chips.length && !accs.length) return '';
+    return `<div class="feat">
+      ${imgs.length?`<div class="f-img"><img src="${sz(imgs[0].src,800)}" alt="${esc(imgs[0].x||title)}" loading="lazy"></div>`:''}
+      ${!imgs.length&&vids.length?`<div class="fuse-fvid">${fuseVideoBox(vids[0], vids[0].g||'')}</div>`:''}
+      ${title?`<h3>${esc(title)}</h3>`:''}
+      ${bullets.length?`<ul class="fuse-bul">${bullets.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+      ${paras.map(p=>`<p>${esc(p)}</p>`).join('')}
+      ${accs.length?fuseAcc(accs):''}
+      ${chips.length?`<div class="chips">${chips.map(c=>`<span class="chip">${esc(c)}</span>`).join('')}</div>`:''}
+      ${fuseSrc([s])}</div>`;
+  }).join('');
+}
+function fuseSubBlocks(b){
+  const imgs=b.nodes.filter(n=>n.t==='img');
+  const titlePs=b.nodes.filter(n=>n.t==='p'&&n.x&&n.x.length<90);
+  const base={t:b.t,gTitle:b.gTitle,own:b.own,ctx:b.ctx,sec:b.sec};
+  if(imgs.length<2 || titlePs.length<2) return [Object.assign({},base,{title:'',nodes:b.nodes})];
+  const out=[]; let cur=null;
+  for(const n of b.nodes){
+    if(n.t==='img'){ cur=Object.assign({},base,{title:'',nodes:[]}); out.push(cur); continue; }
+    if(!cur){ cur=Object.assign({},base,{title:'',nodes:[]}); out.push(cur); }
+    if(!cur.title && n.t==='p' && n.x && n.x.length<90){ cur.title=n.x; continue; }
+    cur.nodes.push(n);
+  }
+  return out;
+}
+function fuseFeaturesExtra(d){
+  const F=FUSE&&FUSE.zones.features; if(!F) return '';
+  const feat=(d&&d.features)||[];
+  const modal=F.blocks.filter(b=>/key features/i.test(b.gTitle||''));
+  const named=F.blocks.filter(b=>!/key features/i.test(b.gTitle||'') && !(b.t && feat.some(f=>fuseNorm(f.title)===fuseNorm(b.t))));
+  const accs=[];
+  for(const b of F.blocks) (b.acc||[]).forEach(a=>accs.push(a));
+  const cards=named.map(b=>fuseFeatureCard(b)).join('');
+  let html='';
+  if(cards) html+=`<div class="fuse">${fuseBar('features',named)}<div class="feat-grid">${cards}</div></div>`;
+  if(accs.length) html+=`<div class="fuse">${fuseBar('features',F.blocks,'原版 Features 折叠项')}${fuseAcc(accs)}</div>`;
+  if(modal.length){
+    const items=[];
+    for(const b of modal){
+      const q=b.t||'', a=(b.nodes.filter(n=>n.t==='p')[0]||{}).x||'';
+      if(q&&a) items.push({q,a});
+    }
+    if(items.length) html+=`<div class="fuse fuse-modal">${fuseBar('features',modal,'原版 Key Features 弹窗内容')}
+      <div class="fuse-modal-in">${items.map(i=>`<div class="fm-item"><b>${esc(i.q)}</b><p>${esc(i.a)}</p></div>`).join('')}</div></div>`;
+  }
+  return html;
+}
+function fuseSpecs(){
+  const F=FUSE&&FUSE.zones.specs; if(!F) return '';
+  const used=[]; let html='';
+  for(const b of F.blocks){
+    const tables=b.nodes.filter(n=>n.t==='table');
+    const rows=b.nodes.filter(n=>n.t==='li').map(n=>fuseCleanLi(n.x)).filter(x=>x.indexOf(':')>0);
+    const paras=b.nodes.filter(n=>n.t==='p').map(n=>n.x);
+    const accs=b.acc||[];
+    const title=b.t||b.own||b.ctx||'';
+    if(!tables.length && !rows.length && !paras.length && !accs.length) continue;
+    used.push(b);
+    html+=`<div class="fuse-block">${title?`<h3 class="fuse-h">${esc(title)}</h3>`:''}
+      ${tables.map(t=>fuseTable(t.rows)).join('')}
+      ${rows.length?`<div class="specs">${rows.map(r=>{const i=r.indexOf(':');return `<div class="spec"><b>${esc(r.slice(0,i).trim())}</b><span>${esc(r.slice(i+1).trim())}</span></div>`;}).join('')}</div>`:''}
+      ${paras.map(p=>`<p class="lead">${esc(p)}</p>`).join('')}
+      ${accs.length?fuseAcc(accs):''}
+      ${fuseSrc([b])}</div>`;
+  }
+  if(!html) return '';
+  return `<div class="fuse">${fuseBar('specs',used)}<div class="fuse-blocks">${html}</div></div>`;
+}
+function fuseFaq(d){
+  const F=FUSE&&FUSE.zones.faq; if(!F) return {bar:'', items:'', extras:{}};
+  const ours={}, oursA={};
+  ((d&&d.faq)||[]).forEach(f=>{ const k=fuseNorm(f.q); ours[k]=1; oursA[k]=String(f.a||''); });
+  const items=[], extras={}; let covered=0, extraN=0;
+  for(const b of F.blocks) for(const n of b.nodes){
+    if(n.t!=='acc') continue;
+    const k=fuseNorm(n.q);
+    if(ours[k]){
+      covered++;
+      const o=fuseFlat(n.a||''), m=fuseFlat(oursA[k]||'');
+      if(o.length>m.length+25 && o.indexOf(m)===0){
+        extras[k]=o.slice(m.length).replace(/^[\s.:;,\-—–]+/,'').trim(); extraN++;
+      }
+      continue;
+    }
+    if(items.some(x=>fuseNorm(x.q)===k)) continue;
+    items.push(n);
+  }
+  const tip=[];
+  if(items.length) tip.push(`原版新增 ${items.length} 条问答`);
+  if(covered) tip.push(`另有 ${covered} 条与现有问答重复已合并`);
+  if(extraN) tip.push(`${extraN} 条补充了原版细节`);
+  return {
+    bar:(items.length||extraN)?`<div class="fuse fuse-faq">${fuseBar('faq',F.blocks,tip.join(' · '))}</div>`:'',
+    items:items.map(n=>`<div class="faq-item"><button class="faq-q">${esc(n.q)}<span class="plus">+</span></button><div class="faq-a">${fuseMd(n.a)}</div></div>`).join(''),
+    extras:extras
+  };
+}
+function fuseFitment(){
+  const F=FUSE&&FUSE.zones.fitment; if(!F) return '';
+  const notes=[], tables=[], chips=[], texts=[];
+  for(const b of F.blocks){
+    if(b.paras) notes.push.apply(notes,b.paras);
+    if(b.chips) chips.push.apply(chips,b.chips);
+    if(b.note) texts.push(b.note);
+    for(const n of b.nodes){
+      if(n.t==='p') notes.push(n.x);
+      else if(n.t==='table') tables.push(n);
+    }
+  }
+  if(!notes.length && !tables.length && !chips.length && !texts.length) return '';
+  return `<div class="fuse">${fuseBar('fitment',F.blocks)}
+    ${chips.length?`<div class="chips fuse-chips">${chips.map(c=>`<span class="chip">${esc(c)}</span>`).join('')}</div>`:''}
+    ${notes.length?`<ul class="fuse-notes">${notes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+    ${tables.map(t=>fuseTable(t.rows)).join('')}
+    ${texts.map(t=>`<p class="fuse-note">${esc(t)}</p>`).join('')}</div>`;
+}
+function fuseBox(){
+  const F=FUSE&&FUSE.zones.box; if(!F) return '';
+  const imgs=[];
+  for(const b of F.blocks) for(const n of b.nodes) if(n.t==='img') imgs.push(n);
+  if(!imgs.length) return '';
+  return `<div class="fuse fuse-imgs">${fuseBar('box',F.blocks,'原版装箱实拍')}
+    ${imgs.map(n=>`<figure class="fuse-img"><img src="${sz(n.src,1200)}" alt="${esc(n.x||'')}" loading="lazy"></figure>`).join('')}</div>`;
+}
+function fuseInstall(){
+  const F=FUSE&&FUSE.zones.install; if(!F) return '';
+  const media=[], paras=[], accs=[];
+  for(const b of F.blocks){
+    const t=b.t||b.own||b.ctx||'';
+    (b.acc||[]).forEach(a=>accs.push(a));
+    for(const n of b.nodes){
+      if(n.t==='video'||n.t==='img') media.push({n,t});
+      else if(n.t==='p') paras.push(n.x);
+      else if(n.t==='acc') accs.push({q:n.q,a:n.a});
+    }
+  }
+  if(!media.length && !paras.length && !accs.length) return '';
+  return `<div class="fuse">${fuseBar('install',F.blocks)}
+    ${paras.length?`<p class="lead">${esc(paras.join(' '))}</p>`:''}
+    ${media.length?`<div class="fuse-media-row">${media.map(m=>`<div class="fuse-mcard">${m.n.t==='video'?fuseVideoBox(m.n,m.t):`<img src="${sz(m.n.src,900)}" alt="${esc(m.n.x||m.t)}" loading="lazy">`}<span class="fmc-l">${esc(m.t)}</span></div>`).join('')}</div>`:''}
+    ${accs.length?fuseAcc(accs):''}</div>`;
+}
+function fuseShowcase(){
+  const F=FUSE&&FUSE.zones.showcase; if(!F) return '';
+  const mods=[];
+  for(const b of F.blocks){
+    for(const s of fuseSubBlocks(b)){
+      const imgs=s.nodes.filter(n=>n.t==='img'), vids=s.nodes.filter(n=>n.t==='video');
+      const paras=s.nodes.filter(n=>n.t==='p').map(n=>n.x);
+      const bullets=s.nodes.filter(n=>n.t==='li').map(n=>fuseCleanLi(n.x)).filter(Boolean);
+      const title=fuseBlockTitle(s);
+      if(!imgs.length && !vids.length && !paras.length && !bullets.length) continue;
+      mods.push({title,imgs,vids,paras,bullets,sec:s.sec});
+    }
+  }
+  if(!mods.length) return '';
+  return `<div class="fuse fuse-showcase">${fuseBar('showcase',F.blocks,'原版展示模块')}
+    <div class="fuse-mods">${mods.map(m=>`<div class="fuse-mod">
+      ${m.imgs.length?`<div class="fm-img"><img src="${sz(m.imgs[0].src,900)}" alt="${esc(m.imgs[0].x||m.title)}" loading="lazy"></div>`
+        :(m.vids.length?`<div class="fm-vidwrap">${fuseVideoBox(m.vids[0], m.title||'')}</div>`:'')}
+      <div class="fm-b">${m.title?`<h4>${esc(m.title)}</h4>`:''}
+        ${m.paras.map(p=>`<p>${esc(p)}</p>`).join('')}
+        ${m.bullets.length?`<ul class="fuse-bul">${m.bullets.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+        ${fuseSrc([{sec:m.sec}])}</div></div>`).join('')}</div></div>`;
+}
+function fuseReviews(){
+  const F=FUSE&&FUSE.zones.reviews; if(!F) return '';
+  const imgs=[];
+  for(const b of F.blocks) for(const n of b.nodes) if(n.t==='img') imgs.push(n);
+  if(!imgs.length) return '';
+  return `<div class="fuse fuse-imgs">${fuseBar('reviews',F.blocks,'原版用户实拍')}${
+    imgs.map(n=>`<figure class="fuse-img fuse-wide"><img src="${sz(n.src,1400)}" alt="${esc(n.x||'')}" loading="lazy"></figure>`).join('')}</div>`;
+}
+function fuseContact(){
+  const F=FUSE&&FUSE.zones.contact; if(!F) return '';
+  const links=[], imgs=[];
+  for(const b of F.blocks){
+    (b.links||[]).forEach(l=>links.push(l));
+    for(const n of b.nodes){
+      if(n.t==='link') links.push({x:n.x,href:n.href});
+      else if(n.t==='img') imgs.push(n);
+    }
+  }
+  if(!links.length && !imgs.length) return '';
+  return `<div class="fuse fuse-contact">${fuseBar('contact',F.blocks)}
+    ${imgs.length?`<figure class="fuse-img"><img src="${sz(imgs[0].src,1200)}" alt="${esc(imgs[0].x||'')}" loading="lazy"></figure>`:''}
+    ${links.length?`<div class="fuse-links">${links.map(l=>{const tt=fuseSplitTitle(l.x);return `<a class="fuse-linkrow" href="${esc(l.href||'#')}" target="_blank" rel="noopener">
+      <span class="fl-t">${esc(tt[0])}</span>${tt[1]?`<span class="fl-d">${esc(tt[1])}</span>`:''}</a>`;}).join('')}</div>`:''}</div>`;
+}
+function fuseBuy(d){
+  const F=FUSE&&FUSE.zones.buy; if(!F) return '';
+  let setup=[], setupImgs=[], xsell=[], coupon=[], codes=[], addonOff=[];
+  for(const b of F.blocks){
+    if(b.setup) setup=setup.concat(b.setup);
+    if(b.setupImgs) setupImgs=setupImgs.concat(b.setupImgs);
+    if(b.xsell) xsell=xsell.concat(b.xsell);
+    if(b.coupon) coupon=coupon.concat(b.coupon);
+    if(b.codes) codes=codes.concat(b.codes);
+    if(b.addonOff) addonOff=addonOff.concat(b.addonOff);
+    if(!b.coupon && b.t && /^\s*\d+[.)]\s*/.test(b.t)){
+      const p=b.nodes.find(n=>n.t==='p');
+      if(p) coupon.push({q:b.t.replace(/^\s*\d+[.)]\s*/,''),a:p.x});
+    }
+  }
+  const pc=(d&&d.promo&&d.promo.code)||'';
+  const newCodes=codes.filter(c=>c&&c!==pc);
+  const shown=xsell.slice(0,6);
+  if(!setup.length && !xsell.length && !coupon.length && !newCodes.length && !addonOff.length) return '';
+  let html='';
+  if(setup.length){
+    html+=`<div class="fuse fuse-setup"><span class="fuse-l">原版套装配置 · Build Your Setup</span>
+      <div class="fuse-setup-rows">${setup.map((s,i)=>`<div class="fs-row${s.popular?' is-pop':''}">
+        ${setupImgs[i]?`<img src="${sz(setupImgs[i],140)}" alt="">`:''}
+        <span class="fs-t">${esc(s.name)}</span><span class="fs-p">${esc(s.price)}</span></div>`).join('')}</div>
+      <p class="fuse-note">原版另注明：部分套装与延长气管等配件组合销售。</p></div>`;
+  }
+  if(addonOff.length) html+=`<div class="fuse fuse-off"><span class="fuse-l">原版加购优惠</span><b>${esc(addonOff[0])}</b></div>`;
+  if(newCodes.length) html+=`<div class="fuse fuse-code"><span class="fuse-l">原版促销码</span><b>${esc(newCodes[0])}</b></div>`;
+  if(shown.length){
+    html+=`<div class="fuse fuse-xs"><span class="fuse-l">Buy it with · 搭配购买</span>
+      ${shown.map(x=>`<a class="fuse-xs-row" href="${esc(x.href||'#')}" target="_blank" rel="noopener">
+        ${x.img?`<img src="${sz(x.img,140)}" alt="">`:''}
+        <span class="fx-t">${esc(x.name)}</span>${x.note?`<span class="fx-d">${esc(x.note)}</span>`:''}</a>`).join('')}
+      ${xsell.length>shown.length?`<p class="fuse-note">原版共 ${xsell.length} 件交叉推荐，此处展示前 ${shown.length} 件</p>`:''}</div>`;
+  }
+  if(coupon.length){
+    html+=`<details class="fuse-coupon"><summary>Coupon Instructions · 优惠券使用说明（${coupon.length} 条）</summary>
+      <div class="fuse-cq">${coupon.map(c=>`<div class="fuse-cqi">${c.q?`<b>${esc(c.q)}</b>`:''}<p>${esc(c.a)}</p></div>`).join('')}</div></details>`;
+  }
+  return `<div class="fuse fuse-buy">${html}</div>`;
+}
+function fuseNewsletterCopy(){
+  const F=FUSE&&FUSE.zones.newsletter; if(!F) return '';
+  for(const b of F.blocks){
+    const p=b.nodes.filter(n=>n.t==='p');
+    if(p.length) return `<p class="fuse-note">${esc(p[0].x)}</p>`;
+  }
+  return '';
+}
+function fuseCoverMap(){
+  if(!FUSE||!FUSE.map||!FUSE.map.length) return '';
+  const rows=FUSE.map.map(m=>`<tr><td>${esc(m.title||'（无标题版块）')}</td>
+    <td><code>${esc(m.sec)}</code></td><td class="cm-z">${esc(FUSE_ZONE_LABEL[m.zone]||m.zone)}</td></tr>`).join('');
+  return `<details class="cover-map"><summary>原版版块 → 页面区段 融合对照（${FUSE.map.length} 个原版版块已并入本页）</summary>
+    <div class="cm-tbl"><div class="tbl-wrap fuse-scroll"><table><thead><tr><th>原版版块</th><th>Shopify Section ID</th><th>融合到</th></tr></thead>
+    <tbody>${rows}</tbody></table></div></div></details>`;
 }
 
 /* ---------- 关键数字艺术字区（对应参考：眉标 + 巨型渐变数字 + 压缩标签 + 注脚） ---------- */
@@ -8859,8 +9396,8 @@ function renderMain(d){
     showcase: showcaseHTML(d),
     rest: [overviewHTML(d), featuresHTML(d), specsHTML(d),
            fitmentHTML(d), boxHTML(d), installHTML(d), contactHTML(d), faqHTML(d), reviewsHTML(d),
-           liveHTML(d),
-           newsletterHTML()].join('')
+           newsletterHTML(),
+           fuseCoverMap()].join('')
   };
 }
 function newsletterHTML(){
@@ -8870,6 +9407,7 @@ function newsletterHTML(){
       <input type="email" placeholder="Your Email..." aria-label="邮箱" required>
       <button class="btn btn-primary" type="submit">Subscribe</button>
     </form>
+    ${fuseNewsletterCopy()}
   </section>`;
 }
 function buildNav(){
@@ -8899,6 +9437,7 @@ function buildPV(){
 }
 function render(){
   const d = PAYLOAD[cur];
+  FUSE = fuseBuild(d);
   document.documentElement.dataset.theme = cur;
   document.documentElement.dataset.style = curStyle;
   $('#switcher').innerHTML = ORDER.map(p=>`<button class="tab${p===cur?' on':''}" data-pid="${p}">
@@ -8963,6 +9502,12 @@ function bind(){
   // faq
   document.querySelectorAll('.faq-q').forEach(b=>{
     b.onclick=()=>b.parentElement.classList.toggle('open');
+  });
+  // 原版融合视频 / 媒体
+  document.querySelectorAll('[data-lb]').forEach(el=>{
+    const go=()=>openLB({kind:el.dataset.lb,src:el.dataset.lbsrc});
+    el.onclick=go;
+    el.onkeydown=(e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } };
   });
   // radio options
   document.querySelectorAll('#radioList .radio').forEach(r=>{
@@ -9035,7 +9580,7 @@ function flipIn(el){
 function initMotion(){
   if(motionIO) motionIO.disconnect();
   const groups = new Map();
-  document.querySelectorAll('.sec, .feat, .rev, .box-item, .live-g, .fig-item, .spec, .box-variants li').forEach(el=>{
+  document.querySelectorAll('.sec, .feat, .rev, .box-item, .fuse-block, .fuse-mod, .fuse-mcard, .fig-item, .spec, .box-variants li').forEach(el=>{
     const p = el.parentElement;
     const n = groups.get(p) || 0; groups.set(p, n+1);
     el.style.setProperty('--rd', Math.min(n,6)*45+'ms');
