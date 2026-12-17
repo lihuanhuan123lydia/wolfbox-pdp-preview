@@ -1,0 +1,2369 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="cmp">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WOLFBOX · 四款产品详情页模板预览</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@500&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Barlow+Condensed:wght@500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ tokens ============ */
+:root{
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --display:'Space Grotesk','Inter',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --maxw:1460px; --gutter:26px;
+  --linew:1px;
+}
+html[data-theme="cam"]{
+  --bg:#05080F; --bg-soft:#080D16; --surface:#0C121D; --surface2:#121A28; --surface3:#182233;
+  --text:#E9EFF8; --muted:#8B9AB1; --line:rgba(255,255,255,.085);
+  --accent:#22D3EE; --accent2:#7C5CFF; --accent-ink:#03151C;
+  --radius:16px; --radius-sm:10px; --stage-bg:#0C121D;
+  --display:'Space Grotesk','Inter',sans-serif;
+  --shadow:0 20px 60px rgba(0,0,0,.5);
+}
+html[data-theme="light"]{
+  --bg:#FBF5EA; --bg-soft:#F5ECDC; --surface:#FFFFFF; --surface2:#FBF4E8; --surface3:#F3E7D4;
+  --text:#2B2620; --muted:#7C7161; --line:rgba(43,38,32,.12);
+  --accent:#D98E2B; --accent2:#5E8C57; --accent-ink:#FFF8EC;
+  --radius:26px; --radius-sm:16px; --stage-bg:#EBE3D3;
+  --display:'Fraunces',Georgia,serif;
+  --shadow:0 18px 44px rgba(120,92,48,.14);
+}
+html[data-theme="steps"]{
+  --bg:#0D0F13; --bg-soft:#11141A; --surface:#15181E; --surface2:#1B1F27; --surface3:#222731;
+  --text:#EEF0F4; --muted:#8E95A2; --line:rgba(255,255,255,.09);
+  --accent:#FF5A1F; --accent2:#3D7BFF; --accent-ink:#160800;
+  --radius:10px; --radius-sm:8px; --stage-bg:#15181E;
+  --display:'Barlow Condensed','Inter',sans-serif;
+  --shadow:0 18px 46px rgba(0,0,0,.45);
+}
+html[data-theme="cmp"]{
+  --bg:#14120E; --bg-soft:#191611; --surface:#1D1A14; --surface2:#242019; --surface3:#2C271E;
+  --text:#F1EADC; --muted:#9C9181; --line:rgba(255,255,255,.09);
+  --accent:#E2621B; --accent2:#C9A227; --accent-ink:#1A0F04;
+  --radius:6px; --radius-sm:4px; --stage-bg:#1D1A14;
+  --display:'Oswald','Inter',sans-serif;
+  --shadow:0 18px 46px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);font-family:var(--body);
+  -webkit-font-smoothing:antialiased;transition:background .4s ease,color .4s ease;
+}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:
+  radial-gradient(900px 460px at 10% -12%, color-mix(in srgb,var(--accent) 16%,transparent), transparent 62%),
+  radial-gradient(760px 420px at 94% -4%, color-mix(in srgb,var(--accent2) 13%,transparent), transparent 60%);}
+body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  -webkit-mask-image:radial-gradient(1100px 760px at 26% 0%,#000,transparent 78%);
+          mask-image:radial-gradient(1100px 760px at 26% 0%,#000,transparent 78%);}
+html[data-theme="cam"] body::after{background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:68px 68px}
+html[data-theme="light"] body::after{background-image:radial-gradient(circle at 18% 12%,rgba(217,142,43,.13),transparent 42%),radial-gradient(circle at 82% 6%,rgba(94,140,87,.11),transparent 40%)}
+html[data-theme="steps"] body::after{background-image:repeating-linear-gradient(135deg,rgba(255,90,31,.10) 0 2px,transparent 2px 18px);opacity:.5}
+html[data-theme="cmp"] body::after{background-image:repeating-linear-gradient(0deg,rgba(201,162,39,.05) 0 1px,transparent 1px 26px),radial-gradient(circle at 70% 0%,rgba(226,98,27,.10),transparent 45%)}
+img{display:block;max-width:100%}
+button{font:inherit}
+a{color:inherit}
+
+/* ============ top bar ============ */
+.topbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
+  background:color-mix(in srgb,var(--bg) 82%,transparent);
+  border-bottom:var(--linew) solid var(--line);}
+.topbar-in{max-width:var(--maxw);margin:0 auto;padding:12px var(--gutter);
+  display:flex;align-items:center;gap:18px;}
+.brand{font-family:var(--display);font-weight:700;letter-spacing:.16em;font-size:19px;
+  text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:9px}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent)}
+.switcher{display:flex;gap:8px;overflow-x:auto;flex:1;scrollbar-width:none;padding:2px}
+.switcher::-webkit-scrollbar{display:none}
+.tab{background:transparent;border:0;border-radius:999px;padding:8px 15px;cursor:pointer;
+  color:var(--muted);display:flex;flex-direction:column;gap:2px;line-height:1.1;white-space:nowrap;transition:.2s}
+.tab b{font-size:13px;font-weight:600;color:var(--text);letter-spacing:.01em}
+.tab span{font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.tab:hover{background:var(--surface2)}
+.tab.on{background:var(--accent);color:var(--accent-ink)}
+.tab.on b,.tab.on span{color:var(--accent-ink)}
+.themetag{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  padding:8px 14px;border-radius:999px;background:var(--surface);white-space:nowrap}
+.themetag i{font-style:normal;color:var(--accent)}
+
+/* section nav */
+.secnav-wrap{position:sticky;top:57px;z-index:45;backdrop-filter:blur(14px);
+  background:color-mix(in srgb,var(--bg) 84%,transparent);border-bottom:var(--linew) solid var(--line)}
+.secnav{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter);display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.secnav::-webkit-scrollbar{display:none}
+.secnav a{padding:11px 12px;font-size:13px;color:var(--muted);text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}
+.secnav a:hover{color:var(--text)}
+.secnav a.on{color:var(--text);border-bottom-color:var(--accent)}
+
+/* ============ layout ============ */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:30px var(--gutter) 110px;
+  display:grid;grid-template-columns:minmax(0,1fr) 404px;gap:38px;align-items:start;position:relative;z-index:1}
+.maincol{min-width:0}
+.sidecol{position:sticky;top:104px;align-self:start;max-height:calc(100vh - 128px);
+  overflow-y:auto;overscroll-behavior:auto;padding-right:2px;scrollbar-width:thin}
+.sidecol::-webkit-scrollbar{width:6px}
+.sidecol::-webkit-scrollbar-thumb{background:var(--surface3);border-radius:99px}
+.sidecol::-webkit-scrollbar-track{background:transparent}
+
+/* ============ sections ============ */
+.sec{margin:0 0 62px;scroll-margin-top:118px}
+.sec-head{margin-bottom:20px}
+.kicker{display:flex;align-items:center;gap:9px;font:500 11px/1 var(--mono);letter-spacing:.2em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:11px}
+.kicker::before{content:'';width:22px;height:2px;background:var(--accent);display:block}
+.sec h2{font-family:var(--display);font-size:clamp(25px,3vw,36px);line-height:1.08;margin:0;font-weight:700}
+html[data-theme="light"] .sec h2{font-weight:600;letter-spacing:-.01em}
+html[data-theme="steps"] .sec h2,html[data-theme="cmp"] .sec h2{text-transform:uppercase;letter-spacing:.02em}
+.lead{color:var(--muted);max-width:64ch;margin:12px 0 0;font-size:15px;line-height:1.65}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:14px}
+.stage{position:relative;border-radius:var(--radius);overflow:hidden;background:var(--stage-bg);aspect-ratio:4/3}
+.stage img{width:100%;height:100%;object-fit:cover}
+.stage-badge{position:absolute;left:14px;bottom:14px;background:color-mix(in srgb,var(--accent) 92%,#000);
+  color:var(--accent-ink);font:600 11px/1 var(--body);letter-spacing:.06em;padding:7px 12px;border-radius:999px}
+.thumbs{display:flex;flex-direction:column;gap:9px;overflow-y:auto;max-height:min(62vh,540px);scrollbar-width:none;padding-right:2px}
+.thumbs::-webkit-scrollbar{display:none}
+.thumb{border:0;padding:0;background:var(--stage-bg);border-radius:var(--radius-sm);overflow:hidden;cursor:pointer;
+  opacity:.55;transition:.22s;position:relative;flex:0 0 auto;aspect-ratio:1/1}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb:hover{opacity:.85}
+.thumb.on{opacity:1;box-shadow:0 0 0 2px var(--accent)}
+.thumb .vdot{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.42);color:#fff;font-size:11px;font-weight:700}
+
+/* art words */
+.art{margin-top:30px;padding:34px 0 4px;position:relative}
+.art-lead{font:500 12px/1 var(--mono);letter-spacing:.3em;text-transform:uppercase;color:var(--accent)}
+.art-big{font-family:var(--display);font-weight:700;font-size:clamp(34px,6.2vw,76px);line-height:.96;
+  margin:14px 0 0;white-space:pre-line;letter-spacing:-.015em}
+.art-sub{margin-top:14px;color:var(--muted);font-size:15px;letter-spacing:.02em}
+html[data-theme="cam"] .art-big{background:linear-gradient(96deg,#E9F7FF 8%,var(--accent) 46%,var(--accent2) 96%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 26px rgba(34,211,238,.28))}
+html[data-theme="cam"] .art-big::first-line{letter-spacing:-.02em}
+html[data-theme="light"] .art-big{font-weight:500;font-style:italic;color:var(--text);letter-spacing:-.01em}
+html[data-theme="light"] .art-big::after{content:'';display:block;width:120px;height:4px;border-radius:99px;background:var(--accent);margin-top:18px}
+html[data-theme="steps"] .art-big{text-transform:uppercase;letter-spacing:.005em;line-height:.9}
+html[data-theme="steps"] .art-big::after{content:'';display:block;height:8px;margin-top:16px;
+  background:repeating-linear-gradient(135deg,var(--accent) 0 12px,transparent 12px 24px);opacity:.85}
+html[data-theme="cmp"] .art-big{text-transform:uppercase;letter-spacing:.03em;
+  background:linear-gradient(180deg,#FFF6E6,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* showcase */
+.showcase{display:flex;gap:13px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px;scrollbar-width:none}
+.showcase::-webkit-scrollbar{display:none}
+.tile{flex:0 0 clamp(210px,26%,300px);aspect-ratio:4/3;border-radius:var(--radius-sm);overflow:hidden;
+  position:relative;background:var(--surface);cursor:pointer;scroll-snap-align:start;padding:0;border:0}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .55s ease}
+.tile:hover img{transform:scale(1.06)}
+.tile .play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.28))}
+.tile .play i{width:54px;height:54px;border-radius:50%;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);
+  display:grid;place-items:center;color:#fff;font-size:16px;padding-left:4px;border:1px solid rgba(255,255,255,.28)}
+.tile .cap{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 10px;color:#fff;font-size:12px;line-height:1.4;
+  background:linear-gradient(transparent,rgba(0,0,0,.75));text-align:left}
+.tile .cap b{display:block;font-weight:600;font-size:13px}
+.tile .tag{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.55);color:#fff;font:500 10px/1 var(--mono);
+  letter-spacing:.12em;text-transform:uppercase;padding:6px 9px;border-radius:999px;backdrop-filter:blur(4px)}
+
+/* overview bullets */
+.ov-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:30px;align-items:start}
+.bullets{list-style:none;padding:0;margin:0}
+.bullets li{position:relative;padding:12px 0 12px 30px;border-top:var(--linew) solid var(--line);font-size:15px;line-height:1.6}
+.bullets li:first-child{border-top:0;padding-top:0}
+.bullets li::before{content:'';position:absolute;left:2px;top:19px;width:12px;height:2px;background:var(--accent)}
+.bullets li:first-child::before{top:7px}
+.ov-media{border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+.ov-media img{width:100%;aspect-ratio:4/3;object-fit:cover}
+
+/* features */
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.feat{background:var(--surface);border-radius:var(--radius);padding:16px;overflow:hidden}
+.feat .f-img{border-radius:var(--radius-sm);overflow:hidden;background:var(--surface2);aspect-ratio:16/10;margin-bottom:14px}
+.feat .f-img img{width:100%;height:100%;object-fit:cover}
+.feat h3{margin:0 0 7px;font-family:var(--display);font-size:17px;font-weight:600}
+html[data-theme="steps"] .feat h3,html[data-theme="cmp"] .feat h3{text-transform:uppercase}
+.feat p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.6}
+
+/* specs */
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:0 40px}
+.spec{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:var(--linew) solid var(--line);font-size:14px}
+.spec span{color:var(--muted);text-align:right}
+.spec b{font-weight:600;max-width:55%}
+
+/* fitment table */
+.tbl-wrap{border-radius:var(--radius);overflow:hidden;background:var(--surface);padding:6px 18px 10px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font:500 11px/1 var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--muted);padding:14px 12px 12px 0}
+td{padding:13px 12px 13px 0;border-top:var(--linew) solid var(--line)}
+.fit-note{margin-top:12px;color:var(--muted);font-size:13px}
+
+/* install */
+.inst{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:26px;align-items:start}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;gap:12px;padding:11px 0;
+  border-top:var(--linew) solid var(--line);font-size:14.5px;line-height:1.6}
+ol.steps li:first-child{border-top:0;padding-top:0}
+ol.steps li::before{content:counter(s,decimal-leading-zero);font:500 12px/1.6 var(--mono);color:var(--accent)}
+.box-panel{background:var(--surface);border-radius:var(--radius);padding:20px}
+.box-panel h4{margin:0 0 12px;font:500 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--surface2);border-radius:999px;padding:7px 13px;font-size:12.5px;color:var(--text)}
+.guide-link{display:inline-flex;align-items:center;gap:7px;margin-top:16px;color:var(--accent);font-size:13.5px;text-decoration:none;font-weight:500}
+.guide-link:hover{text-decoration:underline}
+.est{display:inline-block;margin-top:10px;color:var(--muted);font-size:13px}
+
+/* contact */
+.contact{background:var(--surface);border-radius:var(--radius);padding:30px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.contact h3{margin:0 0 8px;font-family:var(--display);font-size:22px}
+html[data-theme="steps"] .contact h3,html[data-theme="cmp"] .contact h3{text-transform:uppercase}
+.contact p{margin:0;color:var(--muted);font-size:14px;max-width:52ch}
+.contact-acts{display:flex;flex-direction:column;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:var(--radius-sm);
+  border:0;cursor:pointer;font-size:14px;font-weight:600;text-decoration:none;transition:.2s;white-space:nowrap}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn-ghost{background:var(--surface2);color:var(--text)}
+.btn-ghost:hover{background:var(--surface3)}
+
+/* faq */
+.faq-item{background:var(--surface);border-radius:var(--radius-sm);margin-bottom:10px;overflow:hidden}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:16px 18px;
+  background:none;border:0;color:var(--text);font:600 14.5px/1.45 var(--body);text-align:left;cursor:pointer}
+.faq-q .plus{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:var(--surface2);color:var(--accent);
+  display:grid;place-items:center;font-size:15px;line-height:1;transition:.25s}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{padding:0 18px 17px;color:var(--muted);font-size:14px;line-height:1.65;display:none}
+.faq-item.open .faq-a{display:block}
+
+/* reviews */
+.rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px}
+.rev{background:var(--surface);border-radius:var(--radius);padding:19px}
+.stars{color:var(--accent);letter-spacing:2px;font-size:14px}
+.rev p{margin:10px 0 0;font-size:14px;line-height:1.6;color:var(--text)}
+.rev .who{margin-top:13px;font-size:12px;color:var(--muted)}
+
+/* ============ right card ============ */
+.card{background:var(--surface);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.c-eyebrow{font:500 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.c-title{font-family:var(--display);font-weight:700;font-size:26px;line-height:1.12;margin:11px 0 0}
+html[data-theme="light"] .c-title{font-weight:600}
+html[data-theme="steps"] .c-title,html[data-theme="cmp"] .c-title{text-transform:uppercase;letter-spacing:.01em}
+.c-sub{color:var(--muted);font-size:13.5px;margin:9px 0 0;line-height:1.55}
+.rating{display:flex;align-items:center;gap:9px;margin-top:13px;font-size:12.5px;color:var(--muted)}
+.rating .stars{font-size:15px}
+.rating a{color:var(--text);text-decoration:underline;text-underline-offset:3px;font-weight:500}
+.price-row{display:flex;align-items:baseline;gap:11px;margin-top:16px;flex-wrap:wrap}
+.price{font-family:var(--display);font-weight:700;font-size:31px;letter-spacing:-.01em}
+.price-old{color:var(--muted);text-decoration:line-through;font-size:16px}
+.save-badge{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);font-size:12px;font-weight:700;
+  padding:4px 9px;border-radius:999px}
+.price-note{color:var(--muted);font-size:12.5px;margin-top:5px}
+.promo{margin-top:15px;border-radius:var(--radius-sm);padding:13px 15px;display:flex;align-items:center;gap:12px;
+  background:linear-gradient(100deg,color-mix(in srgb,var(--accent) 20%,transparent),color-mix(in srgb,var(--accent2) 14%,transparent));
+  border:var(--linew) solid color-mix(in srgb,var(--accent) 34%,transparent)}
+.promo .p-l{font:700 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.promo .p-o{font-family:var(--display);font-weight:700;font-size:19px;color:var(--text);margin-left:auto}
+.promo .p-n{font-size:11.5px;color:var(--muted)}
+.promo .code{font:500 11px/1 var(--mono);background:var(--surface);padding:5px 8px;border-radius:5px;color:var(--accent);margin-top:4px;display:inline-block}
+.finance{margin-top:11px;font-size:12.5px;color:var(--muted)}
+.divider{height:var(--linew);background:var(--line);margin:20px 0}
+
+/* collection points block (集合卖点版块) */
+.c-points-label{font:500 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:11px}
+.c-points{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.c-point{background:var(--surface2);border-radius:var(--radius-sm);padding:11px 12px}
+.c-point b{display:block;font-family:var(--display);font-size:16px;font-weight:700;color:var(--accent);line-height:1.15}
+html[data-theme="light"] .c-point b{color:var(--accent);font-weight:600}
+html[data-theme="steps"] .c-point b,html[data-theme="cmp"] .c-point b{text-transform:uppercase}
+.c-point span{display:block;font-size:12.5px;font-weight:600;margin-top:4px}
+.c-point i{display:block;font-style:normal;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.35}
+
+/* selector */
+.sel-label{font:500 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:11px}
+.sel-label em{font-style:normal;color:var(--accent)}
+.radio-list{display:flex;flex-direction:column;gap:8px}
+.radio{display:flex;align-items:center;gap:12px;background:var(--surface2);border-radius:var(--radius-sm);
+  padding:12px 14px;cursor:pointer;border:var(--linew) solid transparent;transition:.2s}
+.radio:hover{background:var(--surface3)}
+.radio input{appearance:none;width:16px;height:16px;border-radius:50%;border:2px solid var(--line);flex:0 0 auto;position:relative;cursor:pointer}
+.radio input:checked{border-color:var(--accent)}
+.radio input:checked::after{content:'';position:absolute;inset:2.5px;border-radius:50%;background:var(--accent)}
+.radio.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--surface2))}
+.radio .rb{flex:1;min-width:0}
+.radio .rt{display:block;font-size:13.5px;font-weight:600;line-height:1.3}
+.radio .rn{display:block;font-size:11.5px;color:var(--muted);margin-top:3px}
+.radio .rp{font-family:var(--display);font-weight:600;font-size:14px}
+.filter-box{position:relative;margin-bottom:10px}
+.filter-box select{width:100%;appearance:none;background:var(--surface2);border:var(--linew) solid var(--line);
+  color:var(--text);border-radius:var(--radius-sm);padding:14px 40px 14px 15px;font-size:14px;font-weight:600;cursor:pointer}
+.filter-box select:focus{outline:none;border-color:var(--accent)}
+.filter-box::after{content:'';position:absolute;right:17px;top:50%;width:8px;height:8px;
+  border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.veh-chips{display:flex;gap:8px;flex-wrap:wrap}
+.veh-chip{border:var(--linew) solid var(--line);background:transparent;color:var(--muted);border-radius:999px;
+  padding:8px 13px;font-size:12.5px;cursor:pointer;transition:.2s}
+.veh-chip.on{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+
+.cta{margin-top:18px;display:flex;flex-direction:column;gap:9px}
+.cta .btn{width:100%;padding:15px 20px;font-size:15px;border-radius:var(--radius-sm)}
+.trust{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.trust div{display:flex;align-items:flex-start;gap:9px;font-size:12.5px;color:var(--muted);line-height:1.45}
+.trust div::before{content:'✓';color:var(--accent);font-weight:700;font-size:12px;line-height:1.5}
+
+/* bundle block */
+.bundle{background:var(--surface2);border-radius:var(--radius-sm);padding:16px;margin-top:18px}
+.bundle h5{margin:0 0 12px;font:500 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.bundle-row{display:flex;align-items:center;gap:11px;padding:9px 0;border-top:var(--linew) solid var(--line)}
+.bundle-row:first-of-type{border-top:0}
+.bundle-row img{width:40px;height:40px;border-radius:6px;object-fit:cover;background:var(--surface3)}
+.bundle-row .br{flex:1;min-width:0}
+.bundle-row .bt{display:block;font-size:13px;font-weight:600;line-height:1.3}
+.bundle-row .bn{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.bundle-row .bp{font-size:13px;font-weight:600;white-space:nowrap}
+.bundle-row .bs{font-size:11px;color:var(--accent);font-weight:700;margin-left:6px;white-space:nowrap}
+.bundle .add-all{margin-top:13px;width:100%}
+.bundle-foot{margin-top:12px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:12px}
+.bundle-foot b{color:var(--text);font-size:13px}
+
+/* ============ mobile quick nav ============ */
+.quicknav{position:fixed;left:20px;bottom:22px;z-index:60;display:inline-flex;align-items:center;gap:9px;
+  padding:13px 19px;border-radius:999px;border:0;background:var(--accent);color:var(--accent-ink);
+  font:600 14px/1 var(--body);cursor:pointer;box-shadow:0 12px 34px rgba(0,0,0,.32)}
+.quicknav .ic{width:16px;height:16px;border-radius:3px;border:2px solid currentColor;position:relative}
+.quicknav .ic::before{content:'';position:absolute;left:2px;right:2px;top:3px;height:2px;background:currentColor;
+  box-shadow:0 4px 0 currentColor,0 8px 0 currentColor}
+.sheet{position:fixed;inset:0;z-index:70;background:rgba(5,7,11,.6);backdrop-filter:blur(6px);display:grid;place-items:end center}
+.sheet[hidden]{display:none}
+.sheet-card{width:min(520px,100%);background:var(--surface);border-radius:24px 24px 0 0;padding:22px 18px 30px;
+  max-height:80vh;overflow:auto;box-shadow:0 -20px 60px rgba(0,0,0,.4)}
+.sheet-card h4{margin:0 0 4px;font-family:var(--display);font-size:19px}
+.sheet-card p{margin:0 0 16px;color:var(--muted);font-size:13px}
+.sheet-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 4px;
+  border-top:var(--linew) solid var(--line);background:none;border-left:0;border-right:0;border-bottom:0;width:100%;
+  color:var(--text);font-size:14.5px;cursor:pointer;text-align:left}
+.sheet-item span{color:var(--muted);font:500 11px/1 var(--mono)}
+.sheet-close{position:absolute;top:14px;right:16px;background:none;border:0;color:var(--muted);font-size:20px;cursor:pointer}
+
+/* lightbox */
+.lightbox{position:fixed;inset:0;z-index:80;background:rgba(4,6,10,.88);display:grid;place-items:center;padding:24px}
+.lightbox[hidden]{display:none}
+.lightbox .lb-inner{max-width:min(1040px,96vw);max-height:88vh;width:100%;border-radius:var(--radius);overflow:hidden;background:#000}
+.lightbox iframe,.lightbox video{width:100%;max-height:88vh;display:block;background:#000}
+.lightbox img{width:100%;max-height:88vh;object-fit:contain;display:block}
+.lightbox .lb-close{position:absolute;top:18px;right:20px;background:rgba(255,255,255,.12);border:0;color:#fff;
+  width:38px;height:38px;border-radius:50%;font-size:18px;cursor:pointer}
+
+footer.site-foot{border-top:var(--linew) solid var(--line);padding:26px var(--gutter);color:var(--muted);font-size:12.5px;
+  text-align:center;position:relative;z-index:1}
+footer.site-foot a{color:var(--accent)}
+
+/* ============ responsive ============ */
+@media (max-width:1080px){
+  .wrap{grid-template-columns:1fr;gap:26px}
+  .sidecol{position:static;max-height:none;overflow:visible;order:-1}
+  .ov-grid,.inst,.contact{grid-template-columns:1fr}
+  .themetag{display:none}
+}
+@media (max-width:640px){
+  :root{--gutter:16px}
+  .topbar-in{padding:10px var(--gutter);gap:10px}
+  .brand{font-size:16px;letter-spacing:.12em}
+  .tab b{font-size:12px}
+  .gallery{grid-template-columns:1fr}
+  .thumbs{flex-direction:row;max-height:none;overflow-x:auto}
+  .thumb{width:62px}
+  .quicknav{left:14px;right:14px;bottom:14px;justify-content:center;padding:15px 18px}
+  .card{padding:18px}
+  .c-points{grid-template-columns:1fr 1fr}
+  .price{font-size:27px}
+  .contact{padding:22px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top"><span class="dot"></span>WOLFBOX</a>
+    <div class="switcher" id="switcher"></div>
+    <div class="themetag" id="themetag"></div>
+  </div>
+</header>
+<div class="secnav-wrap">
+  <nav class="secnav" id="secnav"></nav>
+</div>
+
+<main class="wrap" id="top">
+  <div class="maincol" id="maincol"></div>
+  <aside class="sidecol" id="sidecol"></aside>
+</main>
+
+<footer class="site-foot">
+  模板预览 · 四个品类各自独立视觉方向 · 文案与参数取自 wolfbox.com 实时商品页 ·
+  <a href="https://wolfbox.com" target="_blank" rel="noopener">wolfbox.com</a>
+</footer>
+
+<button class="quicknav" id="quicknavBtn"><span class="ic"></span>快速筛选目录</button>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-card" style="position:relative">
+    <button class="sheet-close" id="sheetClose" aria-label="关闭">×</button>
+    <h4>快速筛选目录</h4>
+    <p id="sheetSub"></p>
+    <div id="sheetList"></div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-close" id="lbClose" aria-label="关闭">×</button>
+  <div class="lb-inner" id="lbInner"></div>
+</div>
+
+<script>
+const PAYLOAD = {
+ "cam": {
+  "handle": "wolfbox-g900tripro-bumper-version-3-channel-rearview-mirror",
+  "title": "G900TriPro Bumper Version Mirror Dash Cam",
+  "subtitle": "3-Channel · 4K Front + 2.5K Rear + 1080P Front Bumper Camera",
+  "eyebrow": "Industry's First Front Bumper Camera",
+  "rating": {
+   "value": 4.9,
+   "count": 300,
+   "label": "300 reviews"
+  },
+  "price": 319.99,
+  "compareAt": 399.99,
+  "promo": {
+   "label": "CHRISTMAS SALE",
+   "off": "20%OFF",
+   "note": "Auto-Applied",
+   "code": ""
+  },
+  "finance": "Zero interest 4 payments, or from $36.10/mo",
+  "trust": [
+   "Official Site Exclusive 18-month Warranty",
+   "30-Day Return Guarantee",
+   "Fast, Free Shipping (3–7 days)"
+  ],
+  "art": {
+   "lead": "BORN FOR OFF-ROAD ADVENTURE",
+   "big": "SEE IT ALL,\nALL HOURS",
+   "sub": "三路记录 · 保险杠视角 · 全天候守护"
+  },
+  "points": [
+   {
+    "k": "Triple-Cam",
+    "v": "Full Coverage",
+    "note": "4K + 2.5K + 1080P"
+   },
+   {
+    "k": "Dual Sensors",
+    "v": "IMX678 + OS04J10",
+    "note": "STARVIS 2 / Purecel Plus"
+   },
+   {
+    "k": "5.8GHz",
+    "v": "Wi-Fi & App",
+    "note": "No cables needed"
+   },
+   {
+    "k": "Collision Guard",
+    "v": "Auto Lock",
+    "note": "24/7 parking monitor"
+   },
+   {
+    "k": "GPS",
+    "v": "Route Tracking",
+    "note": "Route, speed, location"
+   },
+   {
+    "k": "OEM Fit",
+    "v": "12\" Mirror",
+    "note": "Seamless interior install"
+   }
+  ],
+  "options": {
+   "label": "Bundle",
+   "kind": "bundle",
+   "items": [
+    {
+     "title": "the Basic: G900TriPro + Hardwire Kit",
+     "price": 399.99,
+     "note": "Mirror cam + hardwire kit"
+    },
+    {
+     "title": "the Ultimate: G900TriPro Extended Package",
+     "price": 435.28,
+     "note": "+ cable, patch, warranty, OEM bracket"
+    }
+   ]
+  },
+  "overview": {
+   "title": "Confidence Starts at the Bumper",
+   "lead": "The G900TriPro introduces the industry's first front bumper camera, letting you spot obstacles ahead and conquer every unknown road.",
+   "bullets": [
+    "Crystal Clear Details with Sony IMX678 — native 8MP, true 4K detail",
+    "Upgraded rear camera with 1/88\" OS04J10 for unprecedented night vision",
+    "Triple camera system: 4K front, 2.5K rear, innovative front bumper camera",
+    "5.8GHz Wi-Fi + app control — manage footage without a computer",
+    "Smart collision detection + parking monitoring protect your vehicle",
+    "Built-in GPS precisely tracks route and location for every journey"
+   ]
+  },
+  "features": [
+   {
+    "title": "Triple-Cam Full Coverage",
+    "desc": "4K front, 2.5K rear, and the world's first 1080P front bumper camera deliver complete front, rear and ground visibility — no blind spots, on or off the road.",
+    "img": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/2_14da3d6b-c25c-452d-a5f3-acdb58a5821a.jpg?v=1776758212"
+   },
+   {
+    "title": "Dual Advanced Sensors",
+    "desc": "Sony IMX678 and OS04J10 sensors ensure ultra-clear, vivid footage and exceptional night vision under any lighting conditions.",
+    "img": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/5_1943cac5-7a03-47cf-84e3-3504d04d13b6.jpg?v=1776758212"
+   },
+   {
+    "title": "Fast 5.8GHz Wi-Fi",
+    "desc": "Instant file transfer and smooth in-app control — download, share and adjust settings right from your phone.",
+    "img": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/7_35cbcc67-5061-460d-bfd6-d323bb29d663.jpg?v=1755258237"
+   },
+   {
+    "title": "Smart Collision Guard",
+    "desc": "Automatic impact detection and 24/7 parking monitoring keep every impact saved, even when the vehicle is parked.",
+    "img": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/9_aa54af60-f76b-4043-994e-e5b06277dd06.jpg?v=1760694870"
+   },
+   {
+    "title": "Built-in GPS Tracking",
+    "desc": "Precisely logs route, speed and location data — perfect proof for insurance or peace of mind on trips.",
+    "img": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/20251106-143058.jpg?v=1776758212"
+   },
+   {
+    "title": "Voice & Touch Control",
+    "desc": "Command with your voice or swipe the touchscreen for safer, more convenient operation.",
+    "img": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/20250227-112917.jpg?v=1755258237"
+   }
+  ],
+  "specs": [
+   [
+    "Display Screen Size",
+    "12\""
+   ],
+   [
+    "Channel",
+    "3-channel"
+   ],
+   [
+    "Coverage",
+    "Front + Bumper + Rear"
+   ],
+   [
+    "Front Camera CMOS",
+    "Sony STARVIS 2 IMX678 (Native 8MP)"
+   ],
+   [
+    "Front Resolution",
+    "4K (Native 8MP)"
+   ],
+   [
+    "Third Camera",
+    "1080P front bumper (waterproof, adjustable)"
+   ],
+   [
+    "Rear Camera CMOS",
+    "Omnivision Purecel Plus OS04J10 (5MP)"
+   ],
+   [
+    "Rear Resolution",
+    "2.5K"
+   ],
+   [
+    "HDR Recording",
+    "Yes"
+   ],
+   [
+    "Data Transmission",
+    "ETH"
+   ],
+   [
+    "DDR Memory",
+    "8Gb"
+   ],
+   [
+    "Wi-Fi / App Control",
+    "Yes (5.8GHz)"
+   ],
+   [
+    "Voice Control",
+    "Yes"
+   ],
+   [
+    "Parking Monitoring",
+    "Yes (with Hardwire Kit)"
+   ],
+   [
+    "G-sensor",
+    "Yes"
+   ],
+   [
+    "Loop Recording",
+    "Yes"
+   ],
+   [
+    "GPS Player",
+    "Yes"
+   ],
+   [
+    "Power Type",
+    "Super Capacitor"
+   ],
+   [
+    "Max Storage",
+    "512GB"
+   ],
+   [
+    "Mount Type",
+    "OEM Bracket / Long Strap / Center Console Base Bracket"
+   ],
+   [
+    "Operating Temp.",
+    "-4°F ~ 158°F"
+   ]
+  ],
+  "fitment": {
+   "title": "Fitment & Mount",
+   "kind": "mount",
+   "note": "OEM bracket mounts to the factory rearview mirror position; long-strap and center-console bracket included for non-OEM setups.",
+   "cols": [
+    "Mount Type",
+    "Scene",
+    "Note"
+   ],
+   "rows": [
+    [
+     "OEM Bracket",
+     "Factory mirror position",
+     "Custom OEM mount, seamless interior"
+    ],
+    [
+     "Long Strap",
+     "Windshield or roof mount",
+     "For vehicles without mirror clearance"
+    ],
+    [
+     "Center Console Base Bracket",
+     "Dashboard mount",
+     "Keeps lower windshield clear"
+    ]
+   ]
+  },
+  "install": {
+   "title": "Installation Guide",
+   "est": "About 1 hour (panel trim included)",
+   "steps": [
+    "Route the harness and mount the front bumper camera outside the vehicle.",
+    "Replace the factory mirror with the 12\" digital mirror unit.",
+    "Install the rear camera, then connect the hardwire kit to the fuse box.",
+    "Pair via 5.8GHz Wi-Fi with the WOLFBOX app and run a test recording."
+   ],
+   "box": [
+    "G900TriPro mirror unit",
+    "Front 4K camera",
+    "Front bumper 1080P camera",
+    "Rear 2.5K camera",
+    "Hardwire kit",
+    "Mount brackets",
+    "Wiring harness"
+   ],
+   "guide": "https://wolfbox.com/products/wolfbox-g900tripro-bumper-version-3-channel-rearview-mirror"
+  },
+  "video": {
+   "title": "See It In Action",
+   "sub": "Bumper cam catches the trail your headlights cannot",
+   "kind": "mp4",
+   "src": "https://cdn.shopify.com/videos/c/o/v/6e4181baf3bf45eca61ae6d6898b8357.mp4",
+   "poster": null,
+   "shots": "media"
+  },
+  "reviews": {
+   "title": "Loved by Users, Backed by Us",
+   "items": [
+    {
+     "n": "Great Camera Quality and a Huge Upgrade for My Truck! (2022 Chevrolet Custom)",
+     "stars": 5,
+     "date": "2026",
+     "text": "I installed the WOLFBOX TriPro to replace my factory rearview mirror, and I couldn't be happier with how it turned out. As a mobile detailer, I carry equipment in my backseat that often blocks my view through a regular mirror. The digital rearview lets me see behind my truck even with all my equipment loaded up—a huge improvement! All three cameras have impressive high-definition picture quality, especially the front bumper camera. Definitely recommend it!"
+    },
+    {
+     "n": "Love the feel and features of the G900.",
+     "stars": 5,
+     "date": "2026",
+     "text": "Looks great, easy to install, works great."
+    },
+    {
+     "n": "Installation was fairly straightforward.",
+     "stars": 5,
+     "date": "2026",
+     "text": "Installing the mirror and cameras was easy. Pulling body panels to hide the wires safely and effectively took the time. Once I had planned a route for the wires, total time was about one hour. Overall, it took me 5.5 hours. That's start to finish. Not bad at all for equipment of this caliber."
+    },
+    {
+     "n": "I was referred to Wolfbox by a friend.",
+     "stars": 5,
+     "date": "2026",
+     "text": "The camera quality is excellent and the app is simple to use. The bumper camera is the feature I did not expect to love this much."
+    }
+   ]
+  },
+  "faq": [],
+  "gallery": [
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/1_4958e4ac-5b0c-4c8d-9ca5-ff5fb5239c78.jpg?v=1754476233",
+    "alt": "WOLFBOX G900 TriPro Bumper Version 3 Channel Rearview Mirror - WOLFBOX"
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/2_14da3d6b-c25c-452d-a5f3-acdb58a5821a.jpg?v=1776758212",
+    "alt": "WOLFBOX HDR Rearview Mirror Dash Cam with 5.8GHz WiFi App Control 4K G900TriPro - WOLFBOX"
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/3_0b0dc662-c54c-4bad-855d-2cb2decf3814.jpg?v=1776758212",
+    "alt": "WOLFBOX G900TriPro Bumper Version 3 Channel Overland Rearview Mirror - WOLFBOX"
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/4_8cb7ab3e-b07b-461d-b14e-b9c3eeb54057.jpg?v=1776758212",
+    "alt": "WOLFBOX HDR Rearview Mirror Dash Cam with 5.8GHz WiFi App Control 4K G900TriPro - WOLFBOX"
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/5_1943cac5-7a03-47cf-84e3-3504d04d13b6.jpg?v=1776758212",
+    "alt": "WOLFBOX HDR Rearview Mirror Dash Cam with 5.8GHz WiFi App Control 4K G900TriPro - WOLFBOX"
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/6_1ac50b2b-6650-4e02-968e-686f00e9e4c5.jpg?v=1776758212",
+    "alt": "WOLFBOX G900TriPro Bumper Version 3 Channel Overland Rearview Mirror - WOLFBOX"
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/7_35cbcc67-5061-460d-bfd6-d323bb29d663.jpg?v=1755258237",
+    "alt": "WOLFBOX G900TriPro Bumper Version 3 Channel Rearview Mirror Cam - WOLFBOX"
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/20250227-112917.jpg?v=1755258237",
+    "alt": "WOLFBOX G900TriPro Bumper Version 3 Channel Rearview Mirror Cam - WOLFBOX"
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/9_aa54af60-f76b-4043-994e-e5b06277dd06.jpg?v=1760694870",
+    "alt": "WOLFBOX G900TriPro Bumper Version 3 Channel Rearview Mirror Dash Camera Mirror Camera - WOLFBOX"
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/oem_fitment.png?v=1784110818",
+    "alt": "WOLFBOX G900TriPro Bumper Version 3 Channel Overland Rearview Mirror - WOLFBOX"
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/20251106-143058.jpg?v=1776758212",
+    "alt": "WOLFBOX G900TriPro Bumper Version 4K Sony STARVIS 2 Mirror Dash Cam with Exclusive 30-Month Warranty - WOLFBOX"
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/microSD_card_recommendation.webp?v=1777014503",
+    "alt": "Recording duration for SD cards of different capacities at various resolutions"
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/WOLFBOX_G900TP_bumper_basic_pack.webp?v=1794812066",
+    "alt": "WOLFBOX G900TP bumper basic pack"
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/G900tripro_bumper_extended_pack.webp?v=1794811993",
+    "alt": "G900TriPro Bumper Version Mirror Dash Cam - WOLFBOX"
+   },
+   {
+    "type": "embed",
+    "src": "https://player.vimeo.com/video/1133733343",
+    "poster": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/preview_images/2078432543-8c1fdec34f36c573d682852223f9372b6cad1587a804257a676bd93e5fec8c94-d_295x166_1d202a5a-e437-4a25-b40d-a6919cc5492c.jpg?v=1762327340",
+    "alt": ""
+   },
+   {
+    "type": "embed",
+    "src": "https://www.youtube.com/embed/xOP9zfuOWrk?rel=0&modestbranding=1",
+    "poster": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/preview_images/hqdefault_20a7e42f-a0c7-48b3-8fde-ac0c9664cd32.jpg?v=1773830525",
+    "alt": ""
+   }
+  ],
+  "priceRange": [
+   399.99,
+   435.28
+  ],
+  "line": [
+   {
+    "t": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/1_4958e4ac-5b0c-4c8d-9ca5-ff5fb5239c78.jpg?v=1754476233",
+    "alt": "G900TriPro Bumper Version Mirror Dash Cam"
+   }
+  ],
+  "ovImg": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/3_0b0dc662-c54c-4bad-855d-2cb2decf3814.jpg?v=1776758212"
+ },
+ "light": {
+  "handle": "wolfbox-tl2000-telescopic-camping-light",
+  "title": "TL2000 Telescopic Camping Light",
+  "subtitle": "2,000 Lumens · Up to 8 ft Height · 110 hrs on Low",
+  "eyebrow": "Light Up Your Campsite",
+  "rating": {
+   "value": 5.0,
+   "count": 70,
+   "label": "70 reviews"
+  },
+  "price": 139.99,
+  "compareAt": 279.98,
+  "promo": {
+   "label": "CHRISTMAS SALE",
+   "off": "50%OFF",
+   "note": "Auto-Applied",
+   "code": ""
+  },
+  "finance": "Zero interest 4 payments, or from $25.27/mo",
+  "trust": [
+   "30-Mo. Warranty (24 mo + 6 mo official-site extra)",
+   "30-Day Returns",
+   "24/7 Support"
+  ],
+  "art": {
+   "lead": "ONE LIGHT, MULTIPLE SETUPS",
+   "big": "LIGHT UP\nMORE OF THE NIGHT",
+   "sub": "挂起 · 桌上 · 撑起，一盏灯照亮整个营地"
+  },
+  "points": [
+   {
+    "k": "2,000 lm",
+    "v": "Light Up Your Campsite",
+    "note": ""
+   },
+   {
+    "k": "Up to 110 hrs",
+    "v": "On One Charge",
+    "note": ""
+   },
+   {
+    "k": "Up to 8 ft",
+    "v": "Light from Above",
+    "note": ""
+   },
+   {
+    "k": "Power Bank",
+    "v": "Charge Your Devices",
+    "note": ""
+   },
+   {
+    "k": "Remote Control",
+    "v": "Adjust from Your Seat",
+    "note": ""
+   },
+   {
+    "k": "4 Ways",
+    "v": "Hang, Stand or Place It",
+    "note": ""
+   }
+  ],
+  "options": {
+   "label": "Quantity",
+   "kind": "pack",
+   "items": [
+    {
+     "title": "1-Pack",
+     "price": 279.98,
+     "note": "One lamp, full kit"
+    },
+    {
+     "title": "2 × TL2000",
+     "price": 599.96,
+     "note": "Pair for larger campsites"
+    }
+   ]
+  },
+  "overview": {
+   "title": "What Sets TL2000 Apart",
+   "lead": "Built for camping. Useful almost anywhere — from the campsite and backyard to the garage.",
+   "bullets": [
+    "Up to 2,000 lumens covering as much as 1,000 ft² — far beyond a typical 500–600 lm handheld lantern",
+    "Telescopic stand extends to 8 ft so light comes from above, not from eye level",
+    "Stepless brightness plus 5 presets, and 4 main colors + RGB ambient",
+    "49.58Wh rechargeable battery: ~5 hrs at max brightness, up to 110 hrs at lowest",
+    "18W USB-C PD charging — 2.5 hrs to 80%, 4 hrs to full",
+    "Remote control + on-unit buttons, and a 1/4\"-20 threaded mount for third-party rigs"
+   ]
+  },
+  "features": [
+   {
+    "title": "Ready in 3 Simple Steps",
+    "desc": "Attach the light head to the floor or tabletop stand, extend the telescopic pole to your height, then control it with the remote or the on-unit buttons.",
+    "img": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/20.webp?v=1794206979"
+   },
+   {
+    "title": "One Light, Multiple Setups",
+    "desc": "Hang it under the car hood for nighttime repairs or inside the tent. Set it on a camping table for a cozy glow. Raise it on the full-size stand to light up your whole campsite.",
+    "img": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/tl2000_multi_scenario.webp?v=1794206970"
+   },
+   {
+    "title": "Light for Every Moment",
+    "desc": "6700K white for clear visibility, 2800K warm white, 1500K amber, and red for night use — plus 6 RGB ambient colors with pausable breathing effects.",
+    "img": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/bb0648c3880e4a76a62c480563ad3ec9.webp?v=1794206968"
+   },
+   {
+    "title": "Power That Lasts Beyond the Weekend",
+    "desc": "A 49.58Wh Li-ion battery and 18W USB-C PD fast charging keep the light going long after sunset — and can top up your phone.",
+    "img": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/18_7f5911fb-3f82-4ee4-bfcd-418d8dc0a34a.webp?v=1794206976"
+   }
+  ],
+  "specs": [
+   [
+    "Brightness",
+    "40–2000 lm"
+   ],
+   [
+    "Illumination Coverage",
+    "Up to 1,000 ft²"
+   ],
+   [
+    "Maximum Height",
+    "Up to 8 ft"
+   ],
+   [
+    "Lighting Pattern",
+    "180° / 360°"
+   ],
+   [
+    "Color Temperature",
+    "Warm White 2800K / Cool White 6700K / Amber 1500K"
+   ],
+   [
+    "Red Light",
+    "Built-in Red Light Mode"
+   ],
+   [
+    "RGB Ambient Lighting",
+    "6 colors + pausable breathing effects"
+   ],
+   [
+    "Memory Mode",
+    "Remembers last brightness level and mode"
+   ],
+   [
+    "Runtime",
+    "~5 hrs at max / up to 110 hrs at lowest (180° mode)"
+   ],
+   [
+    "Battery",
+    "49.58Wh rechargeable Li-ion"
+   ],
+   [
+    "Charging",
+    "18W USB-C PD"
+   ],
+   [
+    "Charging Time",
+    "~2.5 hrs to 80% / 4 hrs to full"
+   ],
+   [
+    "Lamp Head",
+    "Detachable, 1/4\"-20 threaded mount"
+   ],
+   [
+    "Stand Folded Length",
+    "21.65 in"
+   ],
+   [
+    "Total Weight",
+    "4.5 lb"
+   ],
+   [
+    "Control",
+    "Remote control + on-unit controls"
+   ]
+  ],
+  "fitment": {
+   "title": "Where It Fits",
+   "kind": "scene",
+   "note": "Not vehicle-specific — designed for campsite, backyard, garage and vehicle-side use.",
+   "cols": [
+    "Scene",
+    "Setup",
+    "Note"
+   ],
+   "rows": [
+    [
+     "Campsite",
+     "Full-size floor stand",
+     "Lights up to 8 ft above ground"
+    ],
+    [
+     "Camping table",
+     "Tabletop stand",
+     "Cozy glow for meals and relaxing"
+    ],
+    [
+     "Under car hood / tent",
+     "Hang by hook",
+     "Hands-free light for repairs"
+    ],
+    [
+     "Workshop & garage",
+     "Hang or stand",
+     "Home backup for outages and projects"
+    ]
+   ]
+  },
+  "install": {
+   "title": "Setup & What's in the Box",
+   "est": "Under 1 minute",
+   "steps": [
+    "Secure the light head to the floor stand or tabletop stand.",
+    "Extend the telescopic pole to your desired height.",
+    "Power on, then adjust brightness, color and mode with the remote or the buttons."
+   ],
+   "box": [
+    "TL2000 lamp head",
+    "Telescopic pole",
+    "Floor stand",
+    "Tabletop stand",
+    "Hook",
+    "Remote control",
+    "USB-C charging cable"
+   ],
+   "guide": "https://wolfbox.com/products/wolfbox-tl2000-telescopic-camping-light"
+  },
+  "video": {
+   "title": "See It In Action",
+   "sub": "One lamp, every setup — from campsite to garage",
+   "kind": "mp4",
+   "src": "https://cdn.shopify.com/videos/c/vp/6b1775898fe14cbeac20702f1a61e28e/6b1775898fe14cbeac20702f1a61e28e.HD-720p-1.6Mbps-98218344.mp4",
+   "poster": null,
+   "shots": "media"
+  },
+  "reviews": {
+   "title": "What Campers Say",
+   "items": [
+    {
+     "n": "Verified Buyer",
+     "stars": 5,
+     "date": "2026",
+     "text": "I am very happy with how it lights up my camping area."
+    },
+    {
+     "n": "Verified Buyer",
+     "stars": 5,
+     "date": "2026",
+     "text": "Easy to set-up and operate."
+    },
+    {
+     "n": "Verified Buyer",
+     "stars": 5,
+     "date": "2026",
+     "text": "The remote is actually one of my favorite features."
+    },
+    {
+     "n": "Verified Buyer",
+     "stars": 5,
+     "date": "2026",
+     "text": "Used it for several nights and didn't need to charge it."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "How long is TL2000 covered under warranty?",
+    "a": "TL2000 comes with a 2-year manufacturer warranty. When you purchase directly from the WOLFBOX official website, you’ll get an extra 6 months of coverage at no additional cost, for a total of 30 months."
+   },
+   {
+    "q": "What materials is the TL2000 made of?",
+    "a": "The TL2000 features a durable PC plastic light head and a sturdy stand made with aluminum alloy and iron components. It’s built for everyday use at campsites, in backyards, and around the garage."
+   },
+   {
+    "q": "Which light mode should I use?",
+    "a": "It depends on what you’re doing. Cool white is great for tasks that need clear visibility, warm white creates a cozy atmosphere, amber offers a softer, low-glare glow, and red light is useful when you want less harsh light at night."
+   },
+   {
+    "q": "Can I return TL2000 if it’s not right for me?",
+    "a": "You can request a return within 30 days of delivery."
+   },
+   {
+    "q": "Can I use TL2000 at home, too?",
+    "a": "Absolutely. TL2000 is handy for power outages, garage projects, home repairs, and other situations where you need extra light. Set it on a stable surface or secure it with a compatible mount for hands-free lighting."
+   },
+   {
+    "q": "Can I attach TL2000 to other mounts or accessories?",
+    "a": "Yes. TL2000 has a threaded mounting point that works with compatible accessories. You can use it with suitable third-party mounts or other setups, depending on how and where you want to position the light."
+   }
+  ],
+  "gallery": [
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/4_12ff8263-e26d-4984-a3cf-baabf4f19d93.webp?v=1794206966",
+    "alt": "WOLFBOX TL2000 Telescopic Camping Light - WOLFBOX"
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/bb0648c3880e4a76a62c480563ad3ec9.webp?v=1794206968",
+    "alt": "WOLFBOX TL2000 Telescopic Camping Light - WOLFBOX"
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/tl2000_multi_scenario.webp?v=1794206970",
+    "alt": "TL2000 Telescopic Camping Light | 30-Month Warranty - WOLFBOX"
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/17_c01157b9-d273-480c-aab0-bb98be884cb0.webp?v=1794206972",
+    "alt": "WOLFBOX TL2000 Telescopic Camping Light - WOLFBOX"
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/18_7f5911fb-3f82-4ee4-bfcd-418d8dc0a34a.webp?v=1794206976",
+    "alt": "WOLFBOX TL2000 Telescopic Camping Light - WOLFBOX"
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/tl2000_dimmed.webp?v=1796204150",
+    "alt": "TL2000 Telescopic Camping Light - WOLFBOX"
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/1_24db08af-4589-497c-952e-867122ac04b1.webp?v=1794206974",
+    "alt": "WOLFBOX TL2000 Telescopic Camping Light - WOLFBOX"
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/21.webp?v=1794206978",
+    "alt": "WOLFBOX TL2000 Telescopic Camping Light - WOLFBOX"
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/20.webp?v=1794206979",
+    "alt": "WOLFBOX TL2000 Telescopic Camping Light - WOLFBOX"
+   },
+   {
+    "type": "video",
+    "src": "https://cdn.shopify.com/videos/c/vp/6b1775898fe14cbeac20702f1a61e28e/6b1775898fe14cbeac20702f1a61e28e.HD-720p-1.6Mbps-98218344.mp4",
+    "poster": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/preview_images/6b1775898fe14cbeac20702f1a61e28e.thumbnail.0000000000.jpg?v=1792483796",
+    "alt": ""
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/packlist_6025edb3-5bb7-4f5b-a077-fab0eab73d3d.webp?v=1794206981",
+    "alt": "TL2000 Telescopic Camping Light | 30-Month Warranty - WOLFBOX"
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/tl2000_all.webp?v=1794206983",
+    "alt": "WOLFBOX TL2000 Telescopic Camping Light - WOLFBOX"
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/TL2000_hook.webp?v=1794206985",
+    "alt": "WOLFBOX TL2000 Telescopic Camping Light - WOLFBOX"
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/tl2000_screw.webp?v=1794206987",
+    "alt": "WOLFBOX TL2000 Telescopic Camping Light - WOLFBOX"
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/tl2000_tripo.webp?v=1794206988",
+    "alt": "WOLFBOX TL2000 Telescopic Camping Light - WOLFBOX"
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/TL2000_pole.webp?v=1794206991",
+    "alt": "WOLFBOX TL2000 Telescopic Camping Light - WOLFBOX"
+   }
+  ],
+  "priceRange": [
+   279.98,
+   599.96
+  ],
+  "line": [
+   {
+    "t": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/4_12ff8263-e26d-4984-a3cf-baabf4f19d93.webp?v=1794206966",
+    "alt": "TL2000 Telescopic Camping Light"
+   }
+  ],
+  "ovImg": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/tl2000_multi_scenario.webp?v=1794206970"
+ },
+ "steps": {
+  "handle": "power-running-boards-chevy-gmc-1500-22-26-2500hd-3500hd-24-26",
+  "title": "Power Running Boards",
+  "subtitle": "for 2022–2026 Chevy Silverado / GMC Sierra 1500 & 2024–2027 2500HD / 3500HD",
+  "eyebrow": "Ultra-Tough. Ultra-Smart. Ultra-Stealth.",
+  "rating": {
+   "value": 4.9,
+   "count": 18,
+   "label": "18 reviews"
+  },
+  "price": 999.99,
+  "compareAt": 1099.99,
+  "promo": {
+   "label": "CHRISTMAS SALE",
+   "off": "$100 OFF",
+   "note": "Auto-Applied",
+   "code": "PRBXMAS26"
+  },
+  "finance": "0% APR or from $68.62/mo",
+  "trust": [
+   "5-Year Limited Warranty",
+   "100% Bolt-On — No Drilling",
+   "IP67 Waterproof Motor"
+  ],
+  "art": {
+   "lead": "STEP UP. STAND OUT.",
+   "big": "DEPLOYS IN\n1.5 SECONDS",
+   "sub": "自动感应 · 无需钻孔 · 收回不占离地间隙"
+  },
+  "points": [
+   {
+    "k": "1.5s",
+    "v": "Rapid Deploy",
+    "note": "Door-triggered"
+   },
+   {
+    "k": "660 lbs",
+    "v": "Load Capacity",
+    "note": "Per side"
+   },
+   {
+    "k": "-40°F",
+    "v": "Arctic Tested",
+    "note": "to 176°F"
+   },
+   {
+    "k": "IP67",
+    "v": "Waterproof Motor",
+    "note": "Sealed system"
+   },
+   {
+    "k": "LED",
+    "v": "Integrated Lighting",
+    "note": "Auto on deploy"
+   },
+   {
+    "k": "CAN",
+    "v": "Bus Wiring",
+    "note": "No magnetic switch"
+   }
+  ],
+  "options": {
+   "label": "Select Vehicle",
+   "kind": "vehicle",
+   "vehicles": [
+    {
+     "title": "Chevy/GMC 1500",
+     "years": "2022–2026"
+    },
+    {
+     "title": "Chevy/GMC 2500 HD / 3500 HD",
+     "years": "2024–2027"
+    }
+   ],
+   "items": [
+    {
+     "title": "Chevy/GMC 1500 | Crew Cab",
+     "price": 1099.99,
+     "note": "2022–2026"
+    },
+    {
+     "title": "GMC 1500 (22–26) | Chevy/GMC 2500 HD/3500 HD (24–27) | Crew Cab",
+     "price": 1099.99,
+     "note": "Full range"
+    }
+   ]
+  },
+  "overview": {
+   "title": "Built Tough, Built Smart",
+   "lead": "Custom-engineered for the 2022–2026 Chevy Silverado / GMC Sierra 1500 and 2024–2027 2500/3500 HD, the system deploys in 1.5s to complement the bold stance and premium tech of your truck.",
+   "bullets": [
+    "Arctic-tested (-40°F): high-torque motor breaks through heavy ice and snow buildup",
+    "Massive 660 lbs capacity per side, built from 6063-T5 aircraft-grade aluminum",
+    "IP67 waterproof motor — survives deep mud, pressure washes and corrosive road salt",
+    "High-clearance stealth design: retracts flush under the rocker panel",
+    "Integrated LED lighting illuminates the 6-inch anti-slip surface on deploy",
+    "Single-motor design with 61.1 N·m forward / 56 N·m reverse torque"
+   ]
+  },
+  "features": [
+   {
+    "title": "BUILT TOUGH",
+    "desc": "660 lbs load capacity per side, 6063-T5 aluminum construction, dual-stage electrophoresis + textured powder coat finish, and PTFE-coated military-grade hinges with stainless steel pins.",
+    "img": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/power-running-boards-wolfbox-gear.webp?v=1793872501"
+   },
+   {
+    "title": "PERFORMANCE",
+    "desc": "Fully sealed IP67 motors rated from -40°F to 176°F, high-torque output that cuts through ice, snow and mud, and rapid 1.5-second deployment.",
+    "img": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/all-weather-electric-running-boards-dual-torque-motor.webp?v=1793872502"
+   },
+   {
+    "title": "DESIGN & SAFETY",
+    "desc": "Retracts flush to preserve maximum ground clearance, 6-inch aggressive non-slip surface, dual automatic LED lighting, plus anti-pinch auto-stop with a 3-second safety delay.",
+    "img": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/stealth-power-steps-max-ground-clearance-off-road-power-running-board.webp?v=1793872509"
+   },
+   {
+    "title": "INSTALLATION",
+    "desc": "100% bolt-on using factory frame mounting points — no drilling. CAN bus wiring reads door signals directly, eliminating unreliable magnetic switches.",
+    "img": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/power-running-boards-installation-kit-complete-package.webp?v=1793872511"
+   }
+  ],
+  "specs": [
+   [
+    "Load Capacity",
+    "660 lbs (per side)"
+   ],
+   [
+    "Motor System",
+    "Single high-torque IP67 motor"
+   ],
+   [
+    "Step Coverage",
+    "Full cab length"
+   ],
+   [
+    "Step Width",
+    "6-inch wide comfort step"
+   ],
+   [
+    "Step Material",
+    "Heavy-duty aluminum"
+   ],
+   [
+    "Step Finish",
+    "Rust-resistant E-coating + powder coating"
+   ],
+   [
+    "Installation",
+    "No-drill rocker mount"
+   ],
+   [
+    "Warranty",
+    "5-year limited warranty"
+   ],
+   [
+    "Forward Torque",
+    "61.1 N·m"
+   ],
+   [
+    "Reverse Torque",
+    "56 N·m"
+   ],
+   [
+    "Operating Temp.",
+    "-40°F ~ 176°F"
+   ],
+   [
+    "Mount",
+    "100% bolt-on, factory points"
+   ]
+  ],
+  "fitment": {
+   "title": "Fitment",
+   "kind": "vehicle",
+   "note": "Includes Diesel models. Does not fit 2022 Silverado / Sierra 1500 LTD and Limited models.",
+   "cols": [
+    "Year",
+    "Make",
+    "Model",
+    "Cab"
+   ],
+   "rows": [
+    [
+     "2022–2026",
+     "Chevy",
+     "Silverado 1500",
+     "Crew Cab"
+    ],
+    [
+     "2022–2026",
+     "GMC",
+     "Sierra 1500",
+     "Crew Cab"
+    ],
+    [
+     "2024–2027",
+     "Chevy",
+     "Silverado 2500 HD",
+     "Crew Cab"
+    ],
+    [
+     "2024–2027",
+     "GMC",
+     "Sierra 2500 HD",
+     "Crew Cab"
+    ],
+    [
+     "2024–2027",
+     "Chevy",
+     "Silverado 3500 HD",
+     "Crew Cab"
+    ],
+    [
+     "2024–2027",
+     "GMC",
+     "Sierra 3500 HD",
+     "Crew Cab"
+    ]
+   ]
+  },
+  "install": {
+   "title": "Installation",
+   "est": "Est. install time 1–2 hours",
+   "steps": [
+    "Bolt the step brackets / actuators to the factory frame mounting points — no drilling.",
+    "Route the main harness and plug in the CAN bus ECU for door-signal reading.",
+    "Install the LED lights with the Y-harness and confirm step lighting.",
+    "Test auto-deploy on door open, then run the anti-pinch stop once to verify safety delay."
+   ],
+   "box": [
+    "Running Boards × 2",
+    "Electric EBoard × 2",
+    "Step brackets / actuators × 4",
+    "ECU × 1",
+    "LED lights × 4",
+    "Main harness × 1",
+    "LED Y-harness × 2"
+   ],
+   "guide": "https://helpcenter.wolfbox.com/articles/articles/870073716663967744"
+  },
+  "video": {
+   "title": "See It Installed",
+   "sub": "Real fitment, real deployment, real light",
+   "kind": "shots",
+   "src": null,
+   "poster": null,
+   "shots": "media"
+  },
+  "reviews": {
+   "title": "Owner Feedback",
+   "items": [
+    {
+     "n": "Verified Buyer",
+     "stars": 5,
+     "date": "2026",
+     "text": "The steps drop the second the door opens and the LED lights come on with them. Looks factory, not add-on."
+    },
+    {
+     "n": "Verified Buyer",
+     "stars": 5,
+     "date": "2026",
+     "text": "Bolted them on in the snow with no drilling. Heavy-duty feel, and they still tuck in tight under the rocker."
+    },
+    {
+     "n": "Verified Buyer",
+     "stars": 5,
+     "date": "2026",
+     "text": "Anti-pinch works exactly as described. I keep them deployed while washing the truck."
+    },
+    {
+     "n": "Verified Buyer",
+     "stars": 5,
+     "date": "2026",
+     "text": "Instant access for my kids and my gear. The 6-inch step with the texture is easy to land on in the dark."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "Will this single-motor running board get stuck or fail to deploy in heavy mud, ice, or snow compared to dual-motor versions?",
+    "a": "No. It is engineered to operate smoothly and reliably, even in extreme conditions. Here's why: - **IP67 Fully Sealed Motor:** The motor is completely sealed against water, mud, and snow, preventing debris buildup and internal freezing that can cause mechanical jams. - **High-Torque Ice-Breaking Performance:** Successfully tested in temperatures as low as **-40°C (-40°F)** . Delivering up to **61.1 N·m** of forward torque and **56 N·m** in reverse, the motor has the power to break through thick ice, packed snow, and heavy mud without stalling or getting stuck. - **Superior Reliability:** Compared with more complex dual-motor systems, our streamlined single-motor design eliminates the risk of motor synchronization issues and linkage failures. The result is a lower mechanical failure rate and greater long-term reliability in harsh outdoor environments."
+   },
+   {
+    "q": "How do I keep the power running boards deployed while washing the vehicle?",
+    "a": "You can keep the running boards extended by activating the built-in anti-pinch resistance feature: Open the door to let the running board fully deploy. Close the door while applying slight downward pressure with your foot on the step. As it begins to retract, it will detect the resistance and stop, remaining in the deployed position even with the door closed. Note: To resume normal automatic operation, simply open and close the door again."
+   },
+   {
+    "q": "How do the power running boards work?",
+    "a": "It’s fully automated. The boards deploy when the door opens and retract when the door closes. We use advanced CAN bus technology to read door signals directly, eliminating the need for unreliable magnetic switches."
+   },
+   {
+    "q": "Can these running boards be used in rain and snow?",
+    "a": "Absolutely. They are built for it. All components, including the IP67-rated motor and connectors, are weatherproof and sealed tight. They are tested from -40°F to 176°F to ensure flawless performance."
+   },
+   {
+    "q": "How much weight can these steps really hold?",
+    "a": "We built them strong! Each side has a proven load capacity of up to 660 lbs. Feel free to load up your gear or stand side-by-side with a buddy—they can take it."
+   },
+   {
+    "q": "Are the steps slip-resistant?",
+    "a": "Yes. The 6-inch wide platform features an aggressive textured surface designed to provide maximum grip, even with wet or muddy boots."
+   },
+   {
+    "q": "Is there lighting included?",
+    "a": "Yes, there is! Integrated LED lighting automatically illuminates the step surface when the board extends, dramatically improving visibility and safety for those late-night entries."
+   },
+   {
+    "q": "Will the electric running board pinch or trap my foot when the step retracts?",
+    "a": "Safety first! Our boards include an auto-stop anti-pinch function that instantly halts movement if an obstruction is detected. Plus, there’s a 3-second safety delay before retraction just to give you extra peace of mind."
+   },
+   {
+    "q": "Will these steps reduce my truck's ground clearance?",
+    "a": "Nope! That’s the beauty of them. When retracted, the boards fit snugly against the vehicle body, ensuring you maintain your maximum ground clearance for optimal off-road capability."
+   },
+   {
+    "q": "Do the mounting brackets require drilling?",
+    "a": "No drilling required. This is a 100% bolt-on installation. Our brackets utilize the designated factory mounting points on your truck’s frame. Check out our installation video above for a detailed walkthrough specific to your vehicle. Details"
+   },
+   {
+    "q": "What is the step drop and ground clearance of the power running boards?",
+    "a": "Specifications vary slightly depending on your vehicle's size: **Step Drop (vertical distance from the door sill to the step):** Full-size / Large vehicles: 13–15 inches Mid-size / Compact vehicles: 11–14 inches **Ground Clearance (vertical distance from the deployed step to the ground):** Full-size / Large vehicles: 11–14 inches Mid-size / Compact vehicles: 11–13 inches"
+   }
+  ],
+  "gallery": [
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/wolfbox-power-running-boards-retractable-side-steps.webp?v=1793872499",
+    "alt": "WOLFBOX retractable power running boards deployed on a rugged truck for ultimate vehicle access."
+   },
+   {
+    "type": "video",
+    "src": "https://cdn.shopify.com/videos/c/vp/328d562c082b4ad8a24448fcbf85c3ae/328d562c082b4ad8a24448fcbf85c3ae.HD-720p-4.5Mbps-94555296.mp4",
+    "poster": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/preview_images/328d562c082b4ad8a24448fcbf85c3ae.thumbnail.0000000000.jpg?v=1789537394",
+    "alt": ""
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/all-weather-electric-running-boards-dual-torque-motor.webp?v=1793872502",
+    "alt": "All-weather electric running boards with 2X torque motor operating smoothly in freezing ice and snow."
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/power-running-boards-wolfbox-gear.webp?v=1793872501",
+    "alt": "WOLFBOX Electric Retractable Side Steps for 2021-2026 F150 Supercrew Cab, 2022-2026 F150 Lightning EV/F250/F350/F450/F550 - WOLFBOX"
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/heavy-duty-truck-steps-660lb-load-capacity.webp?v=1793872504",
+    "alt": "Heavy-duty power running boards supporting 660 lbs for maximum reliability and passenger safety."
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/automatic-side-steps-with-integrated-led-lights.gif?v=1793872447",
+    "alt": "Automatic side steps with integrated LED lights for safe entry and fast 1.5s deployment."
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/stealth-power-steps-max-ground-clearance-off-road-power-running-board.webp?v=1793872509",
+    "alt": "Stealthy power steps tucked away to maintain maximum ground clearance and factory off-road looks."
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/power-running-boards-installation-kit-complete-package.webp?v=1793872511",
+    "alt": "Complete power running boards kit including steps, motors, brackets, and wiring for easy installation."
+   },
+   {
+    "type": "embed",
+    "src": "https://www.youtube.com/embed/UJWf-y2eKlg?rel=0&modestbranding=1",
+    "poster": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/preview_images/hqdefault_41956589-8f2a-4c9a-aa64-19dbde991355.jpg?v=1794474615",
+    "alt": ""
+   },
+   {
+    "type": "embed",
+    "src": "https://www.youtube.com/embed/580NRXABvlI?rel=0&modestbranding=1",
+    "poster": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/preview_images/hqdefault_008a909a-3553-4ffb-ad83-d408918302f1.jpg?v=1794474642",
+    "alt": ""
+   }
+  ],
+  "priceRange": [
+   1099.99,
+   1099.99
+  ],
+  "line": [
+   {
+    "t": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/wolfbox-power-running-boards-retractable-side-steps.webp?v=1793872499",
+    "alt": "Power Running Boards"
+   }
+  ],
+  "ovImg": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/heavy-duty-truck-steps-660lb-load-capacity.webp?v=1793872504"
+ },
+ "cmp": {
+  "handle": "off-road-air-compressor-high-cfm-dual-cylinder-tire-inflator-wolfbox-hyperflow-60d",
+  "title": "HyperFlow 60D Off-Road Air Compressor",
+  "subtitle": "Dual-Cylinder High-CFM · 5 CFM @ 40 PSI · 150 PSI Max",
+  "eyebrow": "Expedition-Grade Off-Road Power",
+  "rating": {
+   "value": 5.0,
+   "count": 76,
+   "label": "76 reviews"
+  },
+  "price": 369.99,
+  "compareAt": null,
+  "promo": {
+   "label": "CHRISTMAS SALE",
+   "off": "SAVE NOW",
+   "note": "Auto-Applied",
+   "code": ""
+  },
+  "finance": "Zero interest 4 payments",
+  "trust": [
+   "2-Year Warranty",
+   "30-Day Returns",
+   "24/7 Support"
+  ],
+  "art": {
+   "lead": "AIR UP FASTER. WORK LONGER.",
+   "big": "5 CFM\nAT 40 PSI",
+   "sub": "双缸 · 双风扇散热 · 100% 占空比"
+  },
+  "points": [
+   {
+    "k": "5 CFM",
+    "v": "At 40 PSI",
+    "note": "3.4 CFM @ 100 PSI"
+   },
+   {
+    "k": "60 min",
+    "v": "Continuous Runtime",
+    "note": "100% duty cycle"
+   },
+   {
+    "k": "150 PSI",
+    "v": "Max Output",
+    "note": "Tires up to 40\""
+   },
+   {
+    "k": "±2 PSI",
+    "v": "Auto-Stop Precision",
+    "note": "Set and walk away"
+   },
+   {
+    "k": "25.4 ft",
+    "v": "Extended Hose",
+    "note": "Reach all 4 corners"
+   },
+   {
+    "k": "Dual Fan",
+    "v": "Smart Cooling",
+    "note": "No power fade"
+   }
+  ],
+  "options": {
+   "label": "Edition",
+   "kind": "bundle",
+   "items": [
+    {
+     "title": "Standard Edition",
+     "price": 369.99,
+     "note": "Machine + basic kit"
+    },
+    {
+     "title": "Off-Road Edition",
+     "price": 576.0,
+     "note": "+ 4-tire fast-sync system"
+    },
+    {
+     "title": "Trailer Edition",
+     "price": 402.99,
+     "note": "+ extended hose for trailers & large RVs"
+    },
+    {
+     "title": "Complete Bundle",
+     "price": 593.0,
+     "note": "Machine + hose + 4-tire system"
+    }
+   ]
+  },
+  "overview": {
+   "title": "Engineered for Heavy-Duty Rigs & RVs",
+   "lead": "Deliver relentless output for off-road rigs and RVs — fast, stable, and built for heavy loads.",
+   "bullets": [
+    "Twin 2.36-inch cylinders deliver 5 CFM @ 40 PSI and 3.4 CFM @ 100 PSI",
+    "100% duty cycle at 40 PSI — up to 60 minutes of continuous airflow with zero slowdown",
+    "150 PSI max output handles tires up to 40 inches and 6-wheel Class A dually rigs on 275/70R22.5",
+    "Exclusive dual-fan smart cooling maintains peak output without thermal shutdown",
+    "±2 PSI auto-stop precision — set the target pressure and walk away",
+    "25.4 ft (7.75 m) hose reaches all four corners without dragging the unit through dirt"
+   ]
+  },
+  "features": [
+   {
+    "title": "High-CFM Dual-Cylinder Power",
+    "desc": "Pumps out 5 CFM @ 40 PSI and 3.4 CFM @ 100 PSI, taking you from low trail pressure to street-legal pavement pressure in minutes.",
+    "img": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/wolfbox_air_compressor_performance.webp?v=1783433022"
+   },
+   {
+    "title": "60-Min Continuous Runtime",
+    "desc": "Run continuously for up to 60 minutes without thermal shutdowns — supports multi-vehicle recoveries with fade-free, unrelenting performance.",
+    "img": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/air-compressor-hyperflow-60d-duty-cycle-comparison_af22f38b-2bcd-4f83-a8e2-698810accc9d.webp?v=1793170504"
+   },
+   {
+    "title": "Active Smart Cooling",
+    "desc": "An exclusive dual-fan setup maintains peak performance during heavy, extended or multi-vehicle use. No power fade, just continuous high-volume air.",
+    "img": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/air-compressor-hyperflow-60d-smart-cooling-system.webp?v=1795089351"
+   },
+   {
+    "title": "±2 PSI Auto-Stop Precision",
+    "desc": "Set your target pressure and walk away — automatic shutoff prevents over-inflation and guarantees pinpoint accuracy with zero guesswork.",
+    "img": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/air-compressor-hyperflow-60d-auto-stop-feature.webp?v=1795089447"
+   }
+  ],
+  "specs": [
+   [
+    "Duty Cycle",
+    "100% continuous @ 40 PSI, 77°F (25°C)"
+   ],
+   [
+    "Cylinder",
+    "Twin 2.36-inch diameter"
+   ],
+   [
+    "Max Current",
+    "85 Amps"
+   ],
+   [
+    "Inflation Speed",
+    "37\"×12.5R17 (10→37 PSI): < 2'40\""
+   ],
+   [
+    "Max Pressure",
+    "150 PSI"
+   ],
+   [
+    "Sensor Accuracy",
+    "±2 PSI"
+   ],
+   [
+    "Air Hose Length",
+    "25.4 ft (7.75 m)"
+   ],
+   [
+    "Power Cord Length",
+    "7 ft (2.13 m)"
+   ],
+   [
+    "Operating Temperature",
+    "-4°F ~ 122°F (-20℃ ~ 50℃)"
+   ],
+   [
+    "Air Fitting",
+    "Standard 1/4\" NPT"
+   ],
+   [
+    "Input Voltage",
+    "DC 12V"
+   ],
+   [
+    "Dimensions",
+    "13.94\" × 5.43\" × 9.84\" (354×138×250 mm)"
+   ],
+   [
+    "Net Weight",
+    "18.1 lbs (8.2 kg)"
+   ],
+   [
+    "LED Light Power",
+    "3W"
+   ],
+   [
+    "Flow @ 0 PSI",
+    "6.2 CFM"
+   ],
+   [
+    "Flow @ 40 PSI",
+    "5.1 CFM"
+   ],
+   [
+    "Flow @ 100 PSI",
+    "3.4 CFM"
+   ],
+   [
+    "Flow @ 150 PSI",
+    "2.1 CFM"
+   ]
+  ],
+  "fitment": {
+   "title": "Vehicle & Tire Coverage",
+   "kind": "tire",
+   "note": "Lab test data; actual inflation time varies with tire and ambient temperature.",
+   "cols": [
+    "Tire Size",
+    "Vehicle Type",
+    "Pressure Range",
+    "Inflation Time"
+   ],
+   "rows": [
+    [
+     "285/70R17",
+     "Pickup",
+     "10 → 40 PSI",
+     "1:50"
+    ],
+    [
+     "37×12.5R17",
+     "Bronco",
+     "10 → 37 PSI",
+     "2:30"
+    ],
+    [
+     "37×13.5R17LT147L",
+     "Jeep",
+     "10 → 37 PSI",
+     "4:30"
+    ],
+    [
+     "ST225/75R15",
+     "Class C",
+     "60 → 80 PSI",
+     "1:02"
+    ]
+   ]
+  },
+  "install": {
+   "title": "Setup in 3 Steps",
+   "est": "Under 1 minute",
+   "steps": [
+    "Connect the 12V power leads to the battery — keep the engine running for extended use.",
+    "Attach the 1/4\" NPT hose to the tire valve stem and pick your target pressure.",
+    "Press start; the compressor auto-stops within ±2 PSI of your setting."
+   ],
+   "box": [
+    "HyperFlow 60D unit",
+    "25.4 ft air hose",
+    "7 ft power cord",
+    "1/4\" NPT fittings",
+    "Carry bag",
+    "User manual"
+   ],
+   "guide": "https://wolfbox.com/products/off-road-air-compressor-high-cfm-dual-cylinder-tire-inflator-wolfbox-hyperflow-60d"
+  },
+  "video": {
+   "title": "See It In Action",
+   "sub": "One compressor, four rigs, zero waiting",
+   "kind": "embed",
+   "src": "https://www.youtube.com/embed/OgQuP-qT9wE?rel=0&modestbranding=1",
+   "poster": null,
+   "shots": "media"
+  },
+  "reviews": {
+   "title": "From the Trail",
+   "items": [
+    {
+     "n": "Verified Buyer",
+     "stars": 5,
+     "date": "2026",
+     "text": "I aired up one tire from 43psi to 80psi in all of about 35 seconds. It used to take my old portable about 7-10 minutes to go from 18 to 40psi. The 25 ft hose is key for reaching all the tires. The auto shutoff is a key feature as well."
+    },
+    {
+     "n": "Verified Buyer",
+     "stars": 5,
+     "date": "2026",
+     "text": "This is a game changer for inflating tires. It is approximately 25 feet long, so you don't have to reposition the whole compressor like with cheaper kits. It has more than enough oomph to pressurize heavy duty truck tires too."
+    },
+    {
+     "n": "Verified Buyer",
+     "stars": 5,
+     "date": "2026",
+     "text": "Very solid option for people that frequently go off-road. I paired this with a 4-way inflation hose system, which worked beautifully. It is easy to use and very quickly inflated all 4 35-inch tires. The unit did not overheat."
+    },
+    {
+     "n": "Verified Buyer",
+     "stars": 4,
+     "date": "2026",
+     "text": "The reason I gave 4 stars instead of 5 is because I haven't had a chance to use it yet. Good quality carrying bag. So far very happy with the purchase."
+    }
+   ]
+  },
+  "faq": [
+   {
+    "q": "Can the off-road air compressor support other pneumatic tools?",
+    "a": "Yes. In Manual Mode, the unit can be connected to compatible pneumatic tools when used with an air blow gun or appropriate air accessories."
+   },
+   {
+    "q": "Is the inflation test data accurate?",
+    "a": "Yes. All test data is provided by WOLFBOX under controlled testing conditions. (Note: Test data provided by WOLFBOX internal testing; slight deviations may occur based on environmental factors.)"
+   },
+   {
+    "q": "Will the HyperFlow 60D damage my vehicle’s battery?",
+    "a": "**No.** When used correctly, it won’t damage your battery. **Keep your engine running** during inflation to let the alternator power the compressor."
+   },
+   {
+    "q": "What Class A RVs is it compatible with?",
+    "a": "Compatible with Class A RVs equipped with **up to six 295/80R22.5 tires** . For larger tire sizes or RVs with more than six tires, inflation times and performance may vary."
+   },
+   {
+    "q": "Can it be used on RVs with dual rear wheels?",
+    "a": "Yes, but RVs with dual rear wheels may require additional accessories such as a tire **valve extension** or **air hose extension** for easier access to the inner rear tires."
+   },
+   {
+    "q": "What is the difference between single cylinder and twin cylinder air compressor?",
+    "a": "Single‑cylinder air compressors are compact and suitable for light‑duty use, but their airflow drops significantly under high pressure; they are slower and prone to overheating under heavy loads. Twin-cylinder air compressors (also called dual motor air compressors) deliver substantially higher and more stable airflow, inflating much faster and maintaining performance under continuous, high‑pressure use without burning out. They are ideal for large tires, off‑road vehicles, and RVs."
+   }
+  ],
+  "gallery": [
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/air-compressor-hyperflow-60d-front-view.webp?v=1795089083",
+    "alt": "off road air compressor expedition-grade design Wolfbox HyperFlow 60D"
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/wolfbox_air_compressor_performance.webp?v=1783433022",
+    "alt": "Off-Road Air Compressor High-CFM Dual-Cylinder Tire Inflator | WOLFBOX HyperFlow 60D - WOLFBOX"
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/air-up-all-four-tires-30-percent-faster-wolfbox-hyperflow60d.webp?v=1795089266",
+    "alt": "Off-Road Air Compressor WOLFBOX HyperFlow 60D - WOLFBOX"
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/ready-for-any-terrain-wolfbox-hyperflow60d.webp?v=1795513690",
+    "alt": "ready for any terrain wolfbox hyperflow 60d"
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/air-compressor-hyperflow-60d-duty-cycle-comparison_af22f38b-2bcd-4f83-a8e2-698810accc9d.webp?v=1793170504",
+    "alt": "Best off road air compressor HyperFlow 60D with 60-min continuous run and 100% duty cycle inflating 4 rigs 16 tires "
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/air-compressor-hyperflow-60d-rv-tire-inflation.webp?v=1779177664",
+    "alt": "Air compressor for off road Wolfbox HyperFlow 60D inflating RV tires with 150 PSI max output "
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/air-compressor-hyperflow-60d-high-cfm-airflow-performance.webp?v=1790673505",
+    "alt": "Off-Road Air Compressor High-CFM Dual-Cylinder Tire Inflator | WOLFBOX HyperFlow 60D - WOLFBOX"
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/air-compressor-hyperflow-60d-smart-cooling-system.webp?v=1795089351",
+    "alt": "Off road air compressor HyperFlow 60D with active smart cooling preventing thermal shutdowns "
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/air-compressor-hyperflow-60d-auto-stop-feature.webp?v=1795089447",
+    "alt": "Portable air compressor for off roading HyperFlow 60D one-click start auto-stop feature ±2 PSI accuracy "
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/air-compressor-hyperflow-60d-copper-motor-durability.webp?v=1795089486",
+    "alt": "Twin air compressor HyperFlow 60D pure copper motor built to take abuse with 2-year warranty"
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/portable-design-wolfbox-hyperflow60d.webp?v=1795514279",
+    "alt": "portable design wolfbox hyperflow 60d"
+   },
+   {
+    "type": "embed",
+    "src": "https://www.youtube.com/embed/OgQuP-qT9wE?rel=0&modestbranding=1",
+    "poster": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/preview_images/hqdefault_1a8f3e08-59de-4a1c-8750-b01fc2130f7f.jpg?v=1794474680",
+    "alt": ""
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/three-edition-comparison-standard-offroad-trailer-wolfbox-hyperflow60d.webp?v=1789107327",
+    "alt": "Off-Road Air Compressor WOLFBOX HyperFlow 60D - WOLFBOX"
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/fast-sync-four-tire-air-up-and-down-system-wolfbox-hyperflow60d_24479590-57e6-43e2-8e96-d55afb592593.webp?v=1795089548",
+    "alt": "Off-Road Air Compressor WOLFBOX HyperFlow 60D - WOLFBOX"
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/air-compressor-hyperflow-60d-extended-hose-reach_af8e3ec6-28d5-454f-8131-54822d5fb1ee.webp?v=1780886020",
+    "alt": "Extended Hose for Off-Road Air Compressor | Trailers & Large RVs - WOLFBOX"
+   },
+   {
+    "type": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/ready-for-every-road-trip-extension-hose-and-four-tire-system-wolfbox-hyperflow60d_b59526bc-847e-43ac-a976-e2e41b6caea2.webp?v=1795089633",
+    "alt": "Off-Road Air Compressor WOLFBOX HyperFlow 60D - WOLFBOX"
+   }
+  ],
+  "priceRange": [
+   369.99,
+   593.0
+  ],
+  "line": [
+   {
+    "t": "image",
+    "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/air-compressor-hyperflow-60d-front-view.webp?v=1795089083",
+    "alt": "HyperFlow 60D Off-Road Air Compressor"
+   }
+  ],
+  "ovImg": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/air-up-all-four-tires-30-percent-faster-wolfbox-hyperflow60d.webp?v=1795089266"
+ }
+};
+
+const META = {
+  cmp:   {zh:'充气泵',   en:'HyperFlow 60D',        style:'越野便利硬核感',       styleEn:'Off-road utility'},
+  light: {zh:'露营灯',   en:'TL2000 Camping Light', style:'露营生活感',           styleEn:'Camp life'},
+  cam:   {zh:'记录仪',   en:'G900 TriPro Bumper',   style:'电子科技感',           styleEn:'Tech electronics'},
+  steps: {zh:'电动踏板', en:'Power Running Boards',  style:'改装科技生活便利感',   styleEn:'Mod-tech convenience'}
+};
+const ORDER = ['cmp','light','cam','steps'];
+const SEC_LABEL = {
+  showcase:'展示视频', overview:'综合卖点', features:'核心卖点', specs:'规格参数',
+  fitment:'车型适配', install:'安装指导', contact:'联系我们', faq:'常见问题', reviews:'用户评价'
+};
+
+let cur = ORDER[0];
+const $ = s => document.querySelector(s);
+const money = n => '$' + Number(n).toFixed(2);
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- helpers ---------- */
+function videoTile(d){
+  const g = d.gallery;
+  const vid = g.find(m=>m.type==='video');
+  const emb = g.find(m=>m.type==='embed');
+  if(d.video.kind==='embed' && d.video.src) return {kind:'embed', src:d.video.src, poster:(emb&&emb.poster)||null, label:d.video.title, tag:'Video'};
+  if(d.video.kind==='mp4' && d.video.src)     return {kind:'mp4',   src:d.video.src, poster:(vid&&vid.poster)||null, label:d.video.title, tag:'Video'};
+  if(vid) return {kind:'mp4', src:vid.src, poster:vid.poster, label:'Product film', tag:'Video'};
+  if(emb) return {kind:'embed', src:emb.src, poster:emb.poster, label:'Product film', tag:'Video'};
+  return null;
+}
+function showcaseTiles(d){
+  const t = [];
+  const v = videoTile(d);
+  if(v) t.push({...v, label:d.video.title, tag:'Video'});
+  d.gallery.filter(m=>m.type==='image').slice(0,7).forEach((m,i)=>{
+    t.push({kind:'image', src:m.src, poster:null, label:`Shot ${String(i+1).padStart(2,'0')}`, tag:'Gallery'});
+  });
+  return t;
+}
+
+/* ---------- right card ---------- */
+function pointsHTML(d){
+  return d.points.map(p=>`<div class="c-point"><b>${esc(p.k)}</b><span>${esc(p.v)}</span>${p.note?`<i>${esc(p.note)}</i>`:''}</div>`).join('');
+}
+function selectorHTML(d){
+  const o = d.options;
+  if(o.kind==='vehicle'){
+    const opts = o.items.map((it,i)=>`<option value="${i}">${esc(it.title)} — ${money(it.price)}</option>`).join('');
+    const chips = o.vehicles.map((v,i)=>`<button class="veh-chip${i===0?' on':''}" data-veh="${i}">${esc(v.title)} ${esc(v.years)}</button>`).join('');
+    return `<div class="sel-label">${esc(o.label)} <em>· 车型适配筛选</em></div>
+      <div class="filter-box"><select id="vehSelect">${opts}</select></div>
+      <div class="veh-chips">${chips}</div>`;
+  }
+  const rows = o.items.map((it,i)=>`<label class="radio${i===0?' on':''}" data-opt="${i}">
+      <input type="radio" name="opt" ${i===0?'checked':''} value="${i}">
+      <span class="rb"><span class="rt">${esc(it.title)}</span><span class="rn">${esc(it.note||'')}</span></span>
+      <span class="rp">${money(it.price)}</span></label>`).join('');
+  return `<div class="sel-label">${esc(o.label)}</div><div class="radio-list" id="radioList">${rows}</div>`;
+}
+function bundleHTML(d){
+  const o = d.options;
+  const imgs = d.gallery.filter(m=>m.type==='image');
+  if(o.kind==='vehicle'){
+    const box = (d.install.box||[]).map(b=>`<span class="chip">${esc(b)}</span>`).join('');
+    return `<div class="bundle"><h5>Bundled kit · 捆绑套装</h5>
+      <div class="chips">${box}</div>
+      <div class="bundle-foot"><span>整套含踏板 / 执行器 / ECU / LED 线束</span><b>${money(d.price)}</b></div></div>`;
+  }
+  const max = Math.max(...o.items.map(i=>i.price));
+  const rows = o.items.map((it,i)=>{
+    const img = imgs[i] ? imgs[i].src : '';
+    const save = max - it.price;
+    return `<div class="bundle-row">
+      ${img?`<img src="${img}" alt="">`:''}
+      <span class="br"><span class="bt">${esc(it.title)}</span><span class="bn">${esc(it.note||'')}</span></span>
+      <span class="bp">${money(it.price)}${save>0?`<span class="bs">省 ${money(save)}</span>`:''}</span>
+    </div>`;
+  }).join('');
+  return `<div class="bundle"><h5>Bundle & save · 捆绑促销</h5>${rows}
+    <button class="btn btn-primary add-all">Add bundle to cart</button>
+    <div class="bundle-foot"><span>升级到最高配</span><b>${money(max)}</b></div></div>`;
+}
+function cardHTML(d){
+  const hasOld = d.compareAt && d.compareAt > d.price;
+  const range = d.priceRange && d.priceRange[0]!==d.priceRange[1] ? `${money(d.priceRange[0])} – ${money(d.priceRange[1])}` : null;
+  return `<div class="card">
+    <div class="c-eyebrow">${esc(META[cur].en)} · ${esc(META[cur].style)}</div>
+    <h1 class="c-title">${esc(d.title)}</h1>
+    <p class="c-sub">${esc(d.subtitle)}</p>
+    <div class="rating">
+      <span class="stars">★★★★★</span>
+      <b style="color:var(--text)">${d.rating.value}</b>
+      <a href="#reviews">${esc(d.rating.label)}</a>
+    </div>
+    <div class="price-row">
+      <span class="price">${money(d.price)}</span>
+      ${hasOld?`<span class="price-old">${money(d.compareAt)}</span><span class="save-badge">${esc(d.promo.off||'')}</span>`:''}
+    </div>
+    ${range?`<div class="price-note">套装价格区间 ${range}</div>`:''}
+    <div class="promo">
+      <div>
+        <div class="p-l">${esc(d.promo.label)}</div>
+        ${d.promo.code?`<span class="code">${esc(d.promo.code)}</span>`:''}
+      </div>
+      <div style="text-align:right"><div class="p-o">${esc(d.promo.off||'')}</div><div class="p-n">${esc(d.promo.note||'')}</div></div>
+    </div>
+    <div class="finance">${esc(d.finance)}</div>
+    <div class="divider"></div>
+    <div class="c-points-label">集合卖点 · Why it wins</div>
+    <div class="c-points">${pointsHTML(d)}</div>
+    <div class="divider"></div>
+    ${selectorHTML(d)}
+    <div class="cta">
+      <button class="btn btn-primary">Add to Cart</button>
+      <button class="btn btn-ghost">Buy it now</button>
+    </div>
+    <div class="trust">${d.trust.map(t=>`<div>${esc(t)}</div>`).join('')}</div>
+    ${bundleHTML(d)}
+  </div>`;
+}
+
+/* ---------- left column sections ---------- */
+function artHTML(d){
+  return `<div class="art">
+    <div class="art-lead">${esc(d.art.lead)}</div>
+    <div class="art-big">${esc(d.art.big)}</div>
+    <div class="art-sub">${esc(d.art.sub)}</div>
+  </div>`;
+}
+function galleryHTML(d){
+  const imgs = d.gallery.filter(m=>m.type==='image');
+  const main = imgs[0];
+  const thumbs = d.gallery.map((m,i)=>{
+    const src = m.type==='image' ? m.src : (m.poster||'');
+    return `<button class="thumb${i===0?' on':''}" data-mi="${i}" title="${esc(m.alt||'')}">
+      ${src?`<img src="${src}" alt="${esc(m.alt||'')}" decoding="async">`:''}
+      ${m.type!=='image'?'<span class="vdot">▶</span>':''}</button>`;
+  }).join('');
+  return `<section class="sec" id="gallery">
+    <div class="gallery">
+      <div class="stage"><img id="stageImg" src="${main.src}" alt="${esc(main.alt||'')}">
+        <span class="stage-badge">${esc(d.promo.label)}</span></div>
+      <div class="thumbs" id="thumbs">${thumbs}</div>
+    </div>
+    ${artHTML(d)}
+  </section>`;
+}
+function showcaseHTML(d){
+  const tiles = showcaseTiles(d);
+  const html = tiles.map((t,i)=>`<button class="tile" data-tile="${i}">
+      ${t.poster?`<img src="${t.poster}" alt="${esc(t.label)}" loading="lazy">`:''}
+      ${t.kind!=='image'?`<span class="play"><i>▶</i></span>`:''}
+      ${t.tag?`<span class="tag">${esc(t.tag)}</span>`:''}
+      <span class="cap"><b>${esc(t.label)}</b></span>
+    </button>`).join('');
+  return `<section class="sec" id="showcase">
+    <div class="sec-head"><div class="kicker">See it in action</div>
+      <h2>${esc(d.video.title)}</h2><p class="lead">${esc(d.video.sub)}</p></div>
+    <div class="showcase" id="showcase">${html}</div>
+  </section>`;
+}
+function overviewHTML(d){
+  const ov = d.overview;
+  const imgs = d.gallery.filter(m=>m.type==='image');
+  const pic = {src: d.ovImg, alt: (imgs[2]||imgs[0]).alt};
+  return `<section class="sec" id="overview">
+    <div class="sec-head"><div class="kicker">Overview</div><h2>${esc(ov.title)}</h2><p class="lead">${esc(ov.lead)}</p></div>
+    <div class="ov-grid">
+      <ul class="bullets">${ov.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>
+      <div class="ov-media"><img src="${pic.src}" alt="${esc(pic.alt||'')}" loading="lazy"></div>
+    </div>
+  </section>`;
+}
+function featuresHTML(d){
+  return `<section class="sec" id="features">
+    <div class="sec-head"><div class="kicker">Core features</div><h2>核心卖点展示</h2></div>
+    <div class="feat-grid">${d.features.map(f=>`<div class="feat">
+      ${f.img?`<div class="f-img"><img src="${f.img}" alt="${esc(f.title)}" loading="lazy"></div>`:''}
+      <h3>${esc(f.title)}</h3><p>${esc(f.desc)}</p></div>`).join('')}</div>
+  </section>`;
+}
+function specsHTML(d){
+  return `<section class="sec" id="specs">
+    <div class="sec-head"><div class="kicker">Specifications</div><h2>规格参数</h2></div>
+    <div class="specs">${d.specs.map(s=>`<div class="spec"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('')}</div>
+  </section>`;
+}
+function fitmentHTML(d){
+  if(!d.fitment || !d.fitment.rows || !d.fitment.rows.length) return '';
+  const f = d.fitment;
+  return `<section class="sec" id="fitment">
+    <div class="sec-head"><div class="kicker">Fitment</div><h2>${esc(f.title||'车型适配表')}</h2>
+      ${f.note?`<p class="lead">${esc(f.note)}</p>`:''}</div>
+    <div class="tbl-wrap"><table><thead><tr>${f.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead>
+      <tbody>${f.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  </section>`;
+}
+function installHTML(d){
+  const i = d.install;
+  if(!i) return '';
+  return `<section class="sec" id="install">
+    <div class="sec-head"><div class="kicker">Installation</div><h2>${esc(i.title||'安装指导')}</h2>
+      ${i.est?`<span class="est">${esc(i.est)}</span>`:''}</div>
+    <div class="inst">
+      <ol class="steps">${(i.steps||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+      <div class="box-panel">
+        <h4>What's in the box</h4>
+        <div class="chips">${(i.box||[]).map(b=>`<span class="chip">${esc(b)}</span>`).join('')}</div>
+        ${i.guide?`<a class="guide-link" href="${esc(i.guide)}" target="_blank" rel="noopener">Open installation guide →</a>`:''}
+      </div>
+    </div>
+  </section>`;
+}
+function contactHTML(d){
+  return `<section class="sec" id="contact">
+    <div class="contact">
+      <div>
+        <div class="kicker">Contact us</div>
+        <h3>需要帮忙选车型或安装？</h3>
+        <p>${esc(d.trust.join(' · '))}。产品、适配与安装问题可直接联系官方客服，我们会把问题转给对应产品工程师。</p>
+      </div>
+      <div class="contact-acts">
+        <a class="btn btn-primary" href="https://wolfbox.com/pages/contact-us" target="_blank" rel="noopener">Contact Support</a>
+        <a class="btn btn-ghost" href="https://helpcenter.wolfbox.com/" target="_blank" rel="noopener">Help Center</a>
+      </div>
+    </div>
+  </section>`;
+}
+function faqHTML(d){
+  if(!d.faq || !d.faq.length) return '';
+  return `<section class="sec" id="faq">
+    <div class="sec-head"><div class="kicker">FAQ</div><h2>常见问题</h2></div>
+    <div id="faqList">${d.faq.map((f,i)=>`<div class="faq-item${i===0?' open':''}">
+      <button class="faq-q">${esc(f.q)}<span class="plus">+</span></button>
+      <div class="faq-a">${esc(f.a)}</div></div>`).join('')}</div>
+  </section>`;
+}
+function reviewsHTML(d){
+  const r = d.reviews;
+  return `<section class="sec" id="reviews">
+    <div class="sec-head"><div class="kicker">Reviews</div><h2>${esc(r.title)}</h2>
+      <p class="lead">${d.rating.value} / 5 · ${d.rating.count} reviews · ${esc(d.rating.label)}</p></div>
+    <div class="rev-grid">${r.items.map(x=>`<div class="rev">
+      <div class="stars">${'★'.repeat(x.stars)}</div>
+      <p>${esc(x.text)}</p>
+      <div class="who">${esc(x.n)} · ${esc(x.date)}</div></div>`).join('')}</div>
+  </section>`;
+}
+
+/* ---------- render ---------- */
+function renderMain(d){
+  return [galleryHTML(d), showcaseHTML(d), overviewHTML(d), featuresHTML(d), specsHTML(d),
+          fitmentHTML(d), installHTML(d), contactHTML(d), faqHTML(d), reviewsHTML(d)].join('');
+}
+function buildNav(){
+  const ids = [...document.querySelectorAll('#maincol .sec')].map(s=>s.id).filter(i=>i!=='gallery');
+  const nav = $('#secnav'), sheet = $('#sheetList');
+  nav.innerHTML = ids.map(id=>`<a href="#${id}" data-nav="${id}">${SEC_LABEL[id]||id}</a>`).join('');
+  sheet.innerHTML = ids.map(id=>`<button class="sheet-item" data-goto="${id}">${SEC_LABEL[id]||id}<span>${id.toUpperCase()}</span></button>`).join('');
+}
+function render(){
+  const d = PAYLOAD[cur];
+  document.documentElement.dataset.theme = cur;
+  $('#switcher').innerHTML = ORDER.map(p=>`<button class="tab${p===cur?' on':''}" data-pid="${p}">
+      <b>${META[p].zh} · ${META[p].en}</b><span>${META[p].style}</span></button>`).join('');
+  $('#themetag').innerHTML = `<i>◆</i> ${META[cur].style} / ${META[cur].styleEn}`;
+  $('#maincol').innerHTML = renderMain(d);
+  $('#sidecol').innerHTML = cardHTML(d);
+  buildNav();
+  bind();
+  window.scrollTo({top:0,behavior:'auto'});
+}
+
+/* ---------- interactions ---------- */
+function bind(){
+  // switcher
+  document.querySelectorAll('#switcher .tab').forEach(b=>b.onclick=()=>{cur=b.dataset.pid; render();});
+  // gallery thumbs
+  const g = PAYLOAD[cur].gallery;
+  document.querySelectorAll('#thumbs .thumb').forEach(b=>{
+    b.onclick=()=>{
+      const m = g[+b.dataset.mi];
+      if(m.type==='image'){
+        $('#stageImg').src = m.src; $('#stageImg').alt = m.alt||'';
+        document.querySelectorAll('#thumbs .thumb').forEach(x=>x.classList.remove('on'));
+        b.classList.add('on');
+      } else {
+        openLB(m.type==='video' ? {kind:'mp4',src:m.src} : {kind:'embed',src:m.src}, m.poster);
+      }
+    };
+  });
+  // showcase tiles
+  const tiles = showcaseTiles(PAYLOAD[cur]);
+  document.querySelectorAll('#showcase .tile').forEach(b=>{
+    b.onclick=()=>{
+      const t = tiles[+b.dataset.tile];
+      if(t.kind==='image') openLB({kind:'image',src:t.src});
+      else openLB({kind:t.kind,src:t.src});
+    };
+  });
+  // faq
+  document.querySelectorAll('.faq-q').forEach(b=>{
+    b.onclick=()=>b.parentElement.classList.toggle('open');
+  });
+  // radio options
+  document.querySelectorAll('#radioList .radio').forEach(r=>{
+    r.onclick=()=>{
+      document.querySelectorAll('#radioList .radio').forEach(x=>x.classList.remove('on'));
+      r.classList.add('on');
+      const it = PAYLOAD[cur].options.items[+r.dataset.opt];
+      if(it) $('.price').textContent = money(it.price);
+    };
+  });
+  // vehicle filter
+  const vs = $('#vehSelect');
+  if(vs){
+    vs.onchange=()=>{
+      const it = PAYLOAD[cur].options.items[+vs.value];
+      if(it) $('.price').textContent = money(it.price);
+      const chips=[...document.querySelectorAll('.veh-chip')];
+      chips.forEach((c,i)=>c.classList.toggle('on', i===+vs.value || (i===0 && +vs.value===0)));
+    };
+    document.querySelectorAll('.veh-chip').forEach(c=>{
+      c.onclick=()=>{
+        vs.value=c.dataset.veh; vs.dispatchEvent(new Event('change'));
+        document.querySelectorAll('.veh-chip').forEach(x=>x.classList.remove('on'));
+        c.classList.add('on');
+      };
+    });
+  }
+  // sheet / nav
+  document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>{
+    $('#sheet').hidden = true;
+    document.getElementById(b.dataset.goto).scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  // scroll spy
+  const spy = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        document.querySelectorAll('#secnav a').forEach(a=>a.classList.toggle('on', a.dataset.nav===e.target.id));
+      }
+    });
+  },{rootMargin:'-120px 0px -70% 0px'});
+  document.querySelectorAll('#maincol .sec').forEach(s=>spy.observe(s));
+}
+function openLB(t,poster){
+  const inner = $('#lbInner');
+  if(t.kind==='image') inner.innerHTML = `<img src="${t.src}" alt="">`;
+  else if(t.kind==='mp4') inner.innerHTML = `<video controls autoplay playsinline src="${t.src}"${poster?` poster="${poster}"`:''}></video>`;
+  else inner.innerHTML = `<iframe src="${t.src}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="product video"></iframe>`;
+  $('#lightbox').hidden = false;
+}
+$('#lbClose').onclick = ()=>{ $('#lightbox').hidden = true; $('#lbInner').innerHTML=''; };
+$('#lightbox').onclick = e=>{ if(e.target.id==='lightbox'){ $('#lightbox').hidden=true; $('#lbInner').innerHTML=''; } };
+$('#quicknavBtn').onclick = ()=>{
+  $('#sheetSub').textContent = `${META[cur].zh} · ${META[cur].en} — 点击跳转到对应版块`;
+  $('#sheet').hidden = false;
+};
+$('#sheetClose').onclick = ()=>{ $('#sheet').hidden = true; };
+$('#sheet').onclick = e=>{ if(e.target.id==='sheet') $('#sheet').hidden = true; };
+
+render();
+</script>
+</body>
+</html>
