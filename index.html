@@ -263,26 +263,26 @@ html[data-style="b"] .radio:hover{background:var(--surface2)}
 html[data-style="b"] .newsletter{border-radius:0}
 /* ---- 风格 B · 品类差异：cmp 蓝图编号 / light 海报大字 / cam 极简参数表 / steps 金属矩阵 ---- */
 html[data-theme="cmp"][data-style="b"] .art-big{background:none;color:var(--text);font-weight:800;text-transform:uppercase;letter-spacing:-.005em}
-html[data-theme="cmp"][data-style="b"] .art-big::after{content:'';display:block;height:4px;width:96px;margin-top:16px;background:var(--accent2)}
+html[data-theme="cmp"][data-style="b"] .art-big::after{content:'';display:block;height:4px;width:96px;margin-top:11px;background:var(--accent2)}
 html[data-theme="cmp"][data-style="b"] .feat-grid{counter-reset:fc}
 html[data-theme="cmp"][data-style="b"] .feat h3{position:relative;padding-left:28px}
 html[data-theme="cmp"][data-style="b"] .feat h3::before{content:counter(fc);counter-increment:fc;position:absolute;left:0;top:3px;
   font:500 11px/1 var(--mono);letter-spacing:.08em;color:var(--wb-primary)}
 html[data-theme="cmp"][data-style="b"] .spec{border-bottom:1px dashed var(--line)}
 html[data-theme="light"][data-style="b"] .art-big{font-family:'Anton','Oswald',sans-serif;font-weight:400;font-style:normal;
-  text-transform:uppercase;line-height:.95;color:var(--text);letter-spacing:.004em;font-size:clamp(34px,6.2vw,70px)}
-html[data-theme="light"][data-style="b"] .art-big::after{content:'';display:block;height:3px;width:72px;background:var(--accent);margin-top:16px;border-radius:0}
+  text-transform:uppercase;line-height:.95;color:var(--text);letter-spacing:.004em;font-size:clamp(28px,3vw,44px)}
+html[data-theme="light"][data-style="b"] .art-big::after{content:'';display:block;height:3px;width:72px;background:var(--accent);margin-top:11px;border-radius:0}
 html[data-theme="light"][data-style="b"] .sec h2{font-family:'Archivo','Montserrat',sans-serif;font-weight:800}
 html[data-theme="light"][data-style="b"] .feat{border-top:2px solid var(--accent)}
 html[data-theme="light"][data-style="b"] .feat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
 html[data-theme="cam"][data-style="b"] .art-big{background:none;color:var(--text);font-weight:700;letter-spacing:-.02em;font-family:var(--sci)}
-html[data-theme="cam"][data-style="b"] .art-big::after{content:'';display:block;height:3px;width:88px;margin-top:16px;background:var(--accent)}
+html[data-theme="cam"][data-style="b"] .art-big::after{content:'';display:block;height:3px;width:88px;margin-top:11px;background:var(--accent)}
 html[data-theme="cam"][data-style="b"] .specs{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px}
 html[data-theme="cam"][data-style="b"] .spec{font-family:var(--mono);font-size:12.5px;border-bottom:1px solid var(--line)}
 html[data-theme="cam"][data-style="b"] .spec b{font-weight:500}
 html[data-theme="cam"][data-style="b"] .spec span{text-align:left}
 html[data-theme="steps"][data-style="b"] .art-big{font-weight:800;text-transform:none;letter-spacing:-.025em;line-height:1}
-html[data-theme="steps"][data-style="b"] .art-big::after{content:'';display:block;height:2px;width:110px;margin-top:16px;background:var(--accent2)}
+html[data-theme="steps"][data-style="b"] .art-big::after{content:'';display:block;height:2px;width:110px;margin-top:11px;background:var(--accent2)}
 html[data-theme="steps"][data-style="b"] .feat h3{letter-spacing:-.01em}
 
 /* ===== 风格 A：品类专属质感（在同一浅色基底上做出差异） ===== */
@@ -347,20 +347,23 @@ html[data-theme="steps"] .sec h2,html[data-theme="cmp"] .sec h2{text-transform:u
 .thumb.on{opacity:1;box-shadow:0 0 0 2px var(--accent)}
 .thumb .vdot{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.42);color:#fff;font-size:11px;font-weight:700}
 
-/* art words */
-.art{margin-top:30px;padding:34px 0 4px;position:relative}
+/* art words —— 已并入关键数字卡片（.kfig），不再单独成块 */
 .art-lead{font:500 12px/1 var(--mono);letter-spacing:.3em;text-transform:uppercase;color:var(--hl)}
-.art-big{font-family:var(--sci);font-weight:700;font-size:clamp(28px,5vw,58px);line-height:1.12;
-  margin:14px 0 0;white-space:pre-line;letter-spacing:-.005em;text-transform:uppercase}
-.art-sub{margin-top:14px;color:var(--muted);font-size:15px;letter-spacing:.02em}
+.art-big{font-family:var(--sci);font-weight:700;font-size:clamp(26px,3.4vw,42px);line-height:1.08;
+  margin:0;white-space:pre-line;letter-spacing:-.005em;text-transform:uppercase}
+.art-sub{color:var(--muted);font-size:14px;letter-spacing:.02em}
+/* 合并块结构：上=眉标行，中=大标题行，下=四宫格 */
+.kfig-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px}
+.kfig-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:4px 26px;margin-top:13px}
+.kfig-head .art-sub{margin-left:auto;padding-bottom:.28em}
 html[data-theme="cam"] .art-big{background:linear-gradient(96deg,var(--wb-primary) 2%,#E2621B 30%,var(--accent2) 94%);
   -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 26px color-mix(in srgb,var(--accent2) 30%,transparent))}
 html[data-theme="cam"] .art-big::first-line{letter-spacing:-.02em}
 html[data-theme="light"] .art-big{font-family:var(--display);font-weight:500;font-style:italic;
   color:var(--text);letter-spacing:-.01em;text-transform:none}
-html[data-theme="light"] .art-big::after{content:'';display:block;width:120px;height:4px;border-radius:99px;background:var(--accent);margin-top:18px}
+html[data-theme="light"] .art-big::after{content:'';display:block;width:120px;height:4px;border-radius:99px;background:var(--accent);margin-top:11px}
 html[data-theme="steps"] .art-big{text-transform:uppercase;letter-spacing:.005em;line-height:.9}
-html[data-theme="steps"] .art-big::after{content:'';display:block;height:8px;margin-top:16px;
+html[data-theme="steps"] .art-big::after{content:'';display:block;height:8px;margin-top:11px;
   background:repeating-linear-gradient(135deg,var(--accent) 0 12px,transparent 12px 24px);opacity:.85}
 html[data-theme="cmp"] .art-big{text-transform:uppercase;letter-spacing:.03em;
   background:linear-gradient(180deg,#3A2A10,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -745,7 +748,7 @@ html[data-style="b"] .fuse-mod{background:transparent;border-radius:0}
 html[data-style="b"] .cover-map{border-width:0 0 1px;padding-left:0;padding-right:0}
 
 /* ============ 关键数字艺术字区 Figures（眉标 + 巨型渐变数字 + 压缩标签 + 注脚）============ */
-.fig-band{position:relative;overflow:hidden;border-radius:var(--radius);padding:30px 28px 24px;
+.fig-band{position:relative;overflow:hidden;border-radius:var(--radius);padding:24px 26px 20px;
   background:
     radial-gradient(120% 140% at 4% -10%, var(--tint), transparent 58%),
     radial-gradient(90% 130% at 98% 6%, color-mix(in srgb,var(--accent2) 16%,transparent), transparent 62%),
@@ -758,18 +761,18 @@ html[data-style="b"] .cover-map{border-width:0 0 1px;padding-left:0;padding-righ
 .fig-band:hover::after{opacity:1;animation:sweep 1.7s ease-out}
 .fig-item:hover .fig-num{transform:scale(1.055)}
 .fig-eyebrow{font:500 11px/1 var(--mono);letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
-.fig-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:22px}
+.fig-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:17px}
 .fig-item{position:relative;min-width:0}
-.fig-num{font-family:var(--display);font-weight:800;font-size:clamp(38px,5.2vw,62px);line-height:1.02;
+.fig-num{font-family:var(--display);font-weight:800;font-size:clamp(30px,3.6vw,44px);line-height:1.04;
   letter-spacing:-.03em;display:block;white-space:nowrap;
   transition:transform .6s cubic-bezier(.2,.7,.2,1);
   filter:drop-shadow(0 12px 28px color-mix(in srgb,var(--accent2) 36%,transparent))}
 .fig-digits{display:inline-block;perspective:520px}
 .fig-u{font-size:.3em;font-weight:700;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-left:.16em;
   background:none;-webkit-background-clip:border-box;background-clip:border-box;animation:none}
-.fig-lab{margin-top:14px;font:700 11px/1.2 var(--sci);letter-spacing:.16em;text-transform:uppercase;color:var(--text);opacity:.92}
-.fig-note{margin-top:7px;font-size:12.5px;line-height:1.5;color:var(--muted)}
-.fig-foot{margin-top:22px;padding-top:14px;font:500 11.5px/1.5 var(--mono);letter-spacing:.06em;color:var(--muted);
+.fig-lab{margin-top:9px;font:700 11px/1.2 var(--sci);letter-spacing:.16em;text-transform:uppercase;color:var(--text);opacity:.92}
+.fig-note{margin-top:5px;font-size:12px;line-height:1.5;color:var(--muted)}
+.fig-foot{margin-top:16px;padding-top:11px;font:500 11.5px/1.5 var(--mono);letter-spacing:.06em;color:var(--muted);
   border-top:var(--linew) solid var(--line)}
 /* 巨型渐变数字（无边框，用光晕分层） */
 /* 关键数字：逐字渐变裁切 + 翻页动画
@@ -848,7 +851,7 @@ html[data-theme="cam"][data-style="a"] .art-lead{color:var(--accent2)}
 }
 @media (max-width:1023px){ .fig-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 22px}
   html[data-style="b"] .fig-item{padding:0 14px} html[data-style="b"] .fig-item:first-child{padding-left:0} }
-@media (max-width:767px){ .fig-band{padding:22px 18px 20px} .fig-num{font-size:34px}
+@media (max-width:767px){ .fig-band{padding:20px 16px 18px} .fig-num{font-size:30px}
   html[data-style="b"] .fig-item{padding:0 10px} .ticker-in{gap:26px} }
 
 /* ============ responsive（规范：<480 / 480-767 / 768-1023 / 1024-1279 / >=1280）============ */
@@ -8564,13 +8567,6 @@ function cardHTML(d){
 }
 
 /* ---------- left column sections ---------- */
-function artHTML(d){
-  return `<div class="art">
-    <div class="art-lead">${esc(d.art.lead)}</div>
-    <div class="art-big">${esc(d.art.big)}</div>
-    <div class="art-sub">${esc(d.art.sub)}</div>
-  </div>`;
-}
 function galleryHTML(d){
   const imgs = d.gallery.filter(m=>m.type==='image');
   const main = imgs[0];
@@ -8591,8 +8587,6 @@ function galleryHTML(d){
       <span class="pg-n"><b id="pgCur">1</b> / <span id="pgTot">${imgs.length}</span></span>
       <button id="pgNext" aria-label="下一张">&#8250;</button>
     </div>
-    ${artHTML(d)}
-    ${tickerHTML(d)}
   </section>`;
 }
 function showcaseHTML(d){
@@ -9348,7 +9342,7 @@ function digitFlip(str){
   }).join('');
 }
 
-function figuresHTML(){
+function figuresHTML(d){
   const F = FIGURES[cur];
   if(!F) return '';
   const items = F.items.map(f=>`<div class="fig-item">
@@ -9357,11 +9351,19 @@ function figuresHTML(){
       <div class="fig-note">${esc(f.note)}</div>
     </div>`).join('');
   return `<section class="sec" id="figures">
-    <div class="fig-band">
-      <div class="fig-eyebrow">${esc(F.eyebrow)}</div>
+    <div class="fig-band kfig">
+      <div class="kfig-top">
+        <div class="art-lead">${esc(d.art.lead)}</div>
+        <div class="fig-eyebrow">${esc(F.eyebrow)}</div>
+      </div>
+      <div class="kfig-head">
+        <div class="art-big">${esc(d.art.big)}</div>
+        <div class="art-sub">${esc(d.art.sub)}</div>
+      </div>
       <div class="fig-grid">${items}</div>
       <div class="fig-foot">${esc(F.foot)}</div>
     </div>
+    ${tickerHTML(d)}
   </section>`;
 }
 function tickerHTML(d){
@@ -9375,7 +9377,7 @@ function tickerHTML(d){
 function renderMain(d){
   return {
     gallery: galleryHTML(d),
-    figures: figuresHTML(),
+    figures: figuresHTML(d),
     showcase: showcaseHTML(d),
     rest: [overviewHTML(d), featuresHTML(d), specsHTML(d),
            fitmentHTML(d), boxHTML(d), installHTML(d), contactHTML(d), faqHTML(d), reviewsHTML(d),
