@@ -635,6 +635,10 @@ html[data-style="b"] .pv-item{border-radius:0}
   border-top:var(--linew) solid var(--line);background:none;border-left:0;border-right:0;border-bottom:0;width:100%;
   color:var(--text);font-size:14.5px;cursor:pointer;text-align:left}
 .sheet-item span{color:var(--muted);font:500 11px/1 var(--mono)}
+/* r16：当前所在版块高亮 */
+.sheet-item.on{background:var(--surface2);color:var(--text);font-weight:600}
+html[data-style="b"] .sheet-item.on{background:var(--b-deep-bg);color:var(--b-deep-tx)}
+.sheet-item.on span{color:var(--accent)}
 .sheet-close{position:absolute;top:14px;right:16px;background:none;border:0;color:var(--muted);font-size:20px;cursor:pointer}
 
 /* lightbox */
@@ -1044,6 +1048,15 @@ html[data-style="b"] .newsletter{border:0}
   .sidecol{grid-column:1/9;grid-row:2;position:static;align-self:start;
     max-height:none;overflow:visible;padding:0 var(--gutter);background:transparent}
   .card{position:static;max-height:none;overflow:visible;padding:18px 0}
+  /* ===== r16 · 移动端：缩略图移到主图下方，主图占满整行（更大） ===== */
+  .gallery{grid-template-columns:minmax(0,1fr);gap:12px}
+  .stage{order:1;width:100%}
+  .thumbs{order:2;flex-direction:row;gap:8px;max-height:none;overflow-x:auto;overflow-y:hidden;
+    padding:2px 0 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .thumb{width:62px;flex:0 0 62px}
+  /* ===== r16 · 移动端：购买信息拆分（标题价格在上 / 其余在下） ===== */
+  .card-head{padding-top:6px;margin-bottom:16px}
+  .card-body{padding-top:18px}
   .ov-grid,.inst,.contact{grid-template-columns:1fr}
   .themetag{display:none}
 }
@@ -1064,10 +1077,8 @@ html[data-style="b"] .newsletter{border:0}
   .wb-veh{display:none}
   .sec h2{font-size:24px}
   .c-title{font-size:26px}
-  .gallery{grid-template-columns:58px minmax(0,1fr);gap:10px}
-  /* 移动端仍保持缩略图在大图左侧，但限高内部滚动，避免 15 张缩略图把页面撑长 */
-  .thumbs{max-height:300px;overflow-y:auto;gap:7px}
-  .thumb{width:100%}
+  /* r16：移动端缩略图已移到大图下方并排（见 ≤1023 段），此处只调尺寸 */
+  .thumb{width:56px;flex:0 0 56px}
   .quicknav{left:14px;right:auto;bottom:84px;justify-content:flex-start;padding:14px 16px;font-size:13px}
   .switchbtn{right:14px;bottom:84px;padding:14px 16px;font-size:13px}
   .card{padding:18px}
@@ -8707,6 +8718,7 @@ function cardHTML(d){
   const hasOld = d.compareAt && d.compareAt > d.price;
   const range = d.priceRange && d.priceRange[0]!==d.priceRange[1] ? `${money(d.priceRange[0])} – ${money(d.priceRange[1])}` : null;
   return `<div class="card">
+    <div class="card-head">
     <div class="c-eyebrow">${esc(META[cur].en)} · ${esc(META[cur].styles[curStyle].label)}</div>
     <h1 class="c-title">${esc(d.title)}</h1>
     <p class="c-sub">${esc(d.subtitle)}</p>
@@ -8728,6 +8740,8 @@ function cardHTML(d){
       <div style="text-align:right"><div class="p-o">${esc(d.promo.off||'')}</div><div class="p-n">${esc(d.promo.note||'')}</div></div>
     </div>
     <div class="finance">${esc(d.finance)}</div>
+    </div>
+    <div class="card-body">
     <div class="divider"></div>
     ${selectorHTML(d)}
     ${bundleHTML(d)}
@@ -8737,6 +8751,7 @@ function cardHTML(d){
     <div class="trust">${d.trust.map(t=>`<div>${esc(t)}</div>`).join('')}</div>
     ${fuseBuy(d)}
     ${fuseTrust()}
+    </div>
   </div>`;
 }
 
@@ -9608,12 +9623,53 @@ function render(){
   $('#fullbgIn').innerHTML = parts.showcase;
   $('#maincolB').innerHTML = parts.rest;
   $('#sidecol').innerHTML = cardHTML(d);
+  placeMobile();
   buildNav();
   buildPV();
   bind();
   initMotion();
   moveInd();
   window.scrollTo({top:0,behavior:'auto'});
+}
+
+/* ---------- r16 · 移动端布局拆分 + 快速筛选目录跳转 ---------- */
+const MOBILE_Q = window.matchMedia('(max-width:1023px)');
+function isMobileLayout(){ return MOBILE_Q.matches; }
+/* 移动端：标题/价格区放到主图上方，车型选择/套装/加购/信任区放到主图下方 */
+function placeMobile(){
+  const side=$('#sidecol'), card=side&&side.querySelector('.card');
+  const head=card&&card.querySelector('.card-head'), body=card&&card.querySelector('.card-body');
+  const main=$('#maincol'), gal=$('#gallery');
+  if(!card||!head||!body||!main||!gal) return;
+  if(isMobileLayout()){
+    if(head.parentElement!==main || head.nextElementSibling!==gal) main.insertBefore(head, gal);
+    if(body.parentElement!==main || body.previousElementSibling!==gal) gal.insertAdjacentElement('afterend', body);
+    side.style.display='none';
+  }else{
+    if(head.parentElement!==card) card.prepend(head);
+    if(body.parentElement!==card) card.appendChild(body);
+    side.style.display='';
+  }
+}
+/* 顶部吸顶栏高度（导航 + 章节导航），用于把目标版块精确停在吸顶栏下方 */
+function stickyTop(){
+  let h=0;
+  ['.wbnav','.secnav-wrap'].forEach(sel=>{
+    const el=document.querySelector(sel);
+    if(!el) return;
+    const pos=getComputedStyle(el).position;
+    if(pos!=='sticky'&&pos!=='fixed') return;
+    const r=el.getBoundingClientRect();
+    if(r.height>0) h+=r.height;
+  });
+  return h>0 ? h : 108;
+}
+/* 快速筛选目录：滚动到对应版块（页面已下滑时同样精确落位） */
+function jumpToSection(id){
+  const el=document.getElementById(id); if(!el) return;
+  $('#sheet').hidden=true; $('#pvSheet').hidden=true;
+  const y=Math.max(0, el.getBoundingClientRect().top + window.scrollY - stickyTop() - 16);
+  window.scrollTo({top:y, behavior:'smooth'});
 }
 
 /* ---------- interactions ---------- */
@@ -9694,10 +9750,9 @@ function bind(){
       };
     });
   }
-  // sheet / nav
+  // sheet / nav：点击目录项 → 滚动到对应版块
   document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>{
-    $('#sheet').hidden = true;
-    document.getElementById(b.dataset.goto).scrollIntoView({behavior:'smooth',block:'start'});
+    jumpToSection(b.dataset.goto);
   });
   // FAQ 搜索框（规范 Search Bar）
   const fsq=$('#faqSearch');
@@ -9712,6 +9767,7 @@ function bind(){
     entries.forEach(e=>{
       if(e.isIntersecting){
         document.querySelectorAll('#secnav a').forEach(a=>a.classList.toggle('on', a.dataset.nav===e.target.id));
+        document.querySelectorAll('#sheetList .sheet-item').forEach(b=>b.classList.toggle('on', b.dataset.goto===e.target.id));
         moveInd();
       }
     });
@@ -9783,8 +9839,14 @@ $('#lightbox').onclick = e=>{ if(e.target.id==='lightbox'){ $('#lightbox').hidde
 $('#quicknavBtn').onclick = ()=>{
   $('#sheetSub').textContent = `${META[cur].zh} · ${META[cur].en} — 点击跳转到对应版块`;
   $('#sheet').hidden = false;
+  /* r16：面板打开时把「当前所在版块」滚到可见位置 */
+  const card=$('#sheet .sheet-card'), on=$('#sheetList .sheet-item.on');
+  if(card&&on) card.scrollTop=Math.max(0, on.offsetTop - card.clientHeight/2 + on.offsetHeight/2);
 };
 $('#sheetClose').onclick = ()=>{ $('#sheet').hidden = true; };
+/* r16：视口变化时重排移动端布局（缩略图换位 / 购买信息拆分） */
+let rzT=null;
+window.addEventListener('resize',()=>{ clearTimeout(rzT); rzT=setTimeout(()=>{ placeMobile(); moveInd(); },120); });
 $('#sheet').onclick = e=>{ if(e.target.id==='sheet') $('#sheet').hidden = true; };
 $('#switchBtn').onclick = ()=>{ buildPV(); $('#pvSheet').hidden = false; };
 $('#pvList').addEventListener('click', e=>{
