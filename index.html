@@ -223,7 +223,7 @@ a{color:inherit}
 .fullbg-in{max-width:none;margin:0;padding:40px 0}
 .sidecol{grid-column:9/13;grid-row:1/span 3;position:sticky;
   top:calc(var(--nav-h) + var(--embed-h) + 20px);align-self:start;
-  max-height:calc(100vh - var(--nav-h) - var(--embed-h) - 44px);
+  max-height:calc(100vh - var(--nav-h) - var(--embed-h) - 108px);
   overflow-y:auto;overscroll-behavior:auto;padding-right:6px;scrollbar-width:thin}
 .sidecol::-webkit-scrollbar{width:6px}
 .sidecol::-webkit-scrollbar-thumb{background:var(--surface3);border-radius:99px}
@@ -507,7 +507,8 @@ html[data-theme="steps"] .contact h3,html[data-theme="cmp"] .contact h3{text-tra
 .newsletter .sub-form input::placeholder{color:rgba(255,255,255,.4)}
 
 /* ============ right card ============ */
-.card{background:var(--surface);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.card{background:var(--surface);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);position:relative;
+  overflow:hidden;overflow:clip}
 .card::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;
   background:linear-gradient(90deg,var(--accent),var(--accent2))}
 .c-eyebrow{font:500 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
@@ -572,7 +573,8 @@ html[data-theme="steps"] .c-point b,html[data-theme="cmp"] .c-point b{text-trans
 .veh-chip:hover{color:var(--text)}
 .veh-chip.on{border-color:var(--wb-primary);color:var(--wb-primary);background:color-mix(in srgb,var(--wb-primary) 8%,transparent)}
 
-.cta{margin-top:18px;display:flex;flex-direction:column;gap:9px}
+.cta{margin-top:18px;display:flex;flex-direction:column;gap:9px;position:sticky;bottom:0;z-index:4;
+  padding:10px 0 2px;background:var(--surface);box-shadow:0 -16px 22px -18px rgba(0,0,0,.38)}
 .cta .btn{width:100%;min-height:48px;font-size:14px}
 .trust{display:flex;flex-direction:column;gap:8px;margin-top:16px}
 .trust div{display:flex;align-items:flex-start;gap:9px;font-size:12.5px;color:var(--muted);line-height:1.45}
@@ -592,6 +594,13 @@ html[data-theme="steps"] .c-point b,html[data-theme="cmp"] .c-point b{text-trans
 .bundle .add-all{margin-top:13px;width:100%}
 .bundle-foot{margin-top:12px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:12px}
 .bundle-foot b{color:var(--text);font-size:13px}
+.bundle-lead{margin:-5px 0 12px;font-size:12px;line-height:1.5;color:var(--muted)}
+.bundle-sub{margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
+.bundle-sub .bs-l{display:block;margin:0 0 9px;font:700 10.5px/1 var(--sci);letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted)}
+.bundle-xs{display:flex;flex-direction:column;gap:9px}
+.bundle-sub .boff{font:700 13px/1 var(--display);color:var(--accent)}
+html[data-style="b"] .bundle-sub{border-top-color:var(--line)}
 
 /* ============ style switch (A/B) + mobile preview switch ============ */
 .stylebar{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface);flex:0 0 auto}
@@ -900,7 +909,12 @@ html[data-theme="cam"][data-style="a"] .art-lead{color:var(--accent2)}
 }
 @media (max-width:767px){
   :root{--gutter:15px;--secgap:48px}
-  .secnav-wrap{display:none}
+  /* 移动端保留粘性栏，只放风格 A/B，直接点击切换 */
+  .secnav-wrap{display:block}
+  .secnav{display:none}
+  .secnav-row{padding:0 var(--gutter);gap:0}
+  .seg{width:100%;height:42px}
+  .seg button{flex:1;line-height:42px;font-size:12.5px;letter-spacing:.12em}
   .wb-logo b{font-size:16px}
   .wb-acts{gap:12px}
   .wb-veh{display:none}
@@ -910,8 +924,8 @@ html[data-theme="cam"][data-style="a"] .art-lead{color:var(--accent2)}
   /* 移动端仍保持缩略图在大图左侧，但限高内部滚动，避免 15 张缩略图把页面撑长 */
   .thumbs{max-height:300px;overflow-y:auto;gap:7px}
   .thumb{width:100%}
-  .quicknav{left:14px;right:auto;bottom:14px;justify-content:flex-start;padding:14px 16px;font-size:13px}
-  .switchbtn{right:14px;bottom:14px;padding:14px 16px;font-size:13px}
+  .quicknav{left:14px;right:auto;bottom:84px;justify-content:flex-start;padding:14px 16px;font-size:13px}
+  .switchbtn{right:14px;bottom:84px;padding:14px 16px;font-size:13px}
   .card{padding:18px}
   .c-points{grid-template-columns:1fr 1fr}
   .box-grid,html[data-style="b"] .box-grid{grid-template-columns:1fr 1fr}
@@ -8525,11 +8539,14 @@ function selectorHTML(d){
 function bundleHTML(d){
   const o = d.options;
   const imgs = d.gallery.filter(m=>m.type==='image');
+  const bp = fuseBuyParts();
   if(o.kind==='vehicle'){
     const box = (d.install.box||[]).map(b=>`<span class="chip">${esc(b)}</span>`).join('');
     return `<div class="bundle"><h5>Bundled kit · 捆绑套装</h5>
+      <p class="bundle-lead">选套装 · 加配件 · 搭配购买更划算</p>
       <div class="chips">${box}</div>
-      <div class="bundle-foot"><span>整套含踏板 / 执行器 / ECU / LED 线束</span><b>${money(d.price)}</b></div></div>`;
+      <div class="bundle-foot"><span>整套含踏板 / 执行器 / ECU / LED 线束</span><b>${money(d.price)}</b></div>
+      ${bp.setup}${bp.xsell}</div>`;
   }
   const max = Math.max(...o.items.map(i=>i.price));
   const rows = o.items.map((it,i)=>{
@@ -8541,9 +8558,11 @@ function bundleHTML(d){
       <span class="bp">${money(it.price)}${save>0?`<span class="bs">省 ${money(save)}</span>`:''}</span>
     </div>`;
   }).join('');
-  return `<div class="bundle"><h5>Bundle & save · 捆绑促销</h5>${rows}
+  return `<div class="bundle"><h5>Bundle & save · 捆绑促销</h5>
+    <p class="bundle-lead">选套装 · 加配件 · 搭配购买更划算</p>${rows}
     <button class="btn btn-primary add-all">Add bundle to cart</button>
-    <div class="bundle-foot"><span>升级到最高配</span><b>${money(max)}</b></div></div>`;
+    <div class="bundle-foot"><span>升级到最高配</span><b>${money(max)}</b></div>
+    ${bp.setup}${bp.xsell}</div>`;
 }
 function cardHTML(d){
   const hasOld = d.compareAt && d.compareAt > d.price;
@@ -8575,12 +8594,11 @@ function cardHTML(d){
     <div class="c-points">${pointsHTML(d)}</div>
     <div class="divider"></div>
     ${selectorHTML(d)}
+    ${bundleHTML(d)}
     <div class="cta">
       <button class="btn btn-primary">Add to Cart</button>
-      <button class="btn btn-ghost">Buy it now</button>
     </div>
     <div class="trust">${d.trust.map(t=>`<div>${esc(t)}</div>`).join('')}</div>
-    ${bundleHTML(d)}
     ${fuseBuy(d)}
     ${fuseTrust()}
   </div>`;
@@ -9267,16 +9285,42 @@ function fuseContact(){
     ${links.length?`<div class="fuse-links">${links.map(l=>{const tt=fuseSplitTitle(l.x);return `<a class="fuse-linkrow" href="${esc(l.href||'#')}" target="_blank" rel="noopener">
       <span class="fl-t">${esc(tt[0])}</span>${tt[1]?`<span class="fl-d">${esc(tt[1])}</span>`:''}</a>`;}).join('')}</div>`:''}</div>`;
 }
-function fuseBuy(d){
-  const F=FUSE&&FUSE.zones.buy; if(!F) return '';
-  let setup=[], setupImgs=[], xsell=[], coupon=[], codes=[], addonOff=[];
+/* 组合区：原版套装配置 + 搭配购买（并入 Bundle 区块，紧贴加购按钮上方） */
+function fuseBuyParts(){
+  const F=FUSE&&FUSE.zones.buy; if(!F) return {setup:'',xsell:''};
+  let setup=[], setupImgs=[], xsell=[], addonOff=[];
   for(const b of F.blocks){
     if(b.setup) setup=setup.concat(b.setup);
     if(b.setupImgs) setupImgs=setupImgs.concat(b.setupImgs);
     if(b.xsell) xsell=xsell.concat(b.xsell);
+    if(b.addonOff) addonOff=addonOff.concat(b.addonOff);
+  }
+  let setupHtml='';
+  if(setup.length){
+    setupHtml=`<div class="bundle-sub"><span class="bs-l">原版套装配置 · Build Your Setup</span>
+      <div class="fuse-setup-rows">${setup.map((s,i)=>`<div class="fs-row${s.popular?' is-pop':''}">
+        ${setupImgs[i]?`<img src="${sz(setupImgs[i],140)}" alt="">`:''}
+        <span class="fs-t">${esc(s.name)}</span><span class="fs-p">${esc(s.price)}</span></div>`).join('')}</div>
+      <p class="fuse-note">原版另注明：部分套装与延长气管等配件组合销售。</p></div>`;
+  }
+  if(addonOff.length) setupHtml+=`<div class="bundle-sub"><span class="bs-l">原版加购优惠</span><b class="boff">${esc(addonOff[0])}</b></div>`;
+  const shown=xsell.slice(0,4);
+  let xsellHtml='';
+  if(shown.length){
+    xsellHtml=`<div class="bundle-sub"><span class="bs-l">Buy it with · 搭配购买</span>
+      <div class="bundle-xs">${shown.map(x=>`<a class="fuse-xs-row" href="${esc(x.href||'#')}" target="_blank" rel="noopener">
+        ${x.img?`<img src="${sz(x.img,140)}" alt="">`:''}
+        <span class="fx-t">${esc(x.name)}</span>${x.note?`<span class="fx-d">${esc(x.note)}</span>`:''}</a>`).join('')}</div>
+      ${xsell.length>shown.length?`<p class="fuse-note">原版共 ${xsell.length} 件交叉推荐，此处展示前 ${shown.length} 件</p>`:''}</div>`;
+  }
+  return {setup:setupHtml, xsell:xsellHtml};
+}
+function fuseBuy(d){
+  const F=FUSE&&FUSE.zones.buy; if(!F) return '';
+  let coupon=[], codes=[];
+  for(const b of F.blocks){
     if(b.coupon) coupon=coupon.concat(b.coupon);
     if(b.codes) codes=codes.concat(b.codes);
-    if(b.addonOff) addonOff=addonOff.concat(b.addonOff);
     if(!b.coupon && b.t && /^\s*\d+[.)]\s*/.test(b.t)){
       const p=b.nodes.find(n=>n.t==='p');
       if(p) coupon.push({q:b.t.replace(/^\s*\d+[.)]\s*/,''),a:p.x});
@@ -9284,25 +9328,9 @@ function fuseBuy(d){
   }
   const pc=(d&&d.promo&&d.promo.code)||'';
   const newCodes=codes.filter(c=>c&&c!==pc);
-  const shown=xsell.slice(0,6);
-  if(!setup.length && !xsell.length && !coupon.length && !newCodes.length && !addonOff.length) return '';
+  if(!coupon.length && !newCodes.length) return '';
   let html='';
-  if(setup.length){
-    html+=`<div class="fuse fuse-setup"><span class="fuse-l">原版套装配置 · Build Your Setup</span>
-      <div class="fuse-setup-rows">${setup.map((s,i)=>`<div class="fs-row${s.popular?' is-pop':''}">
-        ${setupImgs[i]?`<img src="${sz(setupImgs[i],140)}" alt="">`:''}
-        <span class="fs-t">${esc(s.name)}</span><span class="fs-p">${esc(s.price)}</span></div>`).join('')}</div>
-      <p class="fuse-note">原版另注明：部分套装与延长气管等配件组合销售。</p></div>`;
-  }
-  if(addonOff.length) html+=`<div class="fuse fuse-off"><span class="fuse-l">原版加购优惠</span><b>${esc(addonOff[0])}</b></div>`;
   if(newCodes.length) html+=`<div class="fuse fuse-code"><span class="fuse-l">原版促销码</span><b>${esc(newCodes[0])}</b></div>`;
-  if(shown.length){
-    html+=`<div class="fuse fuse-xs"><span class="fuse-l">Buy it with · 搭配购买</span>
-      ${shown.map(x=>`<a class="fuse-xs-row" href="${esc(x.href||'#')}" target="_blank" rel="noopener">
-        ${x.img?`<img src="${sz(x.img,140)}" alt="">`:''}
-        <span class="fx-t">${esc(x.name)}</span>${x.note?`<span class="fx-d">${esc(x.note)}</span>`:''}</a>`).join('')}
-      ${xsell.length>shown.length?`<p class="fuse-note">原版共 ${xsell.length} 件交叉推荐，此处展示前 ${shown.length} 件</p>`:''}</div>`;
-  }
   if(coupon.length){
     html+=`<details class="fuse-coupon"><summary>Coupon Instructions · 优惠券使用说明（${coupon.length} 条）</summary>
       <div class="fuse-cq">${coupon.map(c=>`<div class="fuse-cqi">${c.q?`<b>${esc(c.q)}</b>`:''}<p>${esc(c.a)}</p></div>`).join('')}</div></details>`;
