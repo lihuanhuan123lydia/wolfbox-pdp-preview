@@ -599,6 +599,64 @@ footer.site-foot{border-top:var(--linew) solid var(--line);padding:26px var(--gu
   text-align:center;position:relative;z-index:1}
 footer.site-foot a{color:var(--accent)}
 
+/* ============ 原版版块清单（原版详情页内容组件全览 · 供 UI 一一对应重设计）============ */
+.live-stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:0 0 28px}
+.live-stat{background:var(--surface2);border:var(--linew) solid var(--line);border-radius:var(--radius-sm);padding:14px 12px;text-align:center}
+.live-stat b{display:block;font:700 25px/1 var(--display);color:var(--text)}
+.live-stat span{display:block;margin-top:7px;font:600 10.5px/1 var(--sci);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.live-tocwrap{margin:0 0 36px}
+.live-toc-h{margin:0 0 12px;font:700 12px/1 var(--sci);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.live-scroll{overflow-x:auto;overflow-y:hidden}
+.live-toc td code{font:500 11px/1.4 var(--mono);color:var(--accent2);word-break:break-all}
+.live-toc-n{color:var(--muted);font:500 12px/1 var(--mono);width:44px}
+.live-toc-c{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.live-toc-sub{display:inline-block;margin-left:6px;font:500 10.5px/1 var(--mono);color:var(--muted);opacity:.8}
+.live-groups{display:flex;flex-direction:column;gap:18px}
+.live-g{background:var(--surface);border:var(--linew) solid var(--line);border-radius:var(--radius);padding:20px 22px 22px}
+.live-gh{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding-bottom:14px;border-bottom:var(--linew) solid var(--line);margin-bottom:16px}
+.live-n{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 6px;border-radius:var(--r-full);background:var(--accent);color:var(--accent-ink);font:700 11px/1 var(--sci)}
+.live-gt{flex:1 1 240px;min-width:0}
+.live-gt h3{margin:0;font:700 17px/1.35 var(--display);color:var(--text)}
+.live-gctx{display:block;margin-top:5px;font-size:12px;color:var(--muted)}
+.live-sec{font:500 11px/1.4 var(--mono);color:var(--accent2);background:var(--surface3);border-radius:var(--r-xs);padding:5px 8px;word-break:break-all}
+.live-tags{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+.live-tag{font:600 10.5px/1 var(--sci);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:var(--linew) solid var(--line);border-radius:var(--r-xs);padding:5px 8px}
+.live-body{display:flex;flex-direction:column;gap:12px}
+.live-h{margin:6px 0 0;font:700 13px/1.45 var(--sci);letter-spacing:.08em;text-transform:uppercase;color:var(--text)}
+.live-p{margin:0;font-size:14px;line-height:1.68;color:var(--text);opacity:.92}
+.live-ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.live-li{font-size:13.5px;line-height:1.6;color:var(--muted)}
+.live-q{margin:0;padding:10px 14px;border-left:2px solid var(--accent);background:var(--surface2);border-radius:0 var(--r-xs) var(--r-xs) 0;font-size:13.5px;line-height:1.6;color:var(--text)}
+.live-img{margin:0}
+.live-img img{display:block;width:100%;max-height:260px;object-fit:contain;background:var(--stage-bg);border-radius:var(--radius-sm);border:var(--linew) solid var(--line)}
+.live-img figcaption{margin-top:7px;font-size:12px;color:var(--muted)}
+.live-vid{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:var(--linew) dashed var(--line);border-radius:var(--radius-sm);padding:12px 14px;background:var(--surface2)}
+.live-vid-k{font:700 10.5px/1 var(--sci);letter-spacing:.1em;background:var(--accent);color:var(--accent-ink);border-radius:var(--r-xs);padding:5px 7px}
+.live-vid a{font:500 11.5px/1.5 var(--mono);color:var(--text);word-break:break-all;flex:1 1 220px}
+.live-vid-tag{font-size:11.5px;color:var(--muted)}
+.live-acc{border:var(--linew) solid var(--line);border-radius:var(--radius-sm);padding:0 14px;background:var(--surface2)}
+.live-acc summary{cursor:pointer;list-style:none;padding:12px 0;font:600 13.5px/1.5 var(--body);color:var(--text)}
+.live-acc summary::-webkit-details-marker{display:none}
+.live-acc summary::after{content:'+';float:right;color:var(--accent);font-weight:700}
+.live-acc[open] summary::after{content:'\2212'}
+.live-acc p{margin:0;padding:0 0 14px;font-size:13px;line-height:1.65;color:var(--muted)}
+.live-link{display:flex;flex-direction:column;gap:3px;padding:9px 12px;border:var(--linew) solid var(--line);border-radius:var(--radius-sm);font-size:13.5px;color:var(--text);text-decoration:none;background:var(--surface2)}
+.live-link-u{font:500 11px/1.4 var(--mono);color:var(--muted);word-break:break-all}
+.live-ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.live-ctrl-l{font:700 10.5px/1 var(--sci);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.live-ctrl .chips{display:flex;flex-wrap:wrap;gap:6px}
+.live-field{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--text)}
+.live-field-l{font:700 10.5px/1 var(--sci);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.live-src{margin:22px 0 0;font-size:12.5px;color:var(--muted)}
+.live-src a{color:var(--accent);word-break:break-all}
+/* 风格 B：更克制的发丝线语言 */
+html[data-style="b"] .live-g{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:18px 0}
+html[data-style="b"] .live-stat{background:transparent;border-radius:0;border-left:1px solid var(--line);text-align:left}
+html[data-style="b"] .live-n{background:transparent;color:var(--text);border:1px solid var(--line)}
+html[data-style="b"] .live-img img{background:transparent;border-radius:0}
+@media (max-width:1023px){ .live-stats{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:767px){ .live-stats{grid-template-columns:repeat(2,minmax(0,1fr))} .live-g{padding:16px 14px 18px} .live-toc-c{white-space:normal} }
+
 /* ============ responsive（规范：<480 / 480-767 / 768-1023 / 1024-1279 / >=1280）============ */
 @media (max-width:1279px){
   :root{--gutter:24px;--secgap:64px}
@@ -2307,6 +2365,5871 @@ const PAYLOAD = {
   "ovImg": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/air-up-all-four-tires-30-percent-faster-wolfbox-hyperflow60d.webp?v=1795089266"
  }
 };
+const LIVE = {
+ "cmp": {
+  "url": "https://wolfbox.com/products/off-road-air-compressor-high-cfm-dual-cylinder-tire-inflator-wolfbox-hyperflow-60d",
+  "title": "HyperFlow 60D Off-Road Air Compressor | Dual-Cylinder High-CFM – WOLFBOX",
+  "groups": [
+   {
+    "sec": "quick_nav",
+    "title": "Quick navigation · 页内快捷导航",
+    "own": "Quick navigation · 页内快捷导航",
+    "self": "Quick navigation · 页内快捷导航",
+    "ctx": "",
+    "heads": 0,
+    "counts": {
+     "p": 0,
+     "li": 0,
+     "img": 0,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 6,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "link",
+      "x": "Overview",
+      "href": "#shopify-section-template--28278692544801__60d_spec_9n6mqg",
+      "sec": "quick_nav"
+     },
+     {
+      "t": "link",
+      "x": "Off-Road & RV Performance",
+      "href": "#shopify-section-template--28278692544801__new_video_60d_Fx39tJ",
+      "sec": "quick_nav"
+     },
+     {
+      "t": "link",
+      "x": "Heat Proven",
+      "href": "#shopify-section-template--28278692544801__rich_text_heading_pChzAe",
+      "sec": "quick_nav"
+     },
+     {
+      "t": "link",
+      "x": "Off-Road Proven",
+      "href": "#shopify-section-template--28278692544801__60d_recommend_dMj3h7",
+      "sec": "quick_nav"
+     },
+     {
+      "t": "link",
+      "x": "What's inside",
+      "href": "#shopify-section-template--28278692544801__rich_text_heading_V9N3BR",
+      "sec": "quick_nav"
+     },
+     {
+      "t": "link",
+      "x": "Comparison",
+      "href": "#shopify-section-template--28278692544801__rich_text_heading_X4bUrD",
+      "sec": "quick_nav"
+     }
+    ]
+   },
+   {
+    "sec": "main",
+    "title": "HyperFlow 60D Off-Road Air Compressor · 60 Min Non-Stop | 5.1 CFM @ 40 PSI",
+    "own": "HyperFlow 60D Off-Road Air Compressor · 60 Min Non-Stop | 5.1 CFM @ 40 PSI",
+    "self": "HyperFlow 60D Off-Road Air Compressor · 60 Min Non-Stop | 5.1 CFM @ 40 PSI",
+    "ctx": "HyperFlow 60D Off-Road Air Compressor · 60 Min Non-Stop | 5.1 CFM @ 40 PSI",
+    "heads": 10,
+    "counts": {
+     "p": 8,
+     "li": 0,
+     "img": 3,
+     "video": 0,
+     "table": 1,
+     "acc": 4,
+     "link": 1,
+     "ctrl": 7,
+     "field": 5,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "head",
+      "lv": 1,
+      "x": "HyperFlow 60D Off-Road Air Compressor · 60 Min Non-Stop | 5.1 CFM @ 40 PSI",
+      "g": "HyperFlow 60D Off-Road Air Compressor\n60 Min Non-Stop | 5.1 CFM @ 40 PSI",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "link",
+      "x": "5.0 (76 reviews)",
+      "href": "#looxReviews",
+      "g": "HyperFlow 60D Off-Road Air Compressor\n60 Min Non-Stop | 5.1 CFM @ 40 PSI",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "Build Your Setup",
+      "g": "Build Your Setup",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "ctrl",
+      "kind": "action",
+      "label": "操作按钮 · Action button",
+      "items": [
+       "See Setup Differences"
+      ],
+      "sec": "main"
+     },
+     {
+      "t": "table",
+      "rows": [
+       [
+        "Feature",
+        "HyperFlow 60D Standard",
+        "With 4-Tire Inflation & Deflation System",
+        "With Extension Hose"
+       ],
+       [
+        "Four-tire inflation time",
+        "＜12 min",
+        "< 8 min (30% FASTER AIR-UP)",
+        "/"
+       ],
+       [
+        "Tires Inflated at Once",
+        "1 tire",
+        "1–4 tires",
+        "1 tire"
+       ],
+       [
+        "Function",
+        "Sequential inflation",
+        "Simultaneous inflation and deflation",
+        "Sequential inflation"
+       ],
+       [
+        "Auto-Balance Pressure",
+        "×",
+        "√",
+        "×"
+       ],
+       [
+        "Total Reach",
+        "32.4 ft",
+        "Fits Vehicles with Wheelbases ≤ 160 ft",
+        "57.8 ft"
+       ],
+       [
+        "Recommended Vehicles",
+        "SUVs Pickups Sedans,etc.",
+        "SUVs Off-Road Pickups Multi-Rig Groups, etc.",
+        "Large Travel Trailers Class A Rigs Fifth Wheels Super C Rigs"
+       ]
+      ],
+      "g": "Build Your Setup",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Tested on a 37×12.5R17 Tire from 10 to 37 PSI. Actual inflation time may vary depending on tire size and vehicle load.",
+      "g": "Build Your Setup",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "ctrl",
+      "kind": "action",
+      "label": "操作按钮 · Action button",
+      "items": [
+       "✓ 1 × HyperFlow 60D 1 × Air Hose LIST PRICE $369.99"
+      ],
+      "sec": "main"
+     },
+     {
+      "t": "img",
+      "x": "HyperFlow 60D",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/20260519-140713.webp",
+      "w": 1000,
+      "h": 1000,
+      "g": "Build Your Setup",
+      "sec": "main",
+      "nested": true
+     },
+     {
+      "t": "ctrl",
+      "kind": "action",
+      "label": "操作按钮 · Action button",
+      "items": [
+       "POPULAR ✓ 1 × 4-Tire Inflation & Deflation System LIST PRICE $239"
+      ],
+      "sec": "main"
+     },
+     {
+      "t": "img",
+      "x": "4-Tire Inflation & Deflation System",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/four-way-manifold-digital-gauge-white-background-wolfbox-hyperflow60d_328bff27-dde2-4463-9ed7-50ccc9888855.webp",
+      "w": 1000,
+      "h": 1000,
+      "g": "Build Your Setup",
+      "sec": "main",
+      "nested": true
+     },
+     {
+      "t": "ctrl",
+      "kind": "action",
+      "label": "操作按钮 · Action button",
+      "items": [
+       "✓ 1 × 25.7 ft Extension Hose LIST PRICE $55.99"
+      ],
+      "sec": "main"
+     },
+     {
+      "t": "img",
+      "x": "Extended Hose",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/20260519-140705.jpg",
+      "w": 1000,
+      "h": 1000,
+      "g": "Build Your Setup",
+      "sec": "main",
+      "nested": true
+     },
+     {
+      "t": "p",
+      "x": "Selected: HyperFlow 60D",
+      "g": "Build Your Setup",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "field",
+      "x": "Quantity (0 in cart)",
+      "sec": "main"
+     },
+     {
+      "t": "field",
+      "x": "Quantity",
+      "sec": "main"
+     },
+     {
+      "t": "ctrl",
+      "kind": "action",
+      "label": "操作按钮 · Action button",
+      "items": [
+       "ADD TO CART"
+      ],
+      "sec": "main"
+     },
+     {
+      "t": "acc",
+      "q": "Description",
+      "a": "The WOLFBOX HyperFlow 60D is engineered for overlanders, RV travelers, and off-roaders who demand efficiency and extreme performance in the toughest environments. Delivering a massive 5.1 CFM @ 40 PSI (3.9 CFM @ 80 PSI) and a 150 PSI max output, while drawing no more than 85A, its exclusive dual-fan smart cooling and twin-cylinder design empower a true 100% duty cycle (@ 40 PSI). This system blasts 60 minutes of continuous airflow to inflate up to 4 rigs (16 tires) back-to-back with zero slowdowns—effortlessly dominating tires up to 40 inches for total off-road to Class A RV coverage. High-CFM Dual-Cylinder Power Pumps out 5.1 CFM @ 40 PSI and 3.9 CFM @ 80 PSI. Powered by two 60mm cylinders and a powerful 1080W motor, this 12V heavy-duty air compressor inflates a 37×12.5R17 off-road tire from 10 to 40 PSI in under 3 minutes. Effortlessly handles any vehicle, taking you from low trail pressure to street-legal pavement pressure in minutes. 60-Min Continuous Runtime (100% Duty Cycle @ 40 PSI) Keep working, not waiting. Run continuously for up to 60 minutes without thermal shutdowns. Supports multi-vehicle recoveries with fade-free, unrelenting performance. RV & Heavy-Duty Ready (150 PSI Max Output) Dominates tires up to 40 inches. Easily handles SUVs, pickups, overland trailers, 5th wheels, and up to 6-wheel Class A dually rigs running 275/70R22.5 tires. Inflates an ST225/75R15 trailer tire from 60 to 80 PSI in approximately 1 minute. Active Smart Cooling Powered by an exclusive dual-fan setup, it maintains peak performance during heavy, extended, or multi-vehicle use. No power fade, just continuous high-volume air. ±2 PSI Auto-Stop Precision Set your target pressure and walk away. Automatic shutoff prevents over-inflation and guarantees pinpoint accuracy with zero guesswork. Universal 1/4\" NPT Connector The standard 1/4\" NPT quick connector fits most air hoses and air tools, providing versatility for a wide range of inflation needs. Portable Design Weighing 18 lbs (approximately 8.2 kg), this dual-cylinder portable air compressor is easy to transport and store. It includes a 25.4 ft air hose, 7.22 ft power cord, and carrying bag for convenient off-road and RV use. Air up faster. Work longer. Get back on the pavement with the HyperFlow 60D. Show More",
+      "g": "Build Your Setup",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "acc",
+      "q": "Fast, Free Shipping",
+      "a": "Get your gears delivered to the contiguous US in 3-7 business days—free! No extra cost, no hassle. (Note: Delivery may extend slightly during holidays.)",
+      "g": "Description",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "acc",
+      "q": "Official Site Exclusive 30-month Warranty",
+      "a": "Only on our official site — enjoy 30 months of worry-free coverage, 6-month longer than anywhere else.",
+      "g": "Fast, Free Shipping",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "acc",
+      "q": "-Day Return Guarantee",
+      "a": "Shop with confidence — enjoy 30 days of returns and exchanges.For more details, please see our Return Policy",
+      "g": "Official Site Exclusive 30-month Warranty",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "Select Your Vehicle",
+      "g": "Select Your Vehicle",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "ctrl",
+      "kind": "action",
+      "label": "操作按钮 · Action button",
+      "items": [
+       "Clear"
+      ],
+      "sec": "main"
+     },
+     {
+      "t": "field",
+      "x": "Year",
+      "sec": "main"
+     },
+     {
+      "t": "field",
+      "x": "Make",
+      "sec": "main"
+     },
+     {
+      "t": "field",
+      "x": "Model",
+      "sec": "main"
+     },
+     {
+      "t": "ctrl",
+      "kind": "action",
+      "label": "操作按钮 · Action button",
+      "items": [
+       "Confirm Selection"
+      ],
+      "sec": "main"
+     },
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "Coupon Instructions",
+      "g": "Coupon Instructions",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "1. What’s the difference between automatic discounts and coupon codes?",
+      "g": "1. What’s the difference between automatic discounts and coupon codes?",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Automatic discounts are applied without entering a code — they’ll show directly in your cart or at checkout. Coupon codes require manual entry.",
+      "g": "1. What’s the difference between automatic discounts and coupon codes?",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "2. How do I use a coupon code?",
+      "g": "2. How do I use a coupon code?",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "At checkout, enter your coupon code in the “Discount code / Coupon code” box and click “Apply”. The discount will be automatically deducted from your order total before payment.",
+      "g": "2. How do I use a coupon code?",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "3. Why is my coupon code not working?",
+      "g": "3. Why is my coupon code not working?",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Please check the following:\na. The code is entered exactly as shown (case-sensitive, no spaces).\nb. The code has not expired.\nc. The code applies to the product you selected. Some codes only apply to specific categories.\nd. You have not already used this code on a previous order (some codes are one-time use).",
+      "g": "3. Why is my coupon code not working?",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "4. What if I forget to apply my coupon?",
+      "g": "4. What if I forget to apply my coupon?",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Unfortunately, once your order is placed, we can’t retroactively apply a coupon code. We recommend double-checking before confirming your payment.",
+      "g": "4. What if I forget to apply my coupon?",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "5. Do coupons expire?",
+      "g": "5. Do coupons expire?",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Yes. Each coupon code has its own expiration date or usage limit. Check the campaign page or your email for details.",
+      "g": "5. Do coupons expire?",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "6. Where can I find current discounts and coupons?",
+      "g": "6. Where can I find current discounts and coupons?",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "You can always check our:\na. Homepage banners\nb. Email newsletter\nc. Official social media posts",
+      "g": "6. Where can I find current discounts and coupons?",
+      "sec": "main",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "g900p_key_features_modal_3aRqKc",
+    "title": "Coupon Instructions",
+    "own": "Coupon Instructions",
+    "self": "Coupon Instructions",
+    "ctx": "Coupon Instructions",
+    "heads": 7,
+    "counts": {
+     "p": 6,
+     "li": 0,
+     "img": 0,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "Coupon Instructions",
+      "g": "Coupon Instructions",
+      "sec": "g900p_key_features_modal_3aRqKc",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "1. What’s the difference between automatic discounts and coupon codes?",
+      "g": "1. What’s the difference between automatic discounts and coupon codes?",
+      "sec": "g900p_key_features_modal_3aRqKc",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Automatic discounts are applied without entering a code — they’ll show directly in your cart or at checkout. Coupon codes require manual entry.",
+      "g": "1. What’s the difference between automatic discounts and coupon codes?",
+      "sec": "g900p_key_features_modal_3aRqKc",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "2. How do I use a coupon code?",
+      "g": "2. How do I use a coupon code?",
+      "sec": "g900p_key_features_modal_3aRqKc",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "At checkout, enter your coupon code in the “Discount code / Coupon code” box and click “Apply”. The discount will be automatically deducted from your order total before payment.",
+      "g": "2. How do I use a coupon code?",
+      "sec": "g900p_key_features_modal_3aRqKc",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "3. Why is my coupon code not working?",
+      "g": "3. Why is my coupon code not working?",
+      "sec": "g900p_key_features_modal_3aRqKc",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Please check the following:\na. The code is entered exactly as shown (case-sensitive, no spaces).\nb. The code has not expired.\nc. The code applies to the product you selected. Some codes only apply to specific categories (e.g., dash cams only).\nd. You have not already used this code on a previous order (some codes are one-time use).",
+      "g": "3. Why is my coupon code not working?",
+      "sec": "g900p_key_features_modal_3aRqKc",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "4. What if I forget to apply my coupon?",
+      "g": "4. What if I forget to apply my coupon?",
+      "sec": "g900p_key_features_modal_3aRqKc",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Unfortunately, once your order is placed, we can’t retroactively apply a coupon code. We recommend double-checking before confirming your payment.",
+      "g": "4. What if I forget to apply my coupon?",
+      "sec": "g900p_key_features_modal_3aRqKc",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "5. Do coupons expire?",
+      "g": "5. Do coupons expire?",
+      "sec": "g900p_key_features_modal_3aRqKc",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Yes. Each coupon code has its own expiration date or usage limit. Check the campaign page or your email for details.",
+      "g": "5. Do coupons expire?",
+      "sec": "g900p_key_features_modal_3aRqKc",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "6. Where can I find current discounts and coupons?",
+      "g": "6. Where can I find current discounts and coupons?",
+      "sec": "g900p_key_features_modal_3aRqKc",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "You can always check our:\na. Homepage banners\nb. Email newsletter\nc. Official social media posts",
+      "g": "6. Where can I find current discounts and coupons?",
+      "sec": "g900p_key_features_modal_3aRqKc",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "g900p_key_features_modal_HYwj6M",
+    "title": "Key Features",
+    "own": "Key Features",
+    "self": "Key Features",
+    "ctx": "Key Features",
+    "heads": 6,
+    "counts": {
+     "p": 5,
+     "li": 0,
+     "img": 0,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "Key Features",
+      "g": "Key Features",
+      "sec": "g900p_key_features_modal_HYwj6M",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "Triple-Cam Full Coverage",
+      "g": "Triple-Cam Full Coverage",
+      "sec": "g900p_key_features_modal_HYwj6M",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "4K front, 2.5K rear, and the world’s first 1080P front bumper camera deliver complete front, rear, and ground visibility — no blind spots, on or off the road.",
+      "g": "Triple-Cam Full Coverage",
+      "sec": "g900p_key_features_modal_HYwj6M",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "Dual Advanced Sensors",
+      "g": "Dual Advanced Sensors",
+      "sec": "g900p_key_features_modal_HYwj6M",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Sony IMX678 and OS04J10 sensors ensure ultra-clear, vivid footage and exceptional night vision under any lighting conditions.",
+      "g": "Dual Advanced Sensors",
+      "sec": "g900p_key_features_modal_HYwj6M",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "Fast 5.8GHz Wi-Fi",
+      "g": "Fast 5.8GHz Wi-Fi",
+      "sec": "g900p_key_features_modal_HYwj6M",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Enjoy instant file transfer and smooth in-app control with high-speed 5.8GHz Wi-Fi — no cables needed.",
+      "g": "Fast 5.8GHz Wi-Fi",
+      "sec": "g900p_key_features_modal_HYwj6M",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "Smart Collision Guard",
+      "g": "Smart Collision Guard",
+      "sec": "g900p_key_features_modal_HYwj6M",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Automatic impact detection and 24/7 parking monitoring keep your vehicle protected at all times.",
+      "g": "Smart Collision Guard",
+      "sec": "g900p_key_features_modal_HYwj6M",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "Built-in GPS Tracking",
+      "g": "Built-in GPS Tracking",
+      "sec": "g900p_key_features_modal_HYwj6M",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Precisely logs route, speed, and location data, letting you relive every drive with confidence.",
+      "g": "Built-in GPS Tracking",
+      "sec": "g900p_key_features_modal_HYwj6M",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "60d_spec_9n6mqg",
+    "title": "⚙️ Tech Specs",
+    "own": "",
+    "self": "⚙️ Tech Specs",
+    "ctx": "⚙️ Tech Specs",
+    "heads": 2,
+    "counts": {
+     "p": 0,
+     "li": 10,
+     "img": 1,
+     "video": 0,
+     "table": 4,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "li",
+      "x": "Inflation Speed",
+      "g": "Built-in GPS Tracking",
+      "sec": "60d_spec_9n6mqg",
+      "nested": false
+     },
+     {
+      "t": "li",
+      "x": "Performance",
+      "g": "Built-in GPS Tracking",
+      "sec": "60d_spec_9n6mqg",
+      "nested": false
+     },
+     {
+      "t": "li",
+      "x": "Specifications",
+      "g": "Built-in GPS Tracking",
+      "sec": "60d_spec_9n6mqg",
+      "nested": false
+     },
+     {
+      "t": "img",
+      "x": "vehicle",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/hyperflow_60d_portable_high-flow_tire_inflator.webp",
+      "w": 800,
+      "h": 914,
+      "g": "Built-in GPS Tracking",
+      "sec": "60d_spec_9n6mqg",
+      "nested": false
+     },
+     {
+      "t": "table",
+      "rows": [
+       [
+        "Tire Size",
+        "Vehicle Type",
+        "Pressure Range",
+        "Inflation Time"
+       ],
+       [
+        "285/70R17",
+        "Pickup",
+        "10 → 40 PSI",
+        "1:50"
+       ],
+       [
+        "37*12.5R17",
+        "Bronco",
+        "10→ 37 PSI",
+        "2:30"
+       ],
+       [
+        "37×13.5R17LT147L",
+        "Jeep",
+        "10 → 37 PSI",
+        "4:30"
+       ],
+       [
+        "ST225/75R15",
+        "Class C",
+        "60 → 80 PSI",
+        "1:02"
+       ]
+      ],
+      "g": "Built-in GPS Tracking",
+      "sec": "60d_spec_9n6mqg",
+      "nested": false
+     },
+     {
+      "t": "table",
+      "rows": [
+       [
+        "PSI",
+        "CFM"
+       ],
+       [
+        "0 PSI",
+        "6.2 CFM"
+       ],
+       [
+        "20 PSI",
+        "5.7 CFM"
+       ],
+       [
+        "40 PSI",
+        "5.1 CFM"
+       ],
+       [
+        "60 PSI",
+        "4.3 CFM"
+       ],
+       [
+        "80 PSI",
+        "3.9 CFM"
+       ],
+       [
+        "100 PSI",
+        "3.4 CFM"
+       ],
+       [
+        "120 PSI",
+        "2.8 CFM"
+       ],
+       [
+        "150 PSI",
+        "2.1 CFM"
+       ]
+      ],
+      "g": "Built-in GPS Tracking",
+      "sec": "60d_spec_9n6mqg",
+      "nested": false
+     },
+     {
+      "t": "table",
+      "rows": [
+       [
+        "PSI",
+        "CFM"
+       ],
+       [
+        "0",
+        "6.2"
+       ],
+       [
+        "10",
+        "5.9"
+       ],
+       [
+        "20",
+        "5.7"
+       ],
+       [
+        "30",
+        "5.3"
+       ],
+       [
+        "40",
+        "5.1"
+       ],
+       [
+        "50",
+        "4.6"
+       ],
+       [
+        "60",
+        "4.3"
+       ],
+       [
+        "70",
+        "4.1"
+       ],
+       [
+        "80",
+        "3.9"
+       ],
+       [
+        "90",
+        "3.5"
+       ],
+       [
+        "100",
+        "3.4"
+       ],
+       [
+        "110",
+        "3"
+       ],
+       [
+        "120",
+        "2.8"
+       ],
+       [
+        "130",
+        "2.5"
+       ],
+       [
+        "140",
+        "2.3"
+       ],
+       [
+        "150",
+        "2.1"
+       ]
+      ],
+      "g": "Built-in GPS Tracking",
+      "sec": "60d_spec_9n6mqg",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "⚙️ Tech Specs",
+      "g": "⚙️ Tech Specs",
+      "sec": "60d_spec_9n6mqg",
+      "nested": false
+     },
+     {
+      "t": "table",
+      "rows": [
+       [
+        "Duty Cycle",
+        "100% Continuous @ 40 PSI, 77°F (25°C)"
+       ],
+       [
+        "Cylinder",
+        "Twin 2.36 Inch Diameter"
+       ],
+       [
+        "Max Current",
+        "85 Amps"
+       ],
+       [
+        "Inflation Speed",
+        "37*12.5R17 (10-37PSI)：<2′40\""
+       ],
+       [
+        "Max Pressure",
+        "150 PSI"
+       ],
+       [
+        "Sensor Accuracy",
+        "±2PSI"
+       ],
+       [
+        "Air Hose Length",
+        "25.4 ft (7.75m)"
+       ],
+       [
+        "Power Cord Length",
+        "7 ft (2.13m)"
+       ],
+       [
+        "OperatingTemperature",
+        "-4°F~122°F (-20℃~50℃)"
+       ],
+       [
+        "Air Fitting",
+        "Standard 1/4\" NPT"
+       ],
+       [
+        "Input Voltage",
+        "DC 12V"
+       ],
+       [
+        "Dimensions",
+        "13.94\"x5.43\"x 9.84\" (354X138X250mm)"
+       ],
+       [
+        "Net Weight",
+        "18.1 lbs (8.2kg)"
+       ],
+       [
+        "LED Light Power",
+        "3W"
+       ]
+      ],
+      "g": "⚙️ Tech Specs",
+      "sec": "60d_spec_9n6mqg",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "🔥 Features",
+      "g": "🔥 Features",
+      "sec": "60d_spec_9n6mqg",
+      "nested": false
+     },
+     {
+      "t": "li",
+      "x": "• Auto-Stop Precision:Set it, walk away, and let it shut off automatically.",
+      "g": "🔥 Features",
+      "sec": "60d_spec_9n6mqg",
+      "nested": false
+     },
+     {
+      "t": "li",
+      "x": "• 60-Min Continuous Runtime:100% duty cycle at 40 PSI for non-stop recovery.",
+      "g": "🔥 Features",
+      "sec": "60d_spec_9n6mqg",
+      "nested": false
+     },
+     {
+      "t": "li",
+      "x": "• Smart Dual-Fan Cooling:Pulls heat out to stabilize performance during heavy use.",
+      "g": "🔥 Features",
+      "sec": "60d_spec_9n6mqg",
+      "nested": false
+     },
+     {
+      "t": "li",
+      "x": "• Massive Tire Capability:Handles up to 40-inch tires with ease.",
+      "g": "🔥 Features",
+      "sec": "60d_spec_9n6mqg",
+      "nested": false
+     },
+     {
+      "t": "li",
+      "x": "• 1020W Copper-Wound Motor:Delivers stronger, fade-free output.",
+      "g": "🔥 Features",
+      "sec": "60d_spec_9n6mqg",
+      "nested": false
+     },
+     {
+      "t": "li",
+      "x": "• Relentless High Heat Recovery:Maintains full-speed inflation even at 104°F.",
+      "g": "🔥 Features",
+      "sec": "60d_spec_9n6mqg",
+      "nested": false
+     },
+     {
+      "t": "li",
+      "x": "• High-CFM Dual-Cylinder Power:Inflates a 37-inch tire in under 2 mins 40 secs.",
+      "g": "🔥 Features",
+      "sec": "60d_spec_9n6mqg",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "new_video_60d_Fx39tJ",
+    "title": "Engineered forHeavy-Duty Rigs & RVs",
+    "own": "Engineered forHeavy-Duty Rigs & RVs",
+    "self": "Engineered forHeavy-Duty Rigs & RVs",
+    "ctx": "Engineered forHeavy-Duty Rigs & RVs",
+    "heads": 1,
+    "counts": {
+     "p": 0,
+     "li": 0,
+     "img": 2,
+     "video": 2,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "Engineered forHeavy-Duty Rigs & RVs",
+      "g": "Engineered forHeavy-Duty Rigs & RVs",
+      "sec": "new_video_60d_Fx39tJ",
+      "nested": false
+     },
+     {
+      "t": "img",
+      "x": "",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/inflation-speed-by-vehicle-type-pickup-offroad-trailer-wide-wolfbox-hyperflow60d.webp",
+      "w": 999,
+      "h": 442,
+      "g": "Engineered forHeavy-Duty Rigs & RVs",
+      "sec": "new_video_60d_Fx39tJ",
+      "nested": false
+     },
+     {
+      "t": "video",
+      "x": "",
+      "src": "https://player.vimeo.com/video/1237547813",
+      "g": "Engineered forHeavy-Duty Rigs & RVs",
+      "sec": "new_video_60d_Fx39tJ",
+      "nested": false
+     },
+     {
+      "t": "img",
+      "x": "",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/rv-tire-pressure-guide-travel-trailer-class-c-class-a-wide-wolfbox-hyperflow60d.webp",
+      "w": 1440,
+      "h": 637,
+      "g": "Engineered forHeavy-Duty Rigs & RVs",
+      "sec": "new_video_60d_Fx39tJ",
+      "nested": false
+     },
+     {
+      "t": "video",
+      "x": "",
+      "src": "https://player.vimeo.com/video/1198357615",
+      "g": "Engineered forHeavy-Duty Rigs & RVs",
+      "sec": "new_video_60d_Fx39tJ",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "rich_text_heading_pChzAe",
+    "title": "Relentless High Heat Recovery",
+    "own": "Relentless High Heat Recovery",
+    "self": "Relentless High Heat Recovery",
+    "ctx": "Relentless High Heat Recovery",
+    "heads": 1,
+    "counts": {
+     "p": 0,
+     "li": 0,
+     "img": 0,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "Relentless High Heat Recovery",
+      "g": "Relentless High Heat Recovery",
+      "sec": "rich_text_heading_pChzAe",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "rich_text_heading_RjTgXQ",
+    "title": "Relentless High Heat Recovery",
+    "own": "",
+    "self": "",
+    "ctx": "Relentless High Heat Recovery",
+    "heads": 0,
+    "counts": {
+     "p": 0,
+     "li": 2,
+     "img": 0,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "li",
+      "x": "Delivers >60min of continuous runtime at 104°F (40°C) and 40 PSI without overheating.",
+      "g": "Relentless High Heat Recovery",
+      "sec": "rich_text_heading_RjTgXQ",
+      "nested": false
+     },
+     {
+      "t": "li",
+      "x": "Airs up all 4 tires back-to-back with zero speed degradation ensuring the last tire fills just as fast as the first.",
+      "g": "Relentless High Heat Recovery",
+      "sec": "rich_text_heading_RjTgXQ",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "video_ykfPrb",
+    "title": "Relentless High Heat Recovery",
+    "own": "",
+    "self": "",
+    "ctx": "Relentless High Heat Recovery",
+    "heads": 0,
+    "counts": {
+     "p": 0,
+     "li": 0,
+     "img": 1,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 1,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "img",
+      "x": "video image 1",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/20260805-185632_1_1.webp",
+      "w": 1440,
+      "h": 810,
+      "g": "Relentless High Heat Recovery",
+      "sec": "video_ykfPrb",
+      "nested": false
+     },
+     {
+      "t": "ctrl",
+      "kind": "media",
+      "label": "媒体查看 · Media viewer",
+      "items": [
+       "Play video"
+      ],
+      "sec": "video_ykfPrb"
+     }
+    ]
+   },
+   {
+    "sec": "60d_recommend_dMj3h7",
+    "title": "Trusted by Off-Roaders",
+    "own": "Trusted by Off-Roaders",
+    "self": "Trusted by Off-Roaders",
+    "ctx": "Trusted by Off-Roaders",
+    "heads": 1,
+    "counts": {
+     "p": 0,
+     "li": 0,
+     "img": 0,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "Trusted by Off-Roaders",
+      "g": "Trusted by Off-Roaders",
+      "sec": "60d_recommend_dMj3h7",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "rich_text_heading_PKDLmF",
+    "title": "Built to Handle Heat and Heavy Loads",
+    "own": "Built to Handle Heat and Heavy Loads",
+    "self": "Built to Handle Heat and Heavy Loads",
+    "ctx": "Built to Handle Heat and Heavy Loads",
+    "heads": 1,
+    "counts": {
+     "p": 0,
+     "li": 0,
+     "img": 0,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "Built to Handle Heat and Heavy Loads",
+      "g": "Built to Handle Heat and Heavy Loads",
+      "sec": "rich_text_heading_PKDLmF",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "multi_column_xRKxgY",
+    "title": "Built to Handle Heat and Heavy Loads",
+    "own": "",
+    "self": "",
+    "ctx": "Built to Handle Heat and Heavy Loads",
+    "heads": 0,
+    "counts": {
+     "p": 3,
+     "li": 9,
+     "img": 3,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "img",
+      "x": "off road air compressor drive continuous inflation via active cooling hyperflow 60D",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/off-road-air-compressor-drive-continuous-inflation-via-active-cooling-hyperflow-60D.webp",
+      "w": 480,
+      "h": 342,
+      "g": "Built to Handle Heat and Heavy Loads",
+      "sec": "multi_column_xRKxgY",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Drive Continuous Inflation via Active Cooling",
+      "g": "Built to Handle Heat and Heavy Loads",
+      "sec": "multi_column_xRKxgY",
+      "nested": false
+     },
+     {
+      "t": "li",
+      "x": "Rapidly dissipate internal heat via active dual smart cooling fans.",
+      "g": "Built to Handle Heat and Heavy Loads",
+      "sec": "multi_column_xRKxgY",
+      "nested": false
+     },
+     {
+      "t": "li",
+      "x": "Lock in fade-free performance under extended heavy-duty use.",
+      "g": "Built to Handle Heat and Heavy Loads",
+      "sec": "multi_column_xRKxgY",
+      "nested": false
+     },
+     {
+      "t": "img",
+      "x": "dual motor air compressor HyperFlow 60D motor piston and dual cylinder internal build quality",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/off-road-air-compressor-hyperflow-60d-dual-cylinder-motor.webp",
+      "w": 480,
+      "h": 342,
+      "g": "Built to Handle Heat and Heavy Loads",
+      "sec": "multi_column_xRKxgY",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Engineered for Core Endurance",
+      "g": "Built to Handle Heat and Heavy Loads",
+      "sec": "multi_column_xRKxgY",
+      "nested": false
+     },
+     {
+      "t": "li",
+      "x": "Maximize motor efficiency with pure copper windings for best heavy duty tire inflator performance",
+      "g": "Built to Handle Heat and Heavy Loads",
+      "sec": "multi_column_xRKxgY",
+      "nested": false
+     },
+     {
+      "t": "li",
+      "x": "Resist wear under repeated cycles via PTFE-bronze piston rings",
+      "g": "Built to Handle Heat and Heavy Loads",
+      "sec": "multi_column_xRKxgY",
+      "nested": false
+     },
+     {
+      "t": "li",
+      "x": "Sustain high performance over time with hard-anodized aluminum cylinders in this air compressor for off-road.",
+      "g": "Built to Handle Heat and Heavy Loads",
+      "sec": "multi_column_xRKxgY",
+      "nested": false
+     },
+     {
+      "t": "img",
+      "x": "off road air compressor guarantee extreme reliability hyperflow 60D",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/off-road-air-compressor-guarantee-extreme-reliability-hyperflow-60D.webp",
+      "w": 480,
+      "h": 342,
+      "g": "Built to Handle Heat and Heavy Loads",
+      "sec": "multi_column_xRKxgY",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Guarantee Extreme Reliability",
+      "g": "Built to Handle Heat and Heavy Loads",
+      "sec": "multi_column_xRKxgY",
+      "nested": false
+     },
+     {
+      "t": "li",
+      "x": "Ensure operation in extreme temperatures from −22°F to 158°F.",
+      "g": "Built to Handle Heat and Heavy Loads",
+      "sec": "multi_column_xRKxgY",
+      "nested": false
+     },
+     {
+      "t": "li",
+      "x": "Activate automatic thermal protection above 203°F.",
+      "g": "Built to Handle Heat and Heavy Loads",
+      "sec": "multi_column_xRKxgY",
+      "nested": false
+     },
+     {
+      "t": "li",
+      "x": "Avoid softening or bursting with an included heat-resistant rubber hose.",
+      "g": "Built to Handle Heat and Heavy Loads",
+      "sec": "multi_column_xRKxgY",
+      "nested": false
+     },
+     {
+      "t": "li",
+      "x": "Lock in long-term airtight sealing and durability with stainless steel valves.",
+      "g": "Built to Handle Heat and Heavy Loads",
+      "sec": "multi_column_xRKxgY",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "rich_text_heading_4WUFGH",
+    "title": "Execute High-Intensity Trail Recovery",
+    "own": "Execute High-Intensity Trail Recovery",
+    "self": "Execute High-Intensity Trail Recovery",
+    "ctx": "Execute High-Intensity Trail Recovery",
+    "heads": 1,
+    "counts": {
+     "p": 0,
+     "li": 0,
+     "img": 0,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "Execute High-Intensity Trail Recovery",
+      "g": "Execute High-Intensity Trail Recovery",
+      "sec": "rich_text_heading_4WUFGH",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "rich_text_heading_GwUUXk",
+    "title": "Execute High-Intensity Trail Recovery",
+    "own": "",
+    "self": "",
+    "ctx": "Execute High-Intensity Trail Recovery",
+    "heads": 0,
+    "counts": {
+     "p": 0,
+     "li": 2,
+     "img": 0,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "li",
+      "x": "Deliver fast inflation under extreme heat and heavy loads for off-road and overlanding recovery—no slowdowns, no limits.",
+      "g": "Execute High-Intensity Trail Recovery",
+      "sec": "rich_text_heading_GwUUXk",
+      "nested": false
+     },
+     {
+      "t": "li",
+      "x": "Precisely control tire pressure over rugged terrain, protecting your tires so you can go further.",
+      "g": "Execute High-Intensity Trail Recovery",
+      "sec": "rich_text_heading_GwUUXk",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "image_with_text_overlay_Y4nNhy",
+    "title": "Execute High-Intensity Trail Recovery",
+    "own": "",
+    "self": "",
+    "ctx": "Execute High-Intensity Trail Recovery",
+    "heads": 0,
+    "counts": {
+     "p": 0,
+     "li": 0,
+     "img": 1,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "img",
+      "x": "off road vehicles jeep truck suv towing trailer wide wolfbox hyperflow60d",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/off-road-vehicles-jeep-truck-suv-towing-trailer-wide-wolfbox-hyperflow60d.webp",
+      "w": 1440,
+      "h": 637,
+      "g": "Execute High-Intensity Trail Recovery",
+      "sec": "image_with_text_overlay_Y4nNhy",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "rich_text_heading_KMHq7j",
+    "title": "How to Set Up a Twin Cylinder Air Compressor?",
+    "own": "How to Set Up a Twin Cylinder Air Compressor?",
+    "self": "How to Set Up a Twin Cylinder Air Compressor?",
+    "ctx": "How to Set Up a Twin Cylinder Air Compressor?",
+    "heads": 1,
+    "counts": {
+     "p": 0,
+     "li": 0,
+     "img": 0,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "How to Set Up a Twin Cylinder Air Compressor?",
+      "g": "How to Set Up a Twin Cylinder Air Compressor?",
+      "sec": "rich_text_heading_KMHq7j",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "rich_text_heading_VqxTeg",
+    "title": "How to Set Up a Twin Cylinder Air Compressor?",
+    "own": "",
+    "self": "",
+    "ctx": "How to Set Up a Twin Cylinder Air Compressor?",
+    "heads": 0,
+    "counts": {
+     "p": 0,
+     "li": 0,
+     "img": 0,
+     "video": 0,
+     "table": 0,
+     "acc": 4,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "acc",
+      "q": "Connect Power",
+      "a": "1 Connect Power Connect the compressor to a 12V battery using the supplied clamps. Ensure correct polarity (+ to +, − to −). Attach the air hose securely.",
+      "g": "How to Set Up a Twin Cylinder Air Compressor?",
+      "sec": "rich_text_heading_VqxTeg",
+      "nested": false
+     },
+     {
+      "t": "acc",
+      "q": "Set Your Pressure",
+      "a": "2 Set Your Pressure Select your preferred inflation mode and set the target PSI before starting.",
+      "g": "How to Set Up a Twin Cylinder Air Compressor?",
+      "sec": "rich_text_heading_VqxTeg",
+      "nested": false
+     },
+     {
+      "t": "acc",
+      "q": "Inflate with Auto-Stop",
+      "a": "3 Inflate with Auto-Stop Turn on the compressor and begin inflating. The unit automatically stops at the preset pressure.",
+      "g": "How to Set Up a Twin Cylinder Air Compressor?",
+      "sec": "rich_text_heading_VqxTeg",
+      "nested": false
+     },
+     {
+      "t": "acc",
+      "q": "Operate Safely 12V DC only. Use in a dry, ventilated area. Avoid wet, rainy, or dusty environments, and keep away from water. Disconnect immediately if exposed to water or overheating.",
+      "a": "4 Operate Safely 12V DC only. Use in a dry, ventilated area. Avoid wet, rainy, or dusty environments, and keep away from water. Disconnect immediately if exposed to water or overheating.",
+      "g": "How to Set Up a Twin Cylinder Air Compressor?",
+      "sec": "rich_text_heading_VqxTeg",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "video_MNTdUm",
+    "title": "How to Set Up a Twin Cylinder Air Compressor?",
+    "own": "",
+    "self": "",
+    "ctx": "How to Set Up a Twin Cylinder Air Compressor?",
+    "heads": 0,
+    "counts": {
+     "p": 0,
+     "li": 0,
+     "img": 1,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 1,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "img",
+      "x": "video image 1",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/off-road-air-compressor-user-guide-hyperflow-60D.jpg",
+      "w": 1440,
+      "h": 732,
+      "g": "How to Set Up a Twin Cylinder Air Compressor?",
+      "sec": "video_MNTdUm",
+      "nested": false
+     },
+     {
+      "t": "ctrl",
+      "kind": "media",
+      "label": "媒体查看 · Media viewer",
+      "items": [
+       "Play video"
+      ],
+      "sec": "video_MNTdUm"
+     }
+    ]
+   },
+   {
+    "sec": "rich_text_heading_V9N3BR",
+    "title": "What's in the Box of the WOLFBOX Off-Road Air Compressor?",
+    "own": "What's in the Box of the WOLFBOX Off-Road Air Compressor?",
+    "self": "What's in the Box of the WOLFBOX Off-Road Air Compressor?",
+    "ctx": "What's in the Box of the WOLFBOX Off-Road Air Compressor?",
+    "heads": 1,
+    "counts": {
+     "p": 0,
+     "li": 0,
+     "img": 0,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "What's in the Box of the WOLFBOX Off-Road Air Compressor?",
+      "g": "What's in the Box of the WOLFBOX Off-Road Air Compressor?",
+      "sec": "rich_text_heading_V9N3BR",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "image_with_text_overlay_backup_Yq8BjB",
+    "title": "What's in the Box of the WOLFBOX Off-Road Air Compressor?",
+    "own": "",
+    "self": "",
+    "ctx": "What's in the Box of the WOLFBOX Off-Road Air Compressor?",
+    "heads": 0,
+    "counts": {
+     "p": 0,
+     "li": 0,
+     "img": 1,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "img",
+      "x": "What's in the Box of the WOLFBOX Off-Road Air Compresssor",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/off-road-air-compressor-hyperflow-60d-carrying-bag-setup.webp",
+      "w": 1440,
+      "h": 637,
+      "g": "What's in the Box of the WOLFBOX Off-Road Air Compressor?",
+      "sec": "image_with_text_overlay_backup_Yq8BjB",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "rich_text_heading_X4bUrD",
+    "title": "Which Setup is Right For You?",
+    "own": "Which Setup is Right For You?",
+    "self": "Which Setup is Right For You?",
+    "ctx": "Which Setup is Right For You?",
+    "heads": 1,
+    "counts": {
+     "p": 0,
+     "li": 0,
+     "img": 0,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "Which Setup is Right For You?",
+      "g": "Which Setup is Right For You?",
+      "sec": "rich_text_heading_X4bUrD",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "image_with_text_overlay_backup_zHa7JG",
+    "title": "Which Setup is Right For You?",
+    "own": "",
+    "self": "",
+    "ctx": "Which Setup is Right For You?",
+    "heads": 0,
+    "counts": {
+     "p": 0,
+     "li": 0,
+     "img": 1,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "img",
+      "x": "off road air compressor hyperflow 60d hose reach comparison",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/off-road-air-compressor-hyperflow-60d-hose-reach-comparison.webp",
+      "w": 1440,
+      "h": 771,
+      "g": "Which Setup is Right For You?",
+      "sec": "image_with_text_overlay_backup_zHa7JG",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "wbm_video_Qqz6hd",
+    "title": "Which Setup is Right For You?",
+    "own": "",
+    "self": "",
+    "ctx": "Which Setup is Right For You?",
+    "heads": 0,
+    "counts": {
+     "p": 0,
+     "li": 0,
+     "img": 1,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 1,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "img",
+      "x": "video image 1",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/HyperFlow_60D_Single_Hose_vs_4_Tire_Inflation_Deflation_System.webp",
+      "w": 1440,
+      "h": 731,
+      "g": "Which Setup is Right For You?",
+      "sec": "wbm_video_Qqz6hd",
+      "nested": false
+     },
+     {
+      "t": "ctrl",
+      "kind": "media",
+      "label": "媒体查看 · Media viewer",
+      "items": [
+       "Play video"
+      ],
+      "sec": "wbm_video_Qqz6hd"
+     }
+    ]
+   },
+   {
+    "sec": "faq_ktVDnn",
+    "title": "FAQ",
+    "own": "FAQ",
+    "self": "FAQ",
+    "ctx": "FAQ",
+    "heads": 1,
+    "counts": {
+     "p": 0,
+     "li": 0,
+     "img": 0,
+     "video": 0,
+     "table": 0,
+     "acc": 6,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "FAQ",
+      "g": "FAQ",
+      "sec": "faq_ktVDnn",
+      "nested": false
+     },
+     {
+      "t": "acc",
+      "q": "Can the off-road air compressor support other pneumatic tools?",
+      "a": "Yes. In Manual Mode, the unit can be connected to compatible pneumatic tools when used with an air blow gun or appropriate air accessories.",
+      "g": "FAQ",
+      "sec": "faq_ktVDnn",
+      "nested": false
+     },
+     {
+      "t": "acc",
+      "q": "Is the inflation test data accurate?",
+      "a": "Yes. All test data is provided by WOLFBOX under controlled testing conditions. (Note: Test data provided by WOLFBOX internal testing; slight deviations may occur based on environmental factors.)",
+      "g": "FAQ",
+      "sec": "faq_ktVDnn",
+      "nested": false
+     },
+     {
+      "t": "acc",
+      "q": "Will the HyperFlow 60D damage my vehicle’s battery?",
+      "a": "No. When used correctly, it won’t damage your battery. Keep your engine running during inflation to let the alternator power the compressor.",
+      "g": "FAQ",
+      "sec": "faq_ktVDnn",
+      "nested": false
+     },
+     {
+      "t": "acc",
+      "q": "What Class A RVs is it compatible with?",
+      "a": "Compatible with Class A RVs equipped with up to six 295/80R22.5 tires. For larger tire sizes or RVs with more than six tires, inflation times and performance may vary.",
+      "g": "FAQ",
+      "sec": "faq_ktVDnn",
+      "nested": false
+     },
+     {
+      "t": "acc",
+      "q": "Can it be used on RVs with dual rear wheels?",
+      "a": "Yes, but RVs with dual rear wheels may require additional accessories such as a tire valve extension or air hose extension for easier access to the inner rear tires.",
+      "g": "FAQ",
+      "sec": "faq_ktVDnn",
+      "nested": false
+     },
+     {
+      "t": "acc",
+      "q": "What is the difference between single cylinder and twin cylinder air compressor?",
+      "a": "Single‑cylinder air compressors are compact and suitable for light‑duty use, but their airflow drops significantly under high pressure; they are slower and prone to overheating under heavy loads.Twin-cylinder air compressors (also called dual motor air compressors) deliver substantially higher and more stable airflow, inflating much faster and maintaining performance under continuous, high‑pressure use without burning out. They are ideal for large tires, off‑road vehicles, and RVs.",
+      "g": "FAQ",
+      "sec": "faq_ktVDnn",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "newsletter_VbX8Cb",
+    "title": "Stay Connected",
+    "own": "",
+    "self": "Stay Connected",
+    "ctx": "Stay Connected",
+    "heads": 1,
+    "counts": {
+     "p": 1,
+     "li": 1,
+     "img": 0,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 1,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "Stay Connected",
+      "g": "Stay Connected",
+      "sec": "newsletter_VbX8Cb",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Sign up for updates, tips, and exclusive offers on top-quality car parts. Stay informed with the latest deals to keep your ride running smoothly!",
+      "g": "Stay Connected",
+      "sec": "newsletter_VbX8Cb",
+      "nested": false
+     },
+     {
+      "t": "field",
+      "x": "Email",
+      "sec": "newsletter_VbX8Cb"
+     },
+     {
+      "t": "li",
+      "x": "Choosing a selection results in a full page refresh.",
+      "g": "Stay Connected",
+      "sec": "newsletter_VbX8Cb",
+      "nested": false
+     }
+    ]
+   }
+  ],
+  "stats": {
+   "sections": 25,
+   "nodes": 141,
+   "images": 15,
+   "videos": 2,
+   "tables": 5,
+   "accordions": 14,
+   "paragraphs": 23,
+   "lists": 24,
+   "links": 7,
+   "controls": 10
+  }
+ },
+ "light": {
+  "url": "https://wolfbox.com/products/wolfbox-tl2000-telescopic-camping-light",
+  "title": "TL2000 Telescopic Camping Light | 2,000 Lumens | 8 ft Height – WOLFBOX",
+  "groups": [
+   {
+    "sec": "quick_nav",
+    "title": "Quick navigation · 页内快捷导航",
+    "own": "Quick navigation · 页内快捷导航",
+    "self": "Quick navigation · 页内快捷导航",
+    "ctx": "",
+    "heads": 0,
+    "counts": {
+     "p": 0,
+     "li": 0,
+     "img": 0,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 6,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "link",
+      "x": "Overview",
+      "href": "#shopify-section-template--28278700572961__main",
+      "sec": "quick_nav"
+     },
+     {
+      "t": "link",
+      "x": "Compare",
+      "href": "#shopify-section-template--28278700572961__tl2000_compare_table_TC9YHy",
+      "sec": "quick_nav"
+     },
+     {
+      "t": "link",
+      "x": "Spec",
+      "href": "#shopify-section-template--28278700572961__custom_liquid_Dq9gBn",
+      "sec": "quick_nav"
+     },
+     {
+      "t": "link",
+      "x": "Pack List",
+      "href": "#shopify-section-template--28278700572961__tl2000_image_pzMyqy",
+      "sec": "quick_nav"
+     },
+     {
+      "t": "link",
+      "x": "FAQ",
+      "href": "#shopify-section-template--28278700572961__custom_liquid_7tekjq",
+      "sec": "quick_nav"
+     },
+     {
+      "t": "link",
+      "x": "Review",
+      "href": "#shopify-section-template--28278700572961__alireviews-section-64118b0d-e247-4169-8663-bc01cf1190c4",
+      "sec": "quick_nav"
+     }
+    ]
+   },
+   {
+    "sec": "main",
+    "title": "TL2000 Telescopic Camping Light · 2,000 Lumens | 8 ft Height",
+    "own": "TL2000 Telescopic Camping Light · 2,000 Lumens | 8 ft Height",
+    "self": "TL2000 Telescopic Camping Light · 2,000 Lumens | 8 ft Height",
+    "ctx": "TL2000 Telescopic Camping Light · 2,000 Lumens | 8 ft Height",
+    "heads": 9,
+    "counts": {
+     "p": 6,
+     "li": 13,
+     "img": 0,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 2,
+     "ctrl": 3,
+     "field": 5,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "head",
+      "lv": 1,
+      "x": "TL2000 Telescopic Camping Light · 2,000 Lumens | 8 ft Height",
+      "g": "TL2000 Telescopic Camping Light\n2,000 Lumens | 8 ft Height",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "link",
+      "x": "5.0 (70 reviews)",
+      "href": "#looxReviews",
+      "g": "TL2000 Telescopic Camping Light\n2,000 Lumens | 8 ft Height",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "li",
+      "x": "💎30-Mo. Warranty",
+      "g": "TL2000 Telescopic Camping Light\n2,000 Lumens | 8 ft Height",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "li",
+      "x": "⭐30-Day Returns",
+      "g": "TL2000 Telescopic Camping Light\n2,000 Lumens | 8 ft Height",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "li",
+      "x": "🛠️24/7 Support",
+      "g": "TL2000 Telescopic Camping Light\n2,000 Lumens | 8 ft Height",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "li",
+      "x": "2,000 lm Light Up Your Campsite",
+      "g": "TL2000 Telescopic Camping Light\n2,000 Lumens | 8 ft Height",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "li",
+      "x": "Up to 110 hrs On One Charge",
+      "g": "TL2000 Telescopic Camping Light\n2,000 Lumens | 8 ft Height",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "li",
+      "x": "Up to 8 ft Light from Above",
+      "g": "TL2000 Telescopic Camping Light\n2,000 Lumens | 8 ft Height",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "li",
+      "x": "Power Bank Charge Your Devices",
+      "g": "TL2000 Telescopic Camping Light\n2,000 Lumens | 8 ft Height",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "li",
+      "x": "Remote Control Adjust from Your Seat",
+      "g": "TL2000 Telescopic Camping Light\n2,000 Lumens | 8 ft Height",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "li",
+      "x": "4 Ways to Set Up Hang, Stand or Place It",
+      "g": "TL2000 Telescopic Camping Light\n2,000 Lumens | 8 ft Height",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "field",
+      "x": "Quantity (0 in cart)",
+      "sec": "main"
+     },
+     {
+      "t": "field",
+      "x": "Quantity",
+      "sec": "main"
+     },
+     {
+      "t": "ctrl",
+      "kind": "action",
+      "label": "操作按钮 · Action button",
+      "items": [
+       "ADD TO CART"
+      ],
+      "sec": "main"
+     },
+     {
+      "t": "li",
+      "x": "“I am very happy with how it lights up my camping area.”",
+      "g": "TL2000 Telescopic Camping Light\n2,000 Lumens | 8 ft Height",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "li",
+      "x": "“Easy to set-up and operate.”",
+      "g": "TL2000 Telescopic Camping Light\n2,000 Lumens | 8 ft Height",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "li",
+      "x": "“The remote is actually one of my favorite features.”",
+      "g": "TL2000 Telescopic Camping Light\n2,000 Lumens | 8 ft Height",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "li",
+      "x": "“Used it for several nights and didn’t need to charge it.”",
+      "g": "TL2000 Telescopic Camping Light\n2,000 Lumens | 8 ft Height",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "link",
+      "x": "Read All Reviews →",
+      "href": "#looxReviews",
+      "g": "TL2000 Telescopic Camping Light\n2,000 Lumens | 8 ft Height",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "Select Your Vehicle",
+      "g": "Select Your Vehicle",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "ctrl",
+      "kind": "action",
+      "label": "操作按钮 · Action button",
+      "items": [
+       "Clear"
+      ],
+      "sec": "main"
+     },
+     {
+      "t": "field",
+      "x": "Year",
+      "sec": "main"
+     },
+     {
+      "t": "field",
+      "x": "Make",
+      "sec": "main"
+     },
+     {
+      "t": "field",
+      "x": "Model",
+      "sec": "main"
+     },
+     {
+      "t": "ctrl",
+      "kind": "action",
+      "label": "操作按钮 · Action button",
+      "items": [
+       "Confirm Selection"
+      ],
+      "sec": "main"
+     },
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "Coupon Instructions",
+      "g": "Coupon Instructions",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "1. What’s the difference between automatic discounts and coupon codes?",
+      "g": "1. What’s the difference between automatic discounts and coupon codes?",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Automatic discounts are applied without entering a code — they’ll show directly in your cart or at checkout. Coupon codes require manual entry.",
+      "g": "1. What’s the difference between automatic discounts and coupon codes?",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "2. How do I use a coupon code?",
+      "g": "2. How do I use a coupon code?",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "At checkout, enter your coupon code in the “Discount code / Coupon code” box and click “Apply”. The discount will be automatically deducted from your order total before payment.",
+      "g": "2. How do I use a coupon code?",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "3. Why is my coupon code not working?",
+      "g": "3. Why is my coupon code not working?",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Please check the following:\na. The code is entered exactly as shown (case-sensitive, no spaces).\nb. The code has not expired.\nc. The code applies to the product you selected. Some codes only apply to specific categories.\nd. You have not already used this code on a previous order (some codes are one-time use).",
+      "g": "3. Why is my coupon code not working?",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "4. What if I forget to apply my coupon?",
+      "g": "4. What if I forget to apply my coupon?",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Unfortunately, once your order is placed, we can’t retroactively apply a coupon code. We recommend double-checking before confirming your payment.",
+      "g": "4. What if I forget to apply my coupon?",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "5. Do coupons expire?",
+      "g": "5. Do coupons expire?",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Yes. Each coupon code has its own expiration date or usage limit. Check the campaign page or your email for details.",
+      "g": "5. Do coupons expire?",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "6. Where can I find current discounts and coupons?",
+      "g": "6. Where can I find current discounts and coupons?",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "You can always check our:\na. Homepage banners\nb. Email newsletter\nc. Official social media posts",
+      "g": "6. Where can I find current discounts and coupons?",
+      "sec": "main",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "tl2000_compare_table_TC9YHy",
+    "title": "What Sets TL2000 Apart",
+    "own": "What Sets TL2000 Apart",
+    "self": "What Sets TL2000 Apart",
+    "ctx": "What Sets TL2000 Apart",
+    "heads": 1,
+    "counts": {
+     "p": 0,
+     "li": 0,
+     "img": 0,
+     "video": 0,
+     "table": 1,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "What Sets TL2000 Apart",
+      "g": "What Sets TL2000 Apart",
+      "sec": "tl2000_compare_table_TC9YHy",
+      "nested": false
+     },
+     {
+      "t": "table",
+      "rows": [
+       [
+        "Feature",
+        "WOLFBOX TL2000",
+        "Typical Camping Lantern"
+       ],
+       [
+        "Brightness",
+        "Up to 2,000 lm",
+        "Up to ~500–600 lm"
+       ],
+       [
+        "Height",
+        "Up to 8 ft",
+        "Handheld / Tischbetrieb"
+       ],
+       [
+        "Coverage",
+        "Up to 1000 ft²",
+        "Personal / Small Area"
+       ],
+       [
+        "Runtime",
+        "Up to 110 hrs",
+        "Varies"
+       ],
+       [
+        "Brightness Control",
+        "Stepless + 5 Presets",
+        "Fixed Levels"
+       ],
+       [
+        "Light Colors",
+        "4 Main + RGB Ambient",
+        "White / Warm Only"
+       ],
+       [
+        "Mounting Options",
+        "4 Ways",
+        "1–2 Ways"
+       ],
+       [
+        "Remote Control",
+        "Yes",
+        "Not available"
+       ],
+       [
+        "Extra Features",
+        "Power Bank + Fast Charging",
+        "Not available"
+       ]
+      ],
+      "g": "What Sets TL2000 Apart",
+      "sec": "tl2000_compare_table_TC9YHy",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "sc_camping_use_case_grid_8p6GfA",
+    "title": "Beyond the Campsite",
+    "own": "Beyond the Campsite",
+    "self": "Beyond the Campsite",
+    "ctx": "Beyond the Campsite",
+    "heads": 5,
+    "counts": {
+     "p": 1,
+     "li": 0,
+     "img": 5,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "img",
+      "x": "Outdoor product use case",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/20260625-113356.jpg",
+      "w": 1200,
+      "h": 900,
+      "g": "What Sets TL2000 Apart",
+      "sec": "sc_camping_use_case_grid_8p6GfA",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "Beyond the Campsite",
+      "g": "Beyond the Campsite",
+      "sec": "sc_camping_use_case_grid_8p6GfA",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Built for camping. Useful almost anywhere.",
+      "g": "Beyond the Campsite",
+      "sec": "sc_camping_use_case_grid_8p6GfA",
+      "nested": false
+     },
+     {
+      "t": "img",
+      "x": "",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/tl2000-telescopic-camping-light-outdoor-work-lighting.webp",
+      "w": 900,
+      "h": 675,
+      "g": "Beyond the Campsite",
+      "sec": "sc_camping_use_case_grid_8p6GfA",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "Workshop Tasks",
+      "g": "Workshop Tasks",
+      "sec": "sc_camping_use_case_grid_8p6GfA",
+      "nested": false
+     },
+     {
+      "t": "img",
+      "x": "",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/tl2000-telescopic-camping-light-night-fishing-lake.webp",
+      "w": 900,
+      "h": 675,
+      "g": "Workshop Tasks",
+      "sec": "sc_camping_use_case_grid_8p6GfA",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "Night Fishing",
+      "g": "Night Fishing",
+      "sec": "sc_camping_use_case_grid_8p6GfA",
+      "nested": false
+     },
+     {
+      "t": "img",
+      "x": "",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/tl2000-telescopic-camping-light-backyard-dinner-party.webp",
+      "w": 900,
+      "h": 675,
+      "g": "Night Fishing",
+      "sec": "sc_camping_use_case_grid_8p6GfA",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "Backyard Gatherings",
+      "g": "Backyard Gatherings",
+      "sec": "sc_camping_use_case_grid_8p6GfA",
+      "nested": false
+     },
+     {
+      "t": "img",
+      "x": "",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/tl2000-telescopic-camping-light-indoor-emergency-power-outage.webp",
+      "w": 900,
+      "h": 675,
+      "g": "Backyard Gatherings",
+      "sec": "sc_camping_use_case_grid_8p6GfA",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "Emergency Backup",
+      "g": "Emergency Backup",
+      "sec": "sc_camping_use_case_grid_8p6GfA",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "cloud_service_iLQP9W",
+    "title": "Ready in 3 Simple Steps",
+    "own": "Ready in 3 Simple Steps",
+    "self": "Ready in 3 Simple Steps",
+    "ctx": "Ready in 3 Simple Steps",
+    "heads": 1,
+    "counts": {
+     "p": 3,
+     "li": 0,
+     "img": 0,
+     "video": 2,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "Ready in 3 Simple Steps",
+      "g": "Ready in 3 Simple Steps",
+      "sec": "cloud_service_iLQP9W",
+      "nested": false
+     },
+     {
+      "t": "video",
+      "x": "",
+      "src": "https://cdn.shopify.com/videos/c/o/v/b3c8d3eabf4e439db85341b5ba77efda.mp4",
+      "g": "Ready in 3 Simple Steps",
+      "sec": "cloud_service_iLQP9W",
+      "nested": true
+     },
+     {
+      "t": "video",
+      "x": "",
+      "src": "https://cdn.shopify.com/videos/c/o/v/5766b1f4e0a04c61ae2cc707e90b4478.mp4",
+      "g": "Ready in 3 Simple Steps",
+      "sec": "cloud_service_iLQP9W",
+      "nested": true
+     },
+     {
+      "t": "p",
+      "x": "Secure the light head to the Floor Stand or Tabletop Stand",
+      "g": "Ready in 3 Simple Steps",
+      "sec": "cloud_service_iLQP9W",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Extend the telescopic pole to your desired height.",
+      "g": "Ready in 3 Simple Steps",
+      "sec": "cloud_service_iLQP9W",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Use the remote or the buttons on the light to control it.",
+      "g": "Ready in 3 Simple Steps",
+      "sec": "cloud_service_iLQP9W",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "cloud_service_KN7mjB",
+    "title": "One Light, Multiple Setups",
+    "own": "One Light, Multiple Setups",
+    "self": "One Light, Multiple Setups",
+    "ctx": "One Light, Multiple Setups",
+    "heads": 1,
+    "counts": {
+     "p": 3,
+     "li": 0,
+     "img": 0,
+     "video": 2,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "One Light, Multiple Setups",
+      "g": "One Light, Multiple Setups",
+      "sec": "cloud_service_KN7mjB",
+      "nested": false
+     },
+     {
+      "t": "video",
+      "x": "",
+      "src": "https://cdn.shopify.com/videos/c/o/v/c8c112f45396408a90582225ff62dc60.mp4",
+      "g": "One Light, Multiple Setups",
+      "sec": "cloud_service_KN7mjB",
+      "nested": true
+     },
+     {
+      "t": "video",
+      "x": "",
+      "src": "https://cdn.shopify.com/videos/c/o/v/b34484cea9214e80a0f11ca344eae910.mp4",
+      "g": "One Light, Multiple Setups",
+      "sec": "cloud_service_KN7mjB",
+      "nested": true
+     },
+     {
+      "t": "p",
+      "x": "Hang it under your car hood for nighttime repairs or inside your tent for hands-free lighting.",
+      "g": "One Light, Multiple Setups",
+      "sec": "cloud_service_KN7mjB",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Set it on your camping table for a cozy glow while you relax, scroll, or enjoy a meal.",
+      "g": "One Light, Multiple Setups",
+      "sec": "cloud_service_KN7mjB",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Raise it on the full-size stand to light up your campsite while everyone gathers and chats",
+      "g": "One Light, Multiple Setups",
+      "sec": "cloud_service_KN7mjB",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "cloud_service_K4Hwij",
+    "title": "Light for Every Moment",
+    "own": "Light for Every Moment",
+    "self": "Light for Every Moment",
+    "ctx": "Light for Every Moment",
+    "heads": 1,
+    "counts": {
+     "p": 4,
+     "li": 0,
+     "img": 0,
+     "video": 2,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "Light for Every Moment",
+      "g": "Light for Every Moment",
+      "sec": "cloud_service_K4Hwij",
+      "nested": false
+     },
+     {
+      "t": "video",
+      "x": "",
+      "src": "https://cdn.shopify.com/videos/c/o/v/dc73df29cef14e95a9581e25f080355c.mp4",
+      "g": "Light for Every Moment",
+      "sec": "cloud_service_K4Hwij",
+      "nested": true
+     },
+     {
+      "t": "video",
+      "x": "",
+      "src": "https://cdn.shopify.com/videos/c/o/v/25e44878dd7548e381c1990238009678.mp4",
+      "g": "Light for Every Moment",
+      "sec": "cloud_service_K4Hwij",
+      "nested": true
+     },
+     {
+      "t": "p",
+      "x": "6700K White · 2800K Warm White · 1500K Amber · Red",
+      "g": "Light for Every Moment",
+      "sec": "cloud_service_K4Hwij",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "From clear visibility for practical tasks to warm, low-glare lighting for relaxed evenings.",
+      "g": "Light for Every Moment",
+      "sec": "cloud_service_K4Hwij",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Purple · Cyan · Blue · Yellow · Red · Green",
+      "g": "Light for Every Moment",
+      "sec": "cloud_service_K4Hwij",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Set the mood with vibrant colors for campsite hangouts, late-night chats, and laid-back outdoor moments.",
+      "g": "Light for Every Moment",
+      "sec": "cloud_service_K4Hwij",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "tl2000_image_pair_UbjMBm",
+    "title": "Power That Lasts Beyond the Weekend",
+    "own": "Power That Lasts Beyond the Weekend",
+    "self": "Power That Lasts Beyond the Weekend",
+    "ctx": "Power That Lasts Beyond the Weekend",
+    "heads": 1,
+    "counts": {
+     "p": 0,
+     "li": 0,
+     "img": 2,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "Power That Lasts Beyond the Weekend",
+      "g": "Power That Lasts Beyond the Weekend",
+      "sec": "tl2000_image_pair_UbjMBm",
+      "nested": false
+     },
+     {
+      "t": "img",
+      "x": "",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/output_1.webp",
+      "w": 620,
+      "h": 620,
+      "g": "Power That Lasts Beyond the Weekend",
+      "sec": "tl2000_image_pair_UbjMBm",
+      "nested": false
+     },
+     {
+      "t": "img",
+      "x": "",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/input_1.webp",
+      "w": 620,
+      "h": 620,
+      "g": "Power That Lasts Beyond the Weekend",
+      "sec": "tl2000_image_pair_UbjMBm",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "custom_liquid_Dq9gBn",
+    "title": "Specifications",
+    "own": "Specifications",
+    "self": "Specifications",
+    "ctx": "Specifications",
+    "heads": 1,
+    "counts": {
+     "p": 0,
+     "li": 0,
+     "img": 0,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 1,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "Specifications",
+      "g": "Specifications",
+      "sec": "custom_liquid_Dq9gBn",
+      "nested": false
+     },
+     {
+      "t": "ctrl",
+      "kind": "action",
+      "label": "操作按钮 · Action button",
+      "items": [
+       "Show more"
+      ],
+      "sec": "custom_liquid_Dq9gBn"
+     }
+    ]
+   },
+   {
+    "sec": "tl2000_image_pzMyqy",
+    "title": "What's in the box",
+    "own": "What's in the box",
+    "self": "What's in the box",
+    "ctx": "What's in the box",
+    "heads": 1,
+    "counts": {
+     "p": 0,
+     "li": 0,
+     "img": 1,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "What's in the box",
+      "g": "What's in the box",
+      "sec": "tl2000_image_pzMyqy",
+      "nested": false
+     },
+     {
+      "t": "img",
+      "x": "TL2000",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/tl2000_packlist_pc.webp",
+      "w": 2400,
+      "h": 1350,
+      "g": "What's in the box",
+      "sec": "tl2000_image_pzMyqy",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "custom_liquid_7tekjq",
+    "title": "FAQ",
+    "own": "FAQ",
+    "self": "FAQ",
+    "ctx": "FAQ",
+    "heads": 1,
+    "counts": {
+     "p": 0,
+     "li": 0,
+     "img": 0,
+     "video": 0,
+     "table": 0,
+     "acc": 6,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "FAQ",
+      "g": "FAQ",
+      "sec": "custom_liquid_7tekjq",
+      "nested": false
+     },
+     {
+      "t": "acc",
+      "q": "How long is TL2000 covered under warranty?",
+      "a": "TL2000 comes with a 2-year manufacturer warranty. When you purchase directly from the WOLFBOX official website, you’ll get an extra 6 months of coverage at no additional cost, for a total of 30 months.",
+      "g": "FAQ",
+      "sec": "custom_liquid_7tekjq",
+      "nested": false
+     },
+     {
+      "t": "acc",
+      "q": "What materials is the TL2000 made of?",
+      "a": "The TL2000 features a durable PC plastic light head and a sturdy stand made with aluminum alloy and iron components. It’s built for everyday use at campsites, in backyards, and around the garage.",
+      "g": "FAQ",
+      "sec": "custom_liquid_7tekjq",
+      "nested": false
+     },
+     {
+      "t": "acc",
+      "q": "Which light mode should I use?",
+      "a": "It depends on what you’re doing. Cool white is great for tasks that need clear visibility, warm white creates a cozy atmosphere, amber offers a softer, low-glare glow, and red light is useful when you want less harsh light at night.You can switch modes to match your activity, whether you’re setting up camp, relaxing outside, or working after dark.",
+      "g": "FAQ",
+      "sec": "custom_liquid_7tekjq",
+      "nested": false
+     },
+     {
+      "t": "acc",
+      "q": "Can I return TL2000 if it’s not right for me?",
+      "a": "You can request a return within 30 days of delivery.Within 14 days: full refund of the product price.Days 15–30: refund minus a 10% restocking fee.After 30 days: returns are no longer accepted.Please contact our customer service team before sending your item back so we can walk you through the return process.",
+      "g": "FAQ",
+      "sec": "custom_liquid_7tekjq",
+      "nested": false
+     },
+     {
+      "t": "acc",
+      "q": "Can I use TL2000 at home, too?",
+      "a": "Absolutely. TL2000 is handy for power outages, garage projects, home repairs, and other situations where you need extra light. Set it on a stable surface or secure it with a compatible mount for hands-free lighting.",
+      "g": "FAQ",
+      "sec": "custom_liquid_7tekjq",
+      "nested": false
+     },
+     {
+      "t": "acc",
+      "q": "Can I attach TL2000 to other mounts or accessories?",
+      "a": "Yes. TL2000 has a threaded mounting point that works with compatible accessories. You can use it with suitable third-party mounts or other setups, depending on how and where you want to position the light.",
+      "g": "FAQ",
+      "sec": "custom_liquid_7tekjq",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "newsletter_VbX8Cb",
+    "title": "Stay Connected",
+    "own": "",
+    "self": "Stay Connected",
+    "ctx": "Stay Connected",
+    "heads": 1,
+    "counts": {
+     "p": 1,
+     "li": 1,
+     "img": 0,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 1,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "Stay Connected",
+      "g": "Stay Connected",
+      "sec": "newsletter_VbX8Cb",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Sign up for updates, tips, and exclusive offers on top-quality car parts. Stay informed with the latest deals to keep your ride running smoothly!",
+      "g": "Stay Connected",
+      "sec": "newsletter_VbX8Cb",
+      "nested": false
+     },
+     {
+      "t": "field",
+      "x": "Email",
+      "sec": "newsletter_VbX8Cb"
+     },
+     {
+      "t": "li",
+      "x": "Choosing a selection results in a full page refresh.",
+      "g": "Stay Connected",
+      "sec": "newsletter_VbX8Cb",
+      "nested": false
+     }
+    ]
+   }
+  ],
+  "stats": {
+   "sections": 12,
+   "nodes": 94,
+   "images": 8,
+   "videos": 6,
+   "tables": 1,
+   "accordions": 6,
+   "paragraphs": 18,
+   "lists": 14,
+   "links": 8,
+   "controls": 4
+  }
+ },
+ "cam": {
+  "url": "https://wolfbox.com/products/wolfbox-g900tripro-bumper-version-3-channel-rearview-mirror",
+  "title": "G900TriPro Bumper Version Mirror Dash Cam | 3 Channel | 4K – WOLFBOX",
+  "groups": [
+   {
+    "sec": "quick_nav",
+    "title": "Quick navigation · 页内快捷导航",
+    "own": "Quick navigation · 页内快捷导航",
+    "self": "Quick navigation · 页内快捷导航",
+    "ctx": "",
+    "heads": 0,
+    "counts": {
+     "p": 0,
+     "li": 0,
+     "img": 0,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 5,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "link",
+      "x": "Overview",
+      "href": "#shopify-section-template--28278692184353__g900p_key_features_modal_3aRqKc",
+      "sec": "quick_nav"
+     },
+     {
+      "t": "link",
+      "x": "What's inside",
+      "href": "#shopify-section-template--28278692184353__rich_text_heading_V9N3BR",
+      "sec": "quick_nav"
+     },
+     {
+      "t": "link",
+      "x": "Installation Guide",
+      "href": "#shopify-section-template--28278692184353__rich_text_heading_tpHxL8",
+      "sec": "quick_nav"
+     },
+     {
+      "t": "link",
+      "x": "Specs",
+      "href": "#shopify-section-template--28278692184353__rich_text_heading_VB3DAn",
+      "sec": "quick_nav"
+     },
+     {
+      "t": "link",
+      "x": "Reviews",
+      "href": "#shopify-section-template--28278692184353__1762498241b2d18a7e",
+      "sec": "quick_nav"
+     }
+    ]
+   },
+   {
+    "sec": "main",
+    "title": "G900TriPro Bumper Version Mirror Dash Cam · 3 Channel | 4K",
+    "own": "G900TriPro Bumper Version Mirror Dash Cam · 3 Channel | 4K",
+    "self": "G900TriPro Bumper Version Mirror Dash Cam · 3 Channel | 4K",
+    "ctx": "G900TriPro Bumper Version Mirror Dash Cam · 3 Channel | 4K",
+    "heads": 12,
+    "counts": {
+     "p": 10,
+     "li": 5,
+     "img": 6,
+     "video": 0,
+     "table": 0,
+     "acc": 4,
+     "link": 5,
+     "ctrl": 6,
+     "field": 5,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "head",
+      "lv": 1,
+      "x": "G900TriPro Bumper Version Mirror Dash Cam · 3 Channel | 4K",
+      "g": "G900TriPro Bumper Version Mirror Dash Cam\n3 Channel | 4K",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "link",
+      "x": "4.9 (300 reviews)",
+      "href": "#looxReviews",
+      "g": "G900TriPro Bumper Version Mirror Dash Cam\n3 Channel | 4K",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "img",
+      "x": "WOLFBOX G900 TriPro Bumper Version 3 Channel Rearview Mirror - WOLFBOX",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/1_4958e4ac-5b0c-4c8d-9ca5-ff5fb5239c78.jpg",
+      "w": 90,
+      "h": 90,
+      "g": "G900TriPro Bumper Version Mirror Dash Cam\n3 Channel | 4K",
+      "sec": "main",
+      "nested": true
+     },
+     {
+      "t": "img",
+      "x": "G900TriPro Bumper Version Mirror Dash Cam - WOLFBOX",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/G900tripro_bumper_extended_pack.webp",
+      "w": 90,
+      "h": 90,
+      "g": "G900TriPro Bumper Version Mirror Dash Cam\n3 Channel | 4K",
+      "sec": "main",
+      "nested": true
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "Select addons",
+      "g": "Select addons",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 4,
+      "x": "Get $40.00 off on add-ons.",
+      "g": "Get $40.00 off on add-ons.",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "field",
+      "x": "Quantity (0 in cart)",
+      "sec": "main"
+     },
+     {
+      "t": "field",
+      "x": "Quantity",
+      "sec": "main"
+     },
+     {
+      "t": "ctrl",
+      "kind": "action",
+      "label": "操作按钮 · Action button",
+      "items": [
+       "ADD TO CART"
+      ],
+      "sec": "main"
+     },
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "Buy it with",
+      "g": "Buy it with",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "img",
+      "x": "Rear Camera Extension Cable",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/4f5882d4-8b54-420d-9102-fcfebd255b38.png",
+      "w": 150,
+      "h": 150,
+      "g": "Buy it with",
+      "sec": "main",
+      "nested": true
+     },
+     {
+      "t": "link",
+      "x": "Rear Camera Extension Cable",
+      "href": "/products/wolfbox-10-feet-detachable-double-ended-waterproof-extension-cable",
+      "g": "Buy it with",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "10ft | 6-Pin IP67 Connector",
+      "g": "Buy it with",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "ctrl",
+      "kind": "cart",
+      "label": "购物车动作 · Cart action",
+      "items": [
+       "+ ADD"
+      ],
+      "sec": "main"
+     },
+     {
+      "t": "ctrl",
+      "kind": "qty",
+      "label": "数量步进器 · Qty stepper",
+      "items": [
+       "−",
+       "+"
+      ],
+      "sec": "main"
+     },
+     {
+      "t": "img",
+      "x": "Circular Polarizing Lens",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/51OWFBaYMEL.jpg",
+      "w": 150,
+      "h": 150,
+      "g": "Buy it with",
+      "sec": "main",
+      "nested": true
+     },
+     {
+      "t": "link",
+      "x": "Circular Polarizing Lens",
+      "href": "/products/wolfbox-mirror-dash-cam-circular-polarizing-lens-for-g840s-g850-g900-g840h",
+      "g": "Buy it with",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "G840S/ G850/ G900/ G930/ G900Pro/ G900Tripro/ G840H",
+      "g": "Buy it with",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "img",
+      "x": "2-in-1 Card Reader",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/1_1_974c59f4-8f18-4abf-8336-ab7e7503a43c.jpg",
+      "w": 150,
+      "h": 150,
+      "g": "Buy it with",
+      "sec": "main",
+      "nested": true
+     },
+     {
+      "t": "link",
+      "x": "2-in-1 Card Reader",
+      "href": "/products/wolfbox-card-reader",
+      "g": "Buy it with",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "USB-C & USB-A | Fast Data Transfer",
+      "g": "Buy it with",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "img",
+      "x": "Mirror Dash Cam OEM Bracket",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/alternativeinstallationmethod_1_94a6b4bf-0199-41c0-ac44-918895a032df.jpg",
+      "w": 150,
+      "h": 150,
+      "g": "Buy it with",
+      "sec": "main",
+      "nested": true
+     },
+     {
+      "t": "link",
+      "x": "Mirror Dash Cam OEM Bracket",
+      "href": "/products/wolfbox-oem-bracket-for-smart-mirror-for-g900-g850-g840s-g840h",
+      "g": "Buy it with",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "G900Tripro/ G900Pro/ G850Pro/ G900/ G850/ G840S/ G840H",
+      "g": "Buy it with",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "ctrl",
+      "kind": "action",
+      "label": "操作按钮 · Action button",
+      "items": [
+       "Key Features"
+      ],
+      "sec": "main"
+     },
+     {
+      "t": "li",
+      "x": "Triple-Cam Full Coverage",
+      "g": "Buy it with",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "li",
+      "x": "Dual Advanced Sensors",
+      "g": "Buy it with",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "li",
+      "x": "Fast 5.8GHz Wi-Fi",
+      "g": "Buy it with",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "li",
+      "x": "Smart Collision Guard",
+      "g": "Buy it with",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "li",
+      "x": "Built-in GPS Tracking",
+      "g": "Buy it with",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "acc",
+      "q": "Fast, Free Shipping",
+      "a": "Get your dash cam delivered to the contiguous US in 3-7 business days—free! No extra cost, no hassle. (Note: Delivery may extend slightly during holidays.)",
+      "g": "Buy it with",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "acc",
+      "q": "Official Site Exclusive 18-month Warranty",
+      "a": "Only on our official site — enjoy 18 months of worry-free coverage, 6-month longer than anywhere else.",
+      "g": "Fast, Free Shipping",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "acc",
+      "q": "-Day Return Guarantee",
+      "a": "Shop with confidence — enjoy 30 days of returns and exchanges.For more details, please see our Return Policy",
+      "g": "Official Site Exclusive 18-month Warranty",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "acc",
+      "q": "Description",
+      "a": "Born for off-road adventure, the G900TriPro introduces the industry's first front bumper camera, helping you effortlessly spot obstacles ahead and conquer every unknown road. Crystal Clear Details with IMX678 Sensor Featuring Sony IMX678 sensor technology, the G900TriPro delivers exceptional imaging, ensuring every detail is captured and every moment is crystal clear. Newly Upgraded Rear Camera for Superior Night Vision Upgraded to the 1/88\" OS04J10 sensor, the rear camera delivers unprecedented night vision clarity, ensuring clear visibility even in darkness. Triple Camera System for Complete Coverage With a 3 channel system, enjoy a full driving view—4K front, 2.5K rear, and the innovative front bumper camera, ensuring no blind spots from any angle. Seamless Control with 5.8GHz Wi-Fi & App With 5.8GHz Wi-Fi and app control, you can manage your driving footage anytime without needing a computer. High-speed network, smooth operation, and easy control of your driving data. Smart Collision Detection & Parking Monitoring Collision detection intelligently detects impacts and automatically saves footage, while parking monitoring keeps your vehicle protected at all times, wherever you are. Stay On Track with Built-in GPS Built-in GPS precisely tracks your route and location, ensuring every journey is perfectly documented.",
+      "g": "30-Day Return Guarantee",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "Select Your Vehicle",
+      "g": "Select Your Vehicle",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "ctrl",
+      "kind": "action",
+      "label": "操作按钮 · Action button",
+      "items": [
+       "Clear"
+      ],
+      "sec": "main"
+     },
+     {
+      "t": "field",
+      "x": "Year",
+      "sec": "main"
+     },
+     {
+      "t": "field",
+      "x": "Make",
+      "sec": "main"
+     },
+     {
+      "t": "field",
+      "x": "Model",
+      "sec": "main"
+     },
+     {
+      "t": "ctrl",
+      "kind": "action",
+      "label": "操作按钮 · Action button",
+      "items": [
+       "Confirm Selection"
+      ],
+      "sec": "main"
+     },
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "Coupon Instructions",
+      "g": "Coupon Instructions",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "1. What’s the difference between automatic discounts and coupon codes?",
+      "g": "1. What’s the difference between automatic discounts and coupon codes?",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Automatic discounts are applied without entering a code — they’ll show directly in your cart or at checkout. Coupon codes require manual entry.",
+      "g": "1. What’s the difference between automatic discounts and coupon codes?",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "2. How do I use a coupon code?",
+      "g": "2. How do I use a coupon code?",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "At checkout, enter your coupon code in the “Discount code / Coupon code” box and click “Apply”. The discount will be automatically deducted from your order total before payment.",
+      "g": "2. How do I use a coupon code?",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "3. Why is my coupon code not working?",
+      "g": "3. Why is my coupon code not working?",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Please check the following:\na. The code is entered exactly as shown (case-sensitive, no spaces).\nb. The code has not expired.\nc. The code applies to the product you selected. Some codes only apply to specific categories.\nd. You have not already used this code on a previous order (some codes are one-time use).",
+      "g": "3. Why is my coupon code not working?",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "4. What if I forget to apply my coupon?",
+      "g": "4. What if I forget to apply my coupon?",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Unfortunately, once your order is placed, we can’t retroactively apply a coupon code. We recommend double-checking before confirming your payment.",
+      "g": "4. What if I forget to apply my coupon?",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "5. Do coupons expire?",
+      "g": "5. Do coupons expire?",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Yes. Each coupon code has its own expiration date or usage limit. Check the campaign page or your email for details.",
+      "g": "5. Do coupons expire?",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "6. Where can I find current discounts and coupons?",
+      "g": "6. Where can I find current discounts and coupons?",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "You can always check our:\na. Homepage banners\nb. Email newsletter\nc. Official social media posts",
+      "g": "6. Where can I find current discounts and coupons?",
+      "sec": "main",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "g900p_key_features_modal_3aRqKc",
+    "title": "Coupon Instructions",
+    "own": "Coupon Instructions",
+    "self": "Coupon Instructions",
+    "ctx": "Coupon Instructions",
+    "heads": 7,
+    "counts": {
+     "p": 6,
+     "li": 0,
+     "img": 0,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "Coupon Instructions",
+      "g": "Coupon Instructions",
+      "sec": "g900p_key_features_modal_3aRqKc",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "1. What’s the difference between automatic discounts and coupon codes?",
+      "g": "1. What’s the difference between automatic discounts and coupon codes?",
+      "sec": "g900p_key_features_modal_3aRqKc",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Automatic discounts are applied without entering a code — they’ll show directly in your cart or at checkout. Coupon codes require manual entry.",
+      "g": "1. What’s the difference between automatic discounts and coupon codes?",
+      "sec": "g900p_key_features_modal_3aRqKc",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "2. How do I use a coupon code?",
+      "g": "2. How do I use a coupon code?",
+      "sec": "g900p_key_features_modal_3aRqKc",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "At checkout, enter your coupon code in the “Discount code / Coupon code” box and click “Apply”. The discount will be automatically deducted from your order total before payment.",
+      "g": "2. How do I use a coupon code?",
+      "sec": "g900p_key_features_modal_3aRqKc",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "3. Why is my coupon code not working?",
+      "g": "3. Why is my coupon code not working?",
+      "sec": "g900p_key_features_modal_3aRqKc",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Please check the following:\na. The code is entered exactly as shown (case-sensitive, no spaces).\nb. The code has not expired.\nc. The code applies to the product you selected. Some codes only apply to specific categories (e.g., dash cams only).\nd. You have not already used this code on a previous order (some codes are one-time use).",
+      "g": "3. Why is my coupon code not working?",
+      "sec": "g900p_key_features_modal_3aRqKc",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "4. What if I forget to apply my coupon?",
+      "g": "4. What if I forget to apply my coupon?",
+      "sec": "g900p_key_features_modal_3aRqKc",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Unfortunately, once your order is placed, we can’t retroactively apply a coupon code. We recommend double-checking before confirming your payment.",
+      "g": "4. What if I forget to apply my coupon?",
+      "sec": "g900p_key_features_modal_3aRqKc",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "5. Do coupons expire?",
+      "g": "5. Do coupons expire?",
+      "sec": "g900p_key_features_modal_3aRqKc",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Yes. Each coupon code has its own expiration date or usage limit. Check the campaign page or your email for details.",
+      "g": "5. Do coupons expire?",
+      "sec": "g900p_key_features_modal_3aRqKc",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "6. Where can I find current discounts and coupons?",
+      "g": "6. Where can I find current discounts and coupons?",
+      "sec": "g900p_key_features_modal_3aRqKc",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "You can always check our:\na. Homepage banners\nb. Email newsletter\nc. Official social media posts",
+      "g": "6. Where can I find current discounts and coupons?",
+      "sec": "g900p_key_features_modal_3aRqKc",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "g900p_key_features_modal_HYwj6M",
+    "title": "Key Features",
+    "own": "Key Features",
+    "self": "Key Features",
+    "ctx": "Key Features",
+    "heads": 6,
+    "counts": {
+     "p": 5,
+     "li": 0,
+     "img": 0,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "Key Features",
+      "g": "Key Features",
+      "sec": "g900p_key_features_modal_HYwj6M",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "Triple-Cam Full Coverage",
+      "g": "Triple-Cam Full Coverage",
+      "sec": "g900p_key_features_modal_HYwj6M",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "4K front, 2.5K rear, and the world’s first 1080P front bumper camera deliver complete front, rear, and ground visibility — no blind spots, on or off the road.",
+      "g": "Triple-Cam Full Coverage",
+      "sec": "g900p_key_features_modal_HYwj6M",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "Dual Advanced Sensors",
+      "g": "Dual Advanced Sensors",
+      "sec": "g900p_key_features_modal_HYwj6M",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Sony IMX678 and OS04J10 sensors ensure ultra-clear, vivid footage and exceptional night vision under any lighting conditions.",
+      "g": "Dual Advanced Sensors",
+      "sec": "g900p_key_features_modal_HYwj6M",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "Fast 5.8GHz Wi-Fi",
+      "g": "Fast 5.8GHz Wi-Fi",
+      "sec": "g900p_key_features_modal_HYwj6M",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Enjoy instant file transfer and smooth in-app control with high-speed 5.8GHz Wi-Fi — no cables needed.",
+      "g": "Fast 5.8GHz Wi-Fi",
+      "sec": "g900p_key_features_modal_HYwj6M",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "Smart Collision Guard",
+      "g": "Smart Collision Guard",
+      "sec": "g900p_key_features_modal_HYwj6M",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Automatic impact detection and 24/7 parking monitoring keep your vehicle protected at all times.",
+      "g": "Smart Collision Guard",
+      "sec": "g900p_key_features_modal_HYwj6M",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "Built-in GPS Tracking",
+      "g": "Built-in GPS Tracking",
+      "sec": "g900p_key_features_modal_HYwj6M",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Precisely logs route, speed, and location data, letting you relive every drive with confidence.",
+      "g": "Built-in GPS Tracking",
+      "sec": "g900p_key_features_modal_HYwj6M",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "g900tri_feature_grid_gHTBGJ",
+    "title": "Why Choose the G900TriPro",
+    "own": "Why Choose the G900TriPro",
+    "self": "Why Choose the G900TriPro",
+    "ctx": "Why Choose the G900TriPro",
+    "heads": 1,
+    "counts": {
+     "p": 0,
+     "li": 0,
+     "img": 8,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "Why Choose the G900TriPro",
+      "g": "Why Choose the G900TriPro",
+      "sec": "g900tri_feature_grid_gHTBGJ",
+      "nested": false
+     },
+     {
+      "t": "img",
+      "x": "A rearview mirror car windshield display showing a desert Jeep, with three smaller inset driving scenes below on mountains, road, and city street.",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/G900Tripro_multi_scenes.webp",
+      "w": 320,
+      "h": 213,
+      "g": "Why Choose the G900TriPro",
+      "sec": "g900tri_feature_grid_gHTBGJ",
+      "nested": false
+     },
+     {
+      "t": "img",
+      "x": "Diagram of camera lens system with 'Starvis 2' and 'PureCel Plus' branding on a dark background.",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/wolfbox_starvis_2.jpg",
+      "w": 320,
+      "h": 213,
+      "g": "Why Choose the G900TriPro",
+      "sec": "g900tri_feature_grid_gHTBGJ",
+      "nested": false
+     },
+     {
+      "t": "img",
+      "x": "Comparison of 4K HDR, 2.5K HDR, and 1080P HDR on a vehicle in a mountainous landscape.",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/WOLFBOX_G900TRIPRO_3_CHANNEL_VIEW.jpg",
+      "w": 320,
+      "h": 213,
+      "g": "Why Choose the G900TriPro",
+      "sec": "g900tri_feature_grid_gHTBGJ",
+      "nested": false
+     },
+     {
+      "t": "img",
+      "x": "Comparison of a vehicle on a road with 'Others' and 'WOLFBOX' labels.",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/WOLFBOX_NIGHT_VISION.jpg",
+      "w": 320,
+      "h": 213,
+      "g": "Why Choose the G900TriPro",
+      "sec": "g900tri_feature_grid_gHTBGJ",
+      "nested": false
+     },
+     {
+      "t": "img",
+      "x": "G900TriPro mirror dash cam with OEM style install front bumper camera and rear camera",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/1.5-oem.jpg",
+      "w": 320,
+      "h": 213,
+      "g": "Why Choose the G900TriPro",
+      "sec": "g900tri_feature_grid_gHTBGJ",
+      "nested": false
+     },
+     {
+      "t": "img",
+      "x": "mirror dash cam 24 hour parking monitor guarding parked SUV day and night",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/1.6.jpg",
+      "w": 320,
+      "h": 213,
+      "g": "Why Choose the G900TriPro",
+      "sec": "g900tri_feature_grid_gHTBGJ",
+      "nested": false
+     },
+     {
+      "t": "img",
+      "x": "mirror dash cam Wi-Fi app control sharing off road footage from phone",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/1.7-WiFi_App_Control.jpg",
+      "w": 320,
+      "h": 213,
+      "g": "Why Choose the G900TriPro",
+      "sec": "g900tri_feature_grid_gHTBGJ",
+      "nested": false
+     },
+     {
+      "t": "img",
+      "x": "mirror dash cam voice control and touch screen commands for recording and photos",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/1.8.jpg",
+      "w": 320,
+      "h": 213,
+      "g": "Why Choose the G900TriPro",
+      "sec": "g900tri_feature_grid_gHTBGJ",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "rich_text_heading_mfmaFd",
+    "title": "Loved by Users, Backed by Us",
+    "own": "Loved by Users, Backed by Us",
+    "self": "Loved by Users, Backed by Us",
+    "ctx": "Loved by Users, Backed by Us",
+    "heads": 1,
+    "counts": {
+     "p": 0,
+     "li": 0,
+     "img": 0,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "Loved by Users, Backed by Us",
+      "g": "Loved by Users, Backed by Us",
+      "sec": "rich_text_heading_mfmaFd",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "image_with_text_overlay_backup_ReRyG4",
+    "title": "Loved by Users, Backed by Us",
+    "own": "",
+    "self": "",
+    "ctx": "Loved by Users, Backed by Us",
+    "heads": 0,
+    "counts": {
+     "p": 0,
+     "li": 0,
+     "img": 1,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "img",
+      "x": "customer reviews of mirror dash cam",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/2_e9f11f67-d4e3-4630-b944-f7b2418cd7ae.jpg",
+      "w": 1440,
+      "h": 508,
+      "g": "Loved by Users, Backed by Us",
+      "sec": "image_with_text_overlay_backup_ReRyG4",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "rich_text_heading_V9N3BR",
+    "title": "What's In The Box?",
+    "own": "What's In The Box?",
+    "self": "What's In The Box?",
+    "ctx": "What's In The Box?",
+    "heads": 1,
+    "counts": {
+     "p": 0,
+     "li": 0,
+     "img": 0,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "What's In The Box?",
+      "g": "What's In The Box?",
+      "sec": "rich_text_heading_V9N3BR",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "image_with_text_overlay_backup_Yq8BjB",
+    "title": "What's In The Box?",
+    "own": "",
+    "self": "",
+    "ctx": "What's In The Box?",
+    "heads": 0,
+    "counts": {
+     "p": 0,
+     "li": 0,
+     "img": 1,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "img",
+      "x": "",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/20261116-164417.webp",
+      "w": 1440,
+      "h": 540,
+      "g": "What's In The Box?",
+      "sec": "image_with_text_overlay_backup_Yq8BjB",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "rich_text_heading_tpHxL8",
+    "title": "Installation Guide",
+    "own": "Installation Guide",
+    "self": "Installation Guide",
+    "ctx": "Installation Guide",
+    "heads": 1,
+    "counts": {
+     "p": 1,
+     "li": 0,
+     "img": 0,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "Installation Guide",
+      "g": "Installation Guide",
+      "sec": "rich_text_heading_tpHxL8",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Follow the OEM mount tutorial for a perfect fit.",
+      "g": "Installation Guide",
+      "sec": "rich_text_heading_tpHxL8",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "video_MNTdUm",
+    "title": "Installation Guide",
+    "own": "",
+    "self": "",
+    "ctx": "Installation Guide",
+    "heads": 0,
+    "counts": {
+     "p": 0,
+     "li": 0,
+     "img": 1,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 1,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "img",
+      "x": "video image 1",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/11111.png",
+      "w": 1440,
+      "h": 734,
+      "g": "Installation Guide",
+      "sec": "video_MNTdUm",
+      "nested": false
+     },
+     {
+      "t": "ctrl",
+      "kind": "media",
+      "label": "媒体查看 · Media viewer",
+      "items": [
+       "Play video"
+      ],
+      "sec": "video_MNTdUm"
+     }
+    ]
+   },
+   {
+    "sec": "purevideo_magic_GLjaQb",
+    "title": "Installation Guide",
+    "own": "",
+    "self": "",
+    "ctx": "Installation Guide",
+    "heads": 0,
+    "counts": {
+     "p": 0,
+     "li": 0,
+     "img": 0,
+     "video": 2,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "video",
+      "x": "",
+      "src": "https://cdn.shopify.com/videos/c/o/v/66dcdf30b73749dab9bc603f98e9d085.mp4",
+      "g": "Installation Guide",
+      "sec": "purevideo_magic_GLjaQb",
+      "nested": false
+     },
+     {
+      "t": "video",
+      "x": "",
+      "src": "https://cdn.shopify.com/videos/c/o/v/c96d44cef1664dacafdb2f742f25406a.mp4",
+      "g": "Installation Guide",
+      "sec": "purevideo_magic_GLjaQb",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "cloud_service_Gd3NXW",
+    "title": "Confidence Starts at the Bumper",
+    "own": "Confidence Starts at the Bumper",
+    "self": "Confidence Starts at the Bumper",
+    "ctx": "Confidence Starts at the Bumper",
+    "heads": 1,
+    "counts": {
+     "p": 3,
+     "li": 0,
+     "img": 0,
+     "video": 1,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "Confidence Starts at the Bumper",
+      "g": "Confidence Starts at the Bumper",
+      "sec": "cloud_service_Gd3NXW",
+      "nested": false
+     },
+     {
+      "t": "video",
+      "x": "",
+      "src": "https://cdn.shopify.com/videos/c/o/v/26ab63a94ef04530bdb0df3a6869ba62.mp4",
+      "g": "Confidence Starts at the Bumper",
+      "sec": "cloud_service_Gd3NXW",
+      "nested": true
+     },
+     {
+      "t": "p",
+      "x": "See obstacles before you hit them. Rocks, dips, or sudden drops—navigate trails with confidence.",
+      "g": "Confidence Starts at the Bumper",
+      "sec": "cloud_service_Gd3NXW",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Check the terrain beneath your vehicle. Spot hidden rocks and measure clearance easily.",
+      "g": "Confidence Starts at the Bumper",
+      "sec": "cloud_service_Gd3NXW",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Watch your wheels in real time. Adjust on the fly to stay on track and maintain grip.",
+      "g": "Confidence Starts at the Bumper",
+      "sec": "cloud_service_Gd3NXW",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "cloud_service_Kb9i83",
+    "title": "24/7 PROTECTION",
+    "own": "24/7 PROTECTION",
+    "self": "24/7 PROTECTION",
+    "ctx": "24/7 PROTECTION",
+    "heads": 1,
+    "counts": {
+     "p": 3,
+     "li": 0,
+     "img": 0,
+     "video": 2,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "24/7 PROTECTION",
+      "g": "24/7 PROTECTION",
+      "sec": "cloud_service_Kb9i83",
+      "nested": false
+     },
+     {
+      "t": "video",
+      "x": "",
+      "src": "https://cdn.shopify.com/videos/c/o/v/22769dbadb2a432793d2c304d13c0a90.mp4",
+      "g": "24/7 PROTECTION",
+      "sec": "cloud_service_Kb9i83",
+      "nested": true
+     },
+     {
+      "t": "video",
+      "x": "",
+      "src": "https://cdn.shopify.com/videos/c/o/v/d06ec7415b184f41bbec986ac1313a79.mp4",
+      "g": "24/7 PROTECTION",
+      "sec": "cloud_service_Kb9i83",
+      "nested": true
+     },
+     {
+      "t": "p",
+      "x": "Leave with peace of mind – your dash cam keeps an eye on every bump and break-in attempt.",
+      "g": "24/7 PROTECTION",
+      "sec": "cloud_service_Kb9i83",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Your dash cam auto-locks footage the moment it senses a bump — protecting the evidence you need.",
+      "g": "24/7 PROTECTION",
+      "sec": "cloud_service_Kb9i83",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Edit and export on the cloud, anytime, anywhere. Leave the app running in the background and use your device uninterrupted.",
+      "g": "24/7 PROTECTION",
+      "sec": "cloud_service_Kb9i83",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "cloud_service_CX3h63",
+    "title": "SMARTER FEATURES",
+    "own": "SMARTER FEATURES",
+    "self": "SMARTER FEATURES",
+    "ctx": "SMARTER FEATURES",
+    "heads": 1,
+    "counts": {
+     "p": 3,
+     "li": 0,
+     "img": 0,
+     "video": 1,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "SMARTER FEATURES",
+      "g": "SMARTER FEATURES",
+      "sec": "cloud_service_CX3h63",
+      "nested": false
+     },
+     {
+      "t": "video",
+      "x": "",
+      "src": "https://cdn.shopify.com/videos/c/o/v/956110364c684501838f395a27a83caf.mp4",
+      "g": "SMARTER FEATURES",
+      "sec": "cloud_service_CX3h63",
+      "nested": true
+     },
+     {
+      "t": "p",
+      "x": "Just say the word—start recording, snap a photo, or lock footage. Drive safer with hands on the wheel.",
+      "g": "SMARTER FEATURES",
+      "sec": "cloud_service_CX3h63",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Fast transfer, no cables. Download clips, share to social media, and adjust settings right from your phone.",
+      "g": "SMARTER FEATURES",
+      "sec": "cloud_service_CX3h63",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "See routes, speed, and location at a glance. Perfect proof for insurance or peace of mind on trips.",
+      "g": "SMARTER FEATURES",
+      "sec": "cloud_service_CX3h63",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "rich_text_heading_VB3DAn",
+    "title": "Specs",
+    "own": "Specs",
+    "self": "Specs",
+    "ctx": "Specs",
+    "heads": 1,
+    "counts": {
+     "p": 0,
+     "li": 0,
+     "img": 0,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "Specs",
+      "g": "Specs",
+      "sec": "rich_text_heading_VB3DAn",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "newsletter_VbX8Cb",
+    "title": "Stay Connected",
+    "own": "",
+    "self": "Stay Connected",
+    "ctx": "Stay Connected",
+    "heads": 1,
+    "counts": {
+     "p": 1,
+     "li": 1,
+     "img": 0,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 1,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "Stay Connected",
+      "g": "Stay Connected",
+      "sec": "newsletter_VbX8Cb",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Sign up for updates, tips, and exclusive offers on top-quality car parts. Stay informed with the latest deals to keep your ride running smoothly!",
+      "g": "Stay Connected",
+      "sec": "newsletter_VbX8Cb",
+      "nested": false
+     },
+     {
+      "t": "field",
+      "x": "Email",
+      "sec": "newsletter_VbX8Cb"
+     },
+     {
+      "t": "li",
+      "x": "Choosing a selection results in a full page refresh.",
+      "g": "Stay Connected",
+      "sec": "newsletter_VbX8Cb",
+      "nested": false
+     }
+    ]
+   }
+  ],
+  "stats": {
+   "sections": 17,
+   "nodes": 122,
+   "images": 17,
+   "videos": 6,
+   "tables": 0,
+   "accordions": 4,
+   "paragraphs": 32,
+   "lists": 6,
+   "links": 10,
+   "controls": 7
+  }
+ },
+ "steps": {
+  "url": "https://wolfbox.com/products/power-running-boards-chevy-gmc-1500-22-26-2500hd-3500hd-24-26",
+  "title": "Chevy/GMC 1500 22-26 2500/3500 24-27 Power Boards – WOLFBOX",
+  "groups": [
+   {
+    "sec": "main",
+    "title": "Power Running Boards · Chevy/GMC 1500 (22-26) | Chevy/GMC 2500 HD/3500 HD (24-27) | Crew Cab",
+    "own": "Power Running Boards · Chevy/GMC 1500 (22-26) | Chevy/GMC 2500 HD/3500 HD (24-27) | Crew Cab",
+    "self": "Power Running Boards · Chevy/GMC 1500 (22-26) | Chevy/GMC 2500 HD/3500 HD (24-27) | Crew Cab",
+    "ctx": "Power Running Boards · Chevy/GMC 1500 (22-26) | Chevy/GMC 2500 HD/3500 HD (24-27) | Crew Cab",
+    "heads": 10,
+    "counts": {
+     "p": 9,
+     "li": 0,
+     "img": 9,
+     "video": 0,
+     "table": 0,
+     "acc": 4,
+     "link": 28,
+     "ctrl": 8,
+     "field": 2,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "head",
+      "lv": 1,
+      "x": "Power Running Boards · Chevy/GMC 1500 (22-26) | Chevy/GMC 2500 HD/3500 HD (24-27) | Crew Cab",
+      "g": "Power Running Boards\nChevy/GMC 1500 (22-26) | Chevy/GMC 2500 HD/3500 HD (24-27) | Crew Cab",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "link",
+      "x": "4.9 (18 reviews)",
+      "href": "#looxReviews",
+      "g": "Power Running Boards\nChevy/GMC 1500 (22-26) | Chevy/GMC 2500 HD/3500 HD (24-27) | Crew Cab",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "ctrl",
+      "kind": "action",
+      "label": "操作按钮 · Action button",
+      "items": [
+       "COPY Code: PRBXMAS26",
+       "Select your vehicle to check fitment"
+      ],
+      "sec": "main"
+     },
+     {
+      "t": "img",
+      "x": "",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/t/397/assets/wolf-fitment-not-fit.svg",
+      "w": 24,
+      "h": 24,
+      "g": "Power Running Boards\nChevy/GMC 1500 (22-26) | Chevy/GMC 2500 HD/3500 HD (24-27) | Crew Cab",
+      "sec": "main",
+      "nested": true
+     },
+     {
+      "t": "ctrl",
+      "kind": "opt",
+      "label": "下拉选择器 · Select control",
+      "items": [
+       "Year",
+       "2027",
+       "2026",
+       "2025",
+       "2024",
+       "2023",
+       "2022",
+       "2021",
+       "2020",
+       "2019",
+       "2018",
+       "2017",
+       "2016",
+       "2015",
+       "2014",
+       "2013",
+       "2012",
+       "2011",
+       "2010",
+       "2009",
+       "2008",
+       "2007",
+       "2006",
+       "2005",
+       "2004",
+       "2003",
+       "2002",
+       "2001",
+       "2000",
+       "1999",
+       "Make",
+       "Model",
+       "SAVE",
+       "CLEAR"
+      ],
+      "sec": "main"
+     },
+     {
+      "t": "link",
+      "x": "Can't find your vehicle?",
+      "href": "/pages/help-us-support-your-ride",
+      "g": "Power Running Boards\nChevy/GMC 1500 (22-26) | Chevy/GMC 2500 HD/3500 HD (24-27) | Crew Cab",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "Fitment Notes",
+      "g": "Fitment Notes",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Includes Diesel models",
+      "g": "Fitment Notes",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Does Not Fit: 2022 Silverado/Sierra 1500 LTD/Limited models",
+      "g": "Fitment Notes",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "link",
+      "x": "ToughFold T1 Hard Tri-Fold Flip Up Tonneau Cover",
+      "href": "/products/hard-tri-fold-cover-ford-f150-15-26",
+      "g": "Fitment Notes",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "ctrl",
+      "kind": "cart",
+      "label": "购物车动作 · Cart action",
+      "items": [
+       "+ Add"
+      ],
+      "sec": "main"
+     },
+     {
+      "t": "ctrl",
+      "kind": "qty",
+      "label": "数量步进器 · Qty stepper",
+      "items": [
+       "−",
+       "+"
+      ],
+      "sec": "main"
+     },
+     {
+      "t": "link",
+      "x": "SmartSlide Electric Retractable Bed Cover 5' Bed",
+      "href": "/products/smartslide-electric-retractable-bed-cover-toyota-tacoma-24-26",
+      "g": "Fitment Notes",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "link",
+      "x": "Retractable Bed Step",
+      "href": "/products/retractable-bed-step-ram-2500-3500-19-26",
+      "g": "Fitment Notes",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "link",
+      "x": "Wide-Angle Convex Side Mirrors (Pair)",
+      "href": "/products/wide-angle-convex-side-mirrors-toyota-tacoma-24-26",
+      "g": "Fitment Notes",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "link",
+      "x": "View",
+      "href": "/products/wide-angle-convex-side-mirrors-toyota-tacoma-24-26",
+      "g": "Fitment Notes",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "img",
+      "x": "Truck Bed Organizer System",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/WOLFBOX_Truck_Bed_Organizer_System.webp",
+      "w": 75,
+      "h": 75,
+      "g": "Fitment Notes",
+      "sec": "main",
+      "nested": true
+     },
+     {
+      "t": "link",
+      "x": "Truck Bed Organizer System",
+      "href": "/products/ford-f150-15-26-truck-bed-organizer",
+      "g": "Fitment Notes",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "link",
+      "x": "5'6\" Truck Bed Mat - 3W Thorex™ All-Weather Protection",
+      "href": "/products/5-6-truck-bed-mat-3w-thorextm-all-weather-protection",
+      "g": "Fitment Notes",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "link",
+      "x": "5'7\" Truck Bed Mat with Cargo Organizers- 3W Thorex™ All-Weather Protection",
+      "href": "/products/3w-ram-1500-1500-rho-2019-2026-only-fit-without-rambox-model-custom-truck-bed-mat-5-7ft-thorextm-all-weather-protection",
+      "g": "Fitment Notes",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "link",
+      "x": "5' Truck Bed Mat - 3W Thorex™ All-Weather Protection",
+      "href": "/products/3w-nissan-frontier-crew-cab-2022-2025-custom-bed-mat-thorextm-all-weather-protection",
+      "g": "Fitment Notes",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "link",
+      "x": "SmartSlide Electric Retractable Bed Cover 4'6\" Bed",
+      "href": "/products/smartslide-electric-retractable-bed-cover-ford-maverick-22-26",
+      "g": "Fitment Notes",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "link",
+      "x": "Jeep Wrangler JL | Gladiator JT (2018-2026) A-Pillar Ditch Light Brackets - Pair",
+      "href": "/products/jeep-wrangler-jl-2018-a-pillar-ditch-light-brackets-pair",
+      "g": "Fitment Notes",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "link",
+      "x": "Ford Bronco (2021+) A-Pillar Ditch Light Brackets - Pair",
+      "href": "/products/ford-bronco-2021-a-pillar-ditch-light-brackets-pair",
+      "g": "Fitment Notes",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "link",
+      "x": "Ford F150 Raptor (2015-2020) A-Pillar Ditch Light Brackets - Pair",
+      "href": "/products/ford-f150-raptor-15-20-a-pillar-ditch-light-brackets-pair",
+      "g": "Fitment Notes",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "link",
+      "x": "Chevy Silverado 2500/3500 HD (2020-2026) A-Pillar Ditch Light Brackets - Pair",
+      "href": "/products/chevy-silverado-2500-3500-hd-a-pillar-ditch-light-brackets-pair",
+      "g": "Fitment Notes",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "link",
+      "x": "Ford F150 (2021-2026) A-Pillar Ditch Light Brackets - Pair",
+      "href": "/products/ford-f150-2021-a-pillar-ditch-light-brackets-pair",
+      "g": "Fitment Notes",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "link",
+      "x": "Toyota Tundra (14-21) A-Pillar Ditch Light Brackets - Pair",
+      "href": "/products/toyota-tundra-14-21-a-pillar-ditch-light-brackets-pair",
+      "g": "Fitment Notes",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "link",
+      "x": "Toyota 4Runner (14-24) A-Pillar Ditch Light Brackets - Pair",
+      "href": "/products/toyota-4runner-14-24-a-pillar-ditch-light-brackets-pair",
+      "g": "Fitment Notes",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "link",
+      "x": "Toyota Tacoma (16-23) A-Pillar Ditch Light Brackets - Pair",
+      "href": "/products/toyota-tacoma-16-23-a-pillar-ditch-light-brackets-pair",
+      "g": "Fitment Notes",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "link",
+      "x": "Ram 1500 (2019-2024) A-Pillar Ditch Light Brackets - Pair",
+      "href": "/products/ram-1500-2019-a-pillar-ditch-light-brackets-pair",
+      "g": "Fitment Notes",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "link",
+      "x": "6' Truck Bed Mat - 3W Thorex™ All-Weather Protection",
+      "href": "/products/3w-tesla-cybertruck-2023-2024-2025-custom-bed-mat-thorextm-all-weather-protection",
+      "g": "Fitment Notes",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "img",
+      "x": "MTB-R1 SS304 Stainless Steel Modular Overland Truck Bed Rack",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/wolfbox-gear-mtb-r1-modular-overland-truck-bed-rack.webp",
+      "w": 75,
+      "h": 75,
+      "g": "Fitment Notes",
+      "sec": "main",
+      "nested": true
+     },
+     {
+      "t": "link",
+      "x": "MTB-R1 SS304 Stainless Steel Modular Overland Truck Bed Rack",
+      "href": "/products/mtb-r1-modular-overland-truck-bed-rack-lift-up-molle-panels-t-slot-compatible",
+      "g": "Fitment Notes",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "link",
+      "x": "VIEW",
+      "href": "/products/mtb-r1-modular-overland-truck-bed-rack-lift-up-molle-panels-t-slot-compatible",
+      "g": "Fitment Notes",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "img",
+      "x": "Power Running Board Manual Switch",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/PowerRunningBoardManualSwitch1.webp",
+      "w": 75,
+      "h": 75,
+      "g": "Fitment Notes",
+      "sec": "main",
+      "nested": true
+     },
+     {
+      "t": "link",
+      "x": "Power Running Board Manual Switch",
+      "href": "/products/power-running-board-manual-switch",
+      "g": "Fitment Notes",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "ctrl",
+      "kind": "cart",
+      "label": "购物车动作 · Cart action",
+      "items": [
+       "+ ADD"
+      ],
+      "sec": "main"
+     },
+     {
+      "t": "img",
+      "x": "Heavy-Duty Retractable Ratchet Straps (4-Pack)",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/retractable-ratchet-straps-1in-main.webp",
+      "w": 75,
+      "h": 75,
+      "g": "Fitment Notes",
+      "sec": "main",
+      "nested": true
+     },
+     {
+      "t": "link",
+      "x": "Heavy-Duty Retractable Ratchet Straps (4-Pack)",
+      "href": "/products/retractable-ratchet-straps-4pack",
+      "g": "Fitment Notes",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "img",
+      "x": "ToughFold T1 Hard Tri-Fold Flip Up Tonneau Cover",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/hard-folding-tonneau-cover-CHEVY_Silverado_19-26.webp",
+      "w": 75,
+      "h": 75,
+      "g": "Fitment Notes",
+      "sec": "main",
+      "nested": true
+     },
+     {
+      "t": "img",
+      "x": "Retractable Bed Step",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/99-06_SILVERADO_1500_2500_3500.webp",
+      "w": 75,
+      "h": 75,
+      "g": "Fitment Notes",
+      "sec": "main",
+      "nested": true
+     },
+     {
+      "t": "img",
+      "x": "Universal Dual LED Pod Mounting Brackets - Twin Pod Adapter (Pair)",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/Universal_Twin-Pod_Adapter_wolfbox.webp",
+      "w": 75,
+      "h": 75,
+      "g": "Fitment Notes",
+      "sec": "main",
+      "nested": true
+     },
+     {
+      "t": "link",
+      "x": "Universal Dual LED Pod Mounting Brackets - Twin Pod Adapter (Pair)",
+      "href": "/products/universal-dual-led-pod-mounting-brackets-twin-pod-adapter-pair",
+      "g": "Fitment Notes",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "img",
+      "x": "Retractable Bed Step",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/2020-2026_Silverado_2500_truck_bed_step.webp",
+      "w": 75,
+      "h": 75,
+      "g": "Fitment Notes",
+      "sec": "main",
+      "nested": true
+     },
+     {
+      "t": "p",
+      "x": "No matching addons for your vehicle.",
+      "g": "Fitment Notes",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "ctrl",
+      "kind": "action",
+      "label": "操作按钮 · Action button",
+      "items": [
+       "View more"
+      ],
+      "sec": "main"
+     },
+     {
+      "t": "link",
+      "x": "VIEW ALL",
+      "href": "/collections/exterior-accessories",
+      "g": "Fitment Notes",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "field",
+      "x": "Chevy/GMC 1500 | Chevy/GMC 2500 HD/3500 HD | Crew Cab",
+      "sec": "main"
+     },
+     {
+      "t": "field",
+      "x": "Quantity",
+      "sec": "main"
+     },
+     {
+      "t": "ctrl",
+      "kind": "action",
+      "label": "操作按钮 · Action button",
+      "items": [
+       "ADD TO CART"
+      ],
+      "sec": "main"
+     },
+     {
+      "t": "acc",
+      "q": "Specifications",
+      "a": "/* --- 容器整体样式 --- */ .wolfbox-spec-container { width: 100%; max-width: 100%; margin: 0 auto; /* 背景采用浅灰色，确保在任何背景下都有层次感 */ background-color: #f4f4f4; border-radius: 4px; overflow: hidden; /* 细微边框增强质感 */ border: 1px solid #e0e0e0; box-sizing: border-box; /* 移除固定字体，继承主题设定 */ font-family: inherit; } /* --- 详细参数列表区 --- */ .spec-details { padding: 15px 20px; background-color: #f4f4f4; } .spec-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; /* 分割线颜色，适配浅色背景 */ border-bottom: 1px solid #e0e0e0; /* 使用相对单位 em，自动适配主题字号 */ font-size: 0.9em; } .spec-row:last-child { border-bottom: none; } .spec-label { /* 左侧标签：中性深灰，继承主题字重 */ color: #666; flex: 1; opacity: 0.85; } .spec-value { /* 右侧数值：近黑色，加粗强调 */ color: #111; font-weight: 600; flex: 1.5; text-align: right; line-height: 1.4; } /* 品牌橙色强调 */ .spec-value.highlight-value { color: #ff6a00; font-weight: 700; } /* 移动端自适应调整 */ @media (max-width: 600px) { .spec-row { padding: 10px 0; font-size: 0.85em; } .spec-details { padding: 5px 15px; } } Load Capacity 660 lbs (Per Side) Motor System Single High-Torque IP67 Motor Step Coverage Full Cab Length Step Width 6-Inch Wide Comfort Step Step Material Heavy-Duty Aluminum Step Finish Rust-Resistant E-Coating + Powder Coating Installation No-Drill Rocker Mount Warranty 5-Year Limited Warranty",
+      "g": "Fitment Notes",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "acc",
+      "q": "Installation",
+      "a": "/* 样式部分保持不变，确保视觉一致性 */ .custom-info-module .info-item { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; } .custom-info-module .info-icon { color: #d14d09; /* 使用您的品牌色 */ width: 18px; height: 18px; flex-shrink: 0; } .custom-info-module .info-text { color: #000; font-size: 18px; font-weight: 600; } .custom-info-module .info-link { color: #000; text-decoration: underline; text-underline-offset: 2px; } .custom-info-module .box-contents { margin-bottom: 16px; } .custom-info-module .box-title { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; } .custom-info-module .parts-list { margin-left: 26px; /* 保持符号颜色为品牌色 */ color: #d14d09; font-size: 18px; } .custom-info-module .parts-list li { margin-bottom: 6px; color: #000; /* 列表项文字颜色 */ } /* 移动端响应式调整 */ @media (max-width: 768px) { .custom-info-module .info-text, .custom-info-module .parts-list { font-size: 16px; } } What's in the Box Parts: Running Boards*2 Electric EBoard *2 Step Brackets/Actuators *4 ECU*1 LED lights*4 Main Harness*1 LED Y-Harness*2 Est. Install Time 1-2 hours Installation Guide & Video",
+      "g": "Specifications",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "acc",
+      "q": "Features",
+      "a": "BUILT TOUGH 660 LBS Load Capacity (per side): Engineered for heavy-duty performance. 6063-T5 Aluminum Construction: Superior strength and durability. Dual-Stage Finish: Electrophoresis + Textured Powder Coat for maximum corrosion resistance. Military-Grade Hinges: PTFE coated with stainless steel pins. PERFORMANCE IP67 Rated Motors: Fully waterproof (submersible) and dustproof. Extreme Climate Rated: Tested and proven from -40°F to 176°F. High-Torque Power: Cuts through ice, snow, and mud without hesitation. Rapid 1.5-Second Deployment: Automatic and immediate access. DESIGN & SAFETY Maximum Ground Clearance: Tucks tight when retracted for optimal off-road capability. 6-Inch Non-Slip Surface: Aggressive texture for secure footing in all conditions. Dual LED Lighting: Automatic illumination upon deployment. Anti-Pinch Technology: Automatic safety stop and 3-second delay. INSTALLATION 100% Bolt-On: No drilling required; utilizes factory mounts. CAN Bus Wiring: Faster, cleaner install with pre-assembled motors.",
+      "g": "Installation",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "acc",
+      "q": "Description",
+      "a": "Ultra-Tough. Ultra-Smart. Ultra-Stealth.Unleash the professional grade potential of your GM rig with the ultimate Power Running Boards. Custom-engineered for the 2022-2026 Chevy Silverado/GMC Sierra 1500 and 2024-2027 2500/3500 HD, our system deploys in 1.5s to complement the bold stance and premium tech of your truck. Key Features & Highlights: Arctic-Tested (-40°F): High-torque motor engineered to break through heavy ice and snow buildup. Reliable operation for those harsh winter mornings across the Snow Belt. Massive 660 lbs Capacity: Built from 6063-T5 aircraft-grade aluminum. Engineered for rock-solid support, handling heavy-duty workloads and rugged terrain without hesitation. IP67 Waterproof Motor: A fully sealed motor system built to survive deep mud, pressure washes, and the corrosive road salt encountered on long-haul routes. High-Clearance Stealth Design: Retracts flush under the rocker panel for a clean, in-line look. Specifically designed to preserve the Silverado/Sierra’s high ground clearance and sophisticated profile. Integrated LED Lighting: Ambient LED lights illuminate the 6-inch anti-slip surface for improved visibility and secure footing in low-light environments. Precision GM Fit: 100% bolt-on installation utilizing existing factory mounting points for a seamless, no-drill DIY setup that respects your truck’s frame. 5-Year Limited Warranty: Wolfbox backs its power steps with a 5-year limited replacement warranty, protecting against structural and workmanship defects. View More Elevate Your Rig’s Potential:No-nonsense power for those who demand excellence from their truck. Stop struggling, start stepping. Upgrade your Silverado or Sierra with Wolfbox Power Running Boards.",
+      "g": "INSTALLATION",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "Select Your Vehicle",
+      "g": "Select Your Vehicle",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "ctrl",
+      "kind": "action",
+      "label": "操作按钮 · Action button",
+      "items": [
+       "Clear",
+       "Confirm Selection"
+      ],
+      "sec": "main"
+     },
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "Coupon Instructions",
+      "g": "Coupon Instructions",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "1. What’s the difference between automatic discounts and coupon codes?",
+      "g": "1. What’s the difference between automatic discounts and coupon codes?",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Automatic discounts are applied without entering a code — they’ll show directly in your cart or at checkout. Coupon codes require manual entry.",
+      "g": "1. What’s the difference between automatic discounts and coupon codes?",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "2. How do I use a coupon code?",
+      "g": "2. How do I use a coupon code?",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "At checkout, enter your coupon code in the “Discount code / Coupon code” box and click “Apply”. The discount will be automatically deducted from your order total before payment.",
+      "g": "2. How do I use a coupon code?",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "3. Why is my coupon code not working?",
+      "g": "3. Why is my coupon code not working?",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Please check the following:\na. The code is entered exactly as shown (case-sensitive, no spaces).\nb. The code has not expired.\nc. The code applies to the product you selected. Some codes only apply to specific categories.\nd. You have not already used this code on a previous order (some codes are one-time use).",
+      "g": "3. Why is my coupon code not working?",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "4. What if I forget to apply my coupon?",
+      "g": "4. What if I forget to apply my coupon?",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Unfortunately, once your order is placed, we can’t retroactively apply a coupon code. We recommend double-checking before confirming your payment.",
+      "g": "4. What if I forget to apply my coupon?",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "5. Do coupons expire?",
+      "g": "5. Do coupons expire?",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Yes. Each coupon code has its own expiration date or usage limit. Check the campaign page or your email for details.",
+      "g": "5. Do coupons expire?",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "6. Where can I find current discounts and coupons?",
+      "g": "6. Where can I find current discounts and coupons?",
+      "sec": "main",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "You can always check our:\na. Homepage banners\nb. Email newsletter\nc. Official social media posts",
+      "g": "6. Where can I find current discounts and coupons?",
+      "sec": "main",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "custom_liquid_JXJDXT",
+    "title": "Power Running Boards · Chevy/GMC 1500 (22-26) | Chevy/GMC 2500 HD/3500 HD (24-27) | Crew Cab",
+    "own": "",
+    "self": "",
+    "ctx": "Power Running Boards · Chevy/GMC 1500 (22-26) | Chevy/GMC 2500 HD/3500 HD (24-27) | Crew Cab",
+    "heads": 0,
+    "counts": {
+     "p": 0,
+     "li": 0,
+     "img": 0,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 4,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "link",
+      "x": "GUARANTEED FIT Fits your rig, or it's on us.",
+      "href": "https://wolfbox.com/pages/100-satisfaction-guarantee",
+      "g": "6. Where can I find current discounts and coupons?",
+      "sec": "custom_liquid_JXJDXT",
+      "nested": false
+     },
+     {
+      "t": "link",
+      "x": "FINANCING Trail-ready now, pay later.",
+      "href": "https://wolfbox.com/pages/financing",
+      "g": "GUARANTEED FIT",
+      "sec": "custom_liquid_JXJDXT",
+      "nested": false
+     },
+     {
+      "t": "link",
+      "x": "30-DAY RETURNS Hassle-free returns.",
+      "href": "https://wolfbox.com/pages/refund-return-policy",
+      "g": "FINANCING",
+      "sec": "custom_liquid_JXJDXT",
+      "nested": false
+     },
+     {
+      "t": "link",
+      "x": "EXPERT HELP Talk to our specialists.",
+      "href": "https://wolfbox.com/pages/contact-us",
+      "g": "30-DAY RETURNS",
+      "sec": "custom_liquid_JXJDXT",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "banner_with_text_new_wcJYCa",
+    "title": "ELEVATE YOUR RIDE.",
+    "own": "ELEVATE YOUR RIDE.",
+    "self": "ELEVATE YOUR RIDE.",
+    "ctx": "ELEVATE YOUR RIDE.",
+    "heads": 1,
+    "counts": {
+     "p": 0,
+     "li": 0,
+     "img": 2,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "img",
+      "x": "WOLFBOX retractable power running boards featuring auto-deploy, LED lighting, and all-weather performance for trucks.",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/wolfbox-power-running-boards-retractable-side-steps-truck-kv-pc.webp",
+      "w": 2400,
+      "h": 850,
+      "g": "EXPERT HELP",
+      "sec": "banner_with_text_new_wcJYCa",
+      "nested": false
+     },
+     {
+      "t": "img",
+      "x": "WOLFBOX retractable power running boards featuring auto-deploy, LED lighting, and all-weather performance for trucks.",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/wolfbox-power-running-boards-retractable-side-steps-truck-yd.webp",
+      "w": 800,
+      "h": 970,
+      "g": "EXPERT HELP",
+      "sec": "banner_with_text_new_wcJYCa",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "ELEVATE YOUR RIDE.",
+      "g": "ELEVATE YOUR RIDE.",
+      "sec": "banner_with_text_new_wcJYCa",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "pro_feature_tabs_fCGBnB",
+    "title": "Engineered for the Extreme",
+    "own": "Engineered for the Extreme",
+    "self": "Engineered for the Extreme",
+    "ctx": "Engineered for the Extreme",
+    "heads": 1,
+    "counts": {
+     "p": 3,
+     "li": 0,
+     "img": 3,
+     "video": 2,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 1,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "Engineered for the Extreme",
+      "g": "Engineered for the Extreme",
+      "sec": "pro_feature_tabs_fCGBnB",
+      "nested": false
+     },
+     {
+      "t": "video",
+      "x": "",
+      "src": "https://cdn.shopify.com/videos/c/vp/809354c9c581453c812ade6cecbee423/809354c9c581453c812ade6cecbee423.HD-720p-4.5Mbps-94549143.mp4",
+      "g": "Engineered for the Extreme",
+      "sec": "pro_feature_tabs_fCGBnB",
+      "nested": false
+     },
+     {
+      "t": "img",
+      "x": "Electric power running boards -40°F ice test, USA winter performance",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/preview_images/809354c9c581453c812ade6cecbee423.thumbnail.0000000000_small.jpg",
+      "w": 100,
+      "h": 56,
+      "g": "Engineered for the Extreme",
+      "sec": "pro_feature_tabs_fCGBnB",
+      "nested": false
+     },
+     {
+      "t": "video",
+      "x": "",
+      "src": "https://cdn.shopify.com/videos/c/vp/1a02a5ec204e4a87ab622ebddb6dd406/1a02a5ec204e4a87ab622ebddb6dd406.HD-1080p-7.2Mbps-94549146.mp4",
+      "g": "Engineered for the Extreme",
+      "sec": "pro_feature_tabs_fCGBnB",
+      "nested": false
+     },
+     {
+      "t": "img",
+      "x": "Electric power running boards mud and water test, IP67 waterproof motor, USA truck performance",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/preview_images/1a02a5ec204e4a87ab622ebddb6dd406.thumbnail.0000000000_small.jpg",
+      "w": 100,
+      "h": 56,
+      "g": "Engineered for the Extreme",
+      "sec": "pro_feature_tabs_fCGBnB",
+      "nested": false
+     },
+     {
+      "t": "img",
+      "x": "WOLFBOX 660 lbs rated power running boards featuring high-strength 6063-T5 aluminum for dual-passenger support.",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/WOLFBOX_660_lbs_rated_power_running_boards.webp",
+      "w": 1440,
+      "h": 810,
+      "g": "Engineered for the Extreme",
+      "sec": "pro_feature_tabs_fCGBnB",
+      "nested": false
+     },
+     {
+      "t": "ctrl",
+      "kind": "action",
+      "label": "操作按钮 · Action button",
+      "items": [
+       "-40°F Performance",
+       "IP67 Waterproof",
+       "660 lb Capacity"
+      ],
+      "sec": "pro_feature_tabs_fCGBnB"
+     },
+     {
+      "t": "p",
+      "x": "Exposed to -40°F and encased in ice. They didn't flinch. The high-torque motors deployed instantly, shattering the accumulation. Don't let winter weather slow you down. These steps work when you need them. Period.",
+      "g": "Engineered for the Extreme",
+      "sec": "pro_feature_tabs_fCGBnB",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Drown them. Blast them. It doesn't matter. With an IP67-sealed motor (waterproof and dust-tight) and rugged 6063-T5 aluminum construction, these steps are impervious to water, mud, and salt. We built them to survive the abuse.",
+      "g": "Engineered for the Extreme",
+      "sec": "pro_feature_tabs_fCGBnB",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "This isn't just a step, it's a foundation. We combine high-strength 6063-T5 aluminum construction with heavy-duty, die-cast aluminum hinges to guarantee 660 lbs of rock-solid stability.",
+      "g": "Engineered for the Extreme",
+      "sec": "pro_feature_tabs_fCGBnB",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "video_spec_grid_8Dp8pq",
+    "title": "SMART. FAST. ILLUMINATED.",
+    "own": "SMART. FAST. ILLUMINATED.",
+    "self": "SMART. FAST. ILLUMINATED.",
+    "ctx": "SMART. FAST. ILLUMINATED.",
+    "heads": 4,
+    "counts": {
+     "p": 3,
+     "li": 0,
+     "img": 1,
+     "video": 1,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "video",
+      "x": "",
+      "src": "https://cdn.shopify.com/videos/c/vp/2f107d507cd94f8f8c625c472efa8c14/2f107d507cd94f8f8c625c472efa8c14.HD-1080p-7.2Mbps-94549173.mp4",
+      "g": "Engineered for the Extreme",
+      "sec": "video_spec_grid_8Dp8pq",
+      "nested": false
+     },
+     {
+      "t": "img",
+      "x": "Smart electric power running boards 1.5 second deploy with LED lights",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/preview_images/2f107d507cd94f8f8c625c472efa8c14.thumbnail.0000000000_1200x.jpg",
+      "w": 1200,
+      "h": 675,
+      "g": "Engineered for the Extreme",
+      "sec": "video_spec_grid_8Dp8pq",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "SMART. FAST. ILLUMINATED.",
+      "g": "SMART. FAST. ILLUMINATED.",
+      "sec": "video_spec_grid_8Dp8pq",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "SMART DEPLOY",
+      "g": "SMART DEPLOY",
+      "sec": "video_spec_grid_8Dp8pq",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "The step extends instantly as soon as the door opens, providing a stable platform for safe entry.",
+      "g": "SMART DEPLOY",
+      "sec": "video_spec_grid_8Dp8pq",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "1.5 SECOND RAPID DEPLOYMENT",
+      "g": "1.5 SECOND RAPID DEPLOYMENT",
+      "sec": "video_spec_grid_8Dp8pq",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Extends in just 1.5 seconds, powered by a high-torque motor built for extreme conditions.",
+      "g": "1.5 SECOND RAPID DEPLOYMENT",
+      "sec": "video_spec_grid_8Dp8pq",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "AUTO-ILLUMINATION",
+      "g": "AUTO-ILLUMINATION",
+      "sec": "video_spec_grid_8Dp8pq",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Dual LED lights ensure secure entry and exit at night, automatically illuminating your path as the step deploys.",
+      "g": "AUTO-ILLUMINATION",
+      "sec": "video_spec_grid_8Dp8pq",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "pro_feature_tabs_bMUz9N",
+    "title": "Why Choose Wolfbox Gear",
+    "own": "Why Choose Wolfbox Gear",
+    "self": "Why Choose Wolfbox Gear",
+    "ctx": "Why Choose Wolfbox Gear",
+    "heads": 1,
+    "counts": {
+     "p": 4,
+     "li": 0,
+     "img": 4,
+     "video": 1,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 1,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "Why Choose Wolfbox Gear",
+      "g": "Why Choose Wolfbox Gear",
+      "sec": "pro_feature_tabs_bMUz9N",
+      "nested": false
+     },
+     {
+      "t": "video",
+      "x": "",
+      "src": "https://cdn.shopify.com/videos/c/vp/9c3918d08fce42f1b52cb2b338ea0fdf/9c3918d08fce42f1b52cb2b338ea0fdf.HD-1080p-7.2Mbps-94457056.mp4",
+      "g": "Why Choose Wolfbox Gear",
+      "sec": "pro_feature_tabs_bMUz9N",
+      "nested": false
+     },
+     {
+      "t": "img",
+      "x": "Truck electric running boards mud and salt resistance test, IP67 rated",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/preview_images/9c3918d08fce42f1b52cb2b338ea0fdf.thumbnail.0000000000_small.jpg",
+      "w": 100,
+      "h": 56,
+      "g": "Why Choose Wolfbox Gear",
+      "sec": "pro_feature_tabs_bMUz9N",
+      "nested": false
+     },
+     {
+      "t": "img",
+      "x": "Heavy-duty die-cast aluminum power running boards supporting 660 lbs for solid and secure stepping.",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/heavy-duty-power-running-boards-660lb-capacity-aluminum.webp",
+      "w": 1440,
+      "h": 810,
+      "g": "Why Choose Wolfbox Gear",
+      "sec": "pro_feature_tabs_bMUz9N",
+      "nested": false
+     },
+     {
+      "t": "img",
+      "x": "Deployed power running board providing a safe lower step for a child.",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/20260409-173840.webp",
+      "w": 1200,
+      "h": 675,
+      "g": "Why Choose Wolfbox Gear",
+      "sec": "pro_feature_tabs_bMUz9N",
+      "nested": false
+     },
+     {
+      "t": "img",
+      "x": "Easy-to-install power running boards featuring no-drill bolt-on design and fast CAN bus wiring system.",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/no-drill-power-running-boards-can-bus-wiring-kit.webp",
+      "w": 1440,
+      "h": 810,
+      "g": "Why Choose Wolfbox Gear",
+      "sec": "pro_feature_tabs_bMUz9N",
+      "nested": false
+     },
+     {
+      "t": "ctrl",
+      "kind": "action",
+      "label": "操作按钮 · Action button",
+      "items": [
+       "Powerful Motor",
+       "Heavy-Duty Support",
+       "Family-Friendly Access",
+       "Easy Installation"
+      ],
+      "sec": "pro_feature_tabs_bMUz9N"
+     },
+     {
+      "t": "p",
+      "x": "Dunk it. Soak it. Trust it. The IP67-rated motor is fully sealed against water and dust ingress. It functions flawlessly even when submerged, ensuring reliable deployment in the harshest weather. The high-torque design provides the power needed to crush ice on contact.",
+      "g": "Why Choose Wolfbox Gear",
+      "sec": "pro_feature_tabs_bMUz9N",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Engineered for Strength and Stability. Built with high-strength aluminum alloy, our steps boast a 660 lb load capacity. A high-torque motor ensures stable and reliable performance, even under dynamic impact.",
+      "g": "Why Choose Wolfbox Gear",
+      "sec": "pro_feature_tabs_bMUz9N",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Lower than factory steps for easier, safer access—perfect for kids, seniors, and the whole family.",
+      "g": "Why Choose Wolfbox Gear",
+      "sec": "pro_feature_tabs_bMUz9N",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "No drilling required. With the motor pre-assembled for you, we eliminate the hassle and guesswork. Plus, our innovative CAN bus wiring system installs a remarkable 60% faster than magnetic alternatives, saving you significant time and getting you back on the road faster.",
+      "g": "Why Choose Wolfbox Gear",
+      "sec": "pro_feature_tabs_bMUz9N",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "rich_text_rBYthr",
+    "title": "Built Tough to the Core",
+    "own": "Built Tough to the Core",
+    "self": "Built Tough to the Core",
+    "ctx": "Built Tough to the Core",
+    "heads": 1,
+    "counts": {
+     "p": 1,
+     "li": 0,
+     "img": 0,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "Built Tough to the Core",
+      "g": "Built Tough to the Core",
+      "sec": "rich_text_rBYthr",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "We don't cut corners. Constructed from corrosion-resistant 6063-T5 Aluminum and finished with a dual-stage coating (E-coat + Powder Coat) for maximum protection. All hinges utilize military-grade PTFE coatings and stainless steel pins. The 6-inch wide surface provides an aggressive, anti-slip texture for maximum grip. This is industrial-grade durability.",
+      "g": "Built Tough to the Core",
+      "sec": "rich_text_rBYthr",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "image_banner_EiAngG",
+    "title": "Built Tough to the Core",
+    "own": "",
+    "self": "",
+    "ctx": "Built Tough to the Core",
+    "heads": 0,
+    "counts": {
+     "p": 0,
+     "li": 0,
+     "img": 1,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "img",
+      "x": "Industrial-grade 6063-T5 aluminum power steps with dual-layer coating and anti-slip surface.",
+      "src": "https://cdn.shopify.com/s/files/1/0722/1077/6353/files/wolfbox-industrial-durable-aluminum-power-running-boards-pc.webp",
+      "w": 1440,
+      "h": 519,
+      "g": "Built Tough to the Core",
+      "sec": "image_banner_EiAngG",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "multicolumn_yjwgLK",
+    "title": "Stows Flush. Goes Anywhere.",
+    "own": "Stows Flush. Goes Anywhere.",
+    "self": "Stows Flush. Goes Anywhere.",
+    "ctx": "Stows Flush. Goes Anywhere.",
+    "heads": 1,
+    "counts": {
+     "p": 1,
+     "li": 2,
+     "img": 0,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "Stows Flush. Goes Anywhere.",
+      "g": "Stows Flush. Goes Anywhere.",
+      "sec": "multicolumn_yjwgLK",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Invisible protection. Ultimate clearance. Ready for any adventure.",
+      "g": "Stows Flush. Goes Anywhere.",
+      "sec": "multicolumn_yjwgLK",
+      "nested": false
+     },
+     {
+      "t": "li",
+      "x": "Hidden When Not in Use Extends instantly when the door opens, providing a rock-solid platform for safe entry.",
+      "g": "Stows Flush. Goes Anywhere.",
+      "sec": "multicolumn_yjwgLK",
+      "nested": false
+     },
+     {
+      "t": "li",
+      "x": "Max Ground Clearance The high-and-tight retracted position means you never have to sacrifice off-road capability for convenience. Conquer any trail without worry.",
+      "g": "Hidden When Not in Use",
+      "sec": "multicolumn_yjwgLK",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "custom_liquid_CAfJmT",
+    "title": "We've Got Your Back.",
+    "own": "We've Got Your Back.",
+    "self": "We've Got Your Back.",
+    "ctx": "We've Got Your Back.",
+    "heads": 1,
+    "counts": {
+     "p": 0,
+     "li": 0,
+     "img": 1,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 2,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "img",
+      "x": "Support",
+      "src": "https://cdn.shopify.com/s/files/1/0591/8759/3280/files/off-road-WOLFBOX-Gears.webp",
+      "w": 1536,
+      "h": 672,
+      "g": "Max Ground Clearance",
+      "sec": "custom_liquid_CAfJmT",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "We've Got Your Back.",
+      "g": "We've Got Your Back.",
+      "sec": "custom_liquid_CAfJmT",
+      "nested": false
+     },
+     {
+      "t": "link",
+      "x": "EMAIL",
+      "href": "mailto:service@wolfbox.com",
+      "g": "We've Got Your Back.",
+      "sec": "custom_liquid_CAfJmT",
+      "nested": false
+     },
+     {
+      "t": "link",
+      "x": "CALL",
+      "href": "tel:+18882968399",
+      "g": "We've Got Your Back.",
+      "sec": "custom_liquid_CAfJmT",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "video_with_text_waGP3L",
+    "title": "Installation Guide",
+    "own": "Installation Guide",
+    "self": "Installation Guide",
+    "ctx": "Installation Guide",
+    "heads": 1,
+    "counts": {
+     "p": 3,
+     "li": 0,
+     "img": 0,
+     "video": 1,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "video",
+      "x": "",
+      "src": "https://www.youtube.com/embed/TsCcAJq4kiU",
+      "g": "We've Got Your Back.",
+      "sec": "video_with_text_waGP3L",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "Installation Guide",
+      "g": "Installation Guide",
+      "sec": "video_with_text_waGP3L",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Engineered to withstand -40°F to extreme heat, featuring an IP67-rated motor and 6063-T5 aluminum construction, rated to support up to 660 lbs. Watch how easily they install on your truck.",
+      "g": "Installation Guide",
+      "sec": "video_with_text_waGP3L",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Note: Safely tap the OBD wire for signals. No wire cutting required—just a secure micro-puncture that protects your factory electronics. Installation Guide & Video",
+      "g": "Installation Guide",
+      "sec": "video_with_text_waGP3L",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Backed by WOLFBOX.\nWe stand behind our engineering. Your power steps are covered by a 5-Year Limited Warranty against structural and workmanship defects. Gear up with absolute confidence.\nView More",
+      "g": "Installation Guide",
+      "sec": "video_with_text_waGP3L",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "rich_text_NhNngL",
+    "title": "Fitment",
+    "own": "Fitment",
+    "self": "Fitment",
+    "ctx": "Fitment",
+    "heads": 2,
+    "counts": {
+     "p": 2,
+     "li": 0,
+     "img": 0,
+     "video": 0,
+     "table": 1,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 0,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "Fitment",
+      "g": "Fitment",
+      "sec": "rich_text_NhNngL",
+      "nested": false
+     },
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "Fitment Notes",
+      "g": "Fitment Notes",
+      "sec": "rich_text_NhNngL",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Includes Diesel models",
+      "g": "Fitment Notes",
+      "sec": "rich_text_NhNngL",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Does Not Fit 2022 1500 LTD/Limited",
+      "g": "Fitment Notes",
+      "sec": "rich_text_NhNngL",
+      "nested": false
+     },
+     {
+      "t": "table",
+      "rows": [
+       [
+        "Year",
+        "Make",
+        "Model",
+        "Body Type"
+       ],
+       [
+        "2022-2026",
+        "Chevy",
+        "Silverado 1500",
+        "Crew Cab"
+       ],
+       [
+        "2022-2026",
+        "GMC",
+        "Sierra 1500",
+        "Crew Cab"
+       ],
+       [
+        "2024-2027",
+        "Chevy",
+        "Silverado 2500 HD",
+        "Crew Cab"
+       ],
+       [
+        "2024-2027",
+        "Chevy",
+        "Silverado 3500 HD",
+        "Crew Cab"
+       ],
+       [
+        "2024-2027",
+        "GMC",
+        "Sierra 2500 HD",
+        "Crew Cab"
+       ],
+       [
+        "2024-2027",
+        "GMC",
+        "Sierra 3500 HD",
+        "Crew Cab"
+       ]
+      ],
+      "g": "Fitment Notes",
+      "sec": "rich_text_NhNngL",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "collapsible_content_xt88AX",
+    "title": "Have A Question?",
+    "own": "Have A Question?",
+    "self": "Have A Question?",
+    "ctx": "Have A Question?",
+    "heads": 1,
+    "counts": {
+     "p": 1,
+     "li": 0,
+     "img": 0,
+     "video": 0,
+     "table": 0,
+     "acc": 11,
+     "link": 0,
+     "ctrl": 0,
+     "field": 1,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "head",
+      "lv": 2,
+      "x": "Have A Question?",
+      "g": "Have A Question?",
+      "sec": "collapsible_content_xt88AX",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "You're not one to guess, and neither are we. Before you hit the trail, get the quick, clear answers to your toughest questions right here.",
+      "g": "Have A Question?",
+      "sec": "collapsible_content_xt88AX",
+      "nested": false
+     },
+     {
+      "t": "field",
+      "x": "Search",
+      "sec": "collapsible_content_xt88AX"
+     },
+     {
+      "t": "acc",
+      "q": "Will this single-motor running board get stuck or fail to deploy in heavy mud, ice, or snow compared to dual-motor versions?",
+      "a": "No. It is engineered to operate smoothly and reliably, even in extreme conditions. Here's why:IP67 Fully Sealed Motor: The motor is completely sealed against water, mud, and snow, preventing debris buildup and internal freezing that can cause mechanical jams.High-Torque Ice-Breaking Performance: Successfully tested in temperatures as low as -40°C (-40°F). Delivering up to 61.1 N·m of forward torque and 56 N·m in reverse, the motor has the power to break through thick ice, packed snow, and heavy mud without stalling or getting stuck.Superior Reliability: Compared with more complex dual-motor systems, our streamlined single-motor design eliminates the risk of motor synchronization issues and linkage failures. The result is a lower mechanical failure rate and greater long-term reliability in harsh outdoor environments.",
+      "g": "Have A Question?",
+      "sec": "collapsible_content_xt88AX",
+      "nested": false
+     },
+     {
+      "t": "acc",
+      "q": "How do I keep the power running boards deployed while washing the vehicle?",
+      "a": "You can keep the running boards extended by activating the built-in anti-pinch resistance feature:Open the door to let the running board fully deploy.Close the door while applying slight downward pressure with your foot on the step.As it begins to retract, it will detect the resistance and stop, remaining in the deployed position even with the door closed.Note: To resume normal automatic operation, simply open and close the door again.",
+      "g": "Will this single-motor running board get stuck or fail to deploy in heavy mud, ice, or snow compared to dual-motor versions?",
+      "sec": "collapsible_content_xt88AX",
+      "nested": false
+     },
+     {
+      "t": "acc",
+      "q": "How do the power running boards work?",
+      "a": "It’s fully automated. The boards deploy when the door opens and retract when the door closes. We use advanced CAN bus technology to read door signals directly, eliminating the need for unreliable magnetic switches.",
+      "g": "How do I keep the power running boards deployed while washing the vehicle?",
+      "sec": "collapsible_content_xt88AX",
+      "nested": false
+     },
+     {
+      "t": "acc",
+      "q": "Can these running boards be used in rain and snow?",
+      "a": "Absolutely. They are built for it. All components, including the IP67-rated motor and connectors, are weatherproof and sealed tight. They are tested from -40°F to 176°F to ensure flawless performance.",
+      "g": "How do the power running boards work?",
+      "sec": "collapsible_content_xt88AX",
+      "nested": false
+     },
+     {
+      "t": "acc",
+      "q": "How much weight can these steps really hold?",
+      "a": "We built them strong! Each side has a proven load capacity of up to 660 lbs. Feel free to load up your gear or stand side-by-side with a buddy—they can take it.",
+      "g": "Can these running boards be used in rain and snow?",
+      "sec": "collapsible_content_xt88AX",
+      "nested": false
+     },
+     {
+      "t": "acc",
+      "q": "Are the steps slip-resistant?",
+      "a": "Yes. The 6-inch wide platform features an aggressive textured surface designed to provide maximum grip, even with wet or muddy boots.",
+      "g": "How much weight can these steps really hold?",
+      "sec": "collapsible_content_xt88AX",
+      "nested": false
+     },
+     {
+      "t": "acc",
+      "q": "Is there lighting included?",
+      "a": "Yes, there is! Integrated LED lighting automatically illuminates the step surface when the board extends, dramatically improving visibility and safety for those late-night entries.",
+      "g": "Are the steps slip-resistant?",
+      "sec": "collapsible_content_xt88AX",
+      "nested": false
+     },
+     {
+      "t": "acc",
+      "q": "Will the electric running board pinch or trap my foot when the step retracts?",
+      "a": "Safety first! Our boards include an auto-stop anti-pinch function that instantly halts movement if an obstruction is detected. Plus, there’s a 3-second safety delay before retraction just to give you extra peace of mind.",
+      "g": "Is there lighting included?",
+      "sec": "collapsible_content_xt88AX",
+      "nested": false
+     },
+     {
+      "t": "acc",
+      "q": "Will these steps reduce my truck's ground clearance?",
+      "a": "Nope! That’s the beauty of them. When retracted, the boards fit snugly against the vehicle body, ensuring you maintain your maximum ground clearance for optimal off-road capability.",
+      "g": "Will the electric running board pinch or trap my foot when the step retracts?",
+      "sec": "collapsible_content_xt88AX",
+      "nested": false
+     },
+     {
+      "t": "acc",
+      "q": "Do the mounting brackets require drilling?",
+      "a": "No drilling required. This is a 100% bolt-on installation. Our brackets utilize the designated factory mounting points on your truck’s frame. Check out our installation video above for a detailed walkthrough specific to your vehicle.",
+      "g": "Will these steps reduce my truck's ground clearance?",
+      "sec": "collapsible_content_xt88AX",
+      "nested": false
+     },
+     {
+      "t": "acc",
+      "q": "What is the step drop and ground clearance of the power running boards?",
+      "a": "Specifications vary slightly depending on your vehicle's size:Step Drop (vertical distance from the door sill to the step):Full-size / Large vehicles: 13–15 inchesMid-size / Compact vehicles: 11–14 inchesGround Clearance (vertical distance from the deployed step to the ground):Full-size / Large vehicles: 11–14 inchesMid-size / Compact vehicles: 11–13 inches",
+      "g": "Do the mounting brackets require drilling?",
+      "sec": "collapsible_content_xt88AX",
+      "nested": false
+     }
+    ]
+   },
+   {
+    "sec": "newsletter_VbX8Cb",
+    "title": "Stay Connected",
+    "own": "",
+    "self": "Stay Connected",
+    "ctx": "Stay Connected",
+    "heads": 1,
+    "counts": {
+     "p": 1,
+     "li": 1,
+     "img": 0,
+     "video": 0,
+     "table": 0,
+     "acc": 0,
+     "link": 0,
+     "ctrl": 0,
+     "field": 1,
+     "quote": 0
+    },
+    "nodes": [
+     {
+      "t": "head",
+      "lv": 3,
+      "x": "Stay Connected",
+      "g": "Stay Connected",
+      "sec": "newsletter_VbX8Cb",
+      "nested": false
+     },
+     {
+      "t": "p",
+      "x": "Sign up for updates, tips, and exclusive offers on top-quality car parts. Stay informed with the latest deals to keep your ride running smoothly!",
+      "g": "Stay Connected",
+      "sec": "newsletter_VbX8Cb",
+      "nested": false
+     },
+     {
+      "t": "field",
+      "x": "Email",
+      "sec": "newsletter_VbX8Cb"
+     },
+     {
+      "t": "li",
+      "x": "Choosing a selection results in a full page refresh.",
+      "g": "Stay Connected",
+      "sec": "newsletter_VbX8Cb",
+      "nested": false
+     }
+    ]
+   }
+  ],
+  "stats": {
+   "sections": 14,
+   "nodes": 146,
+   "images": 21,
+   "videos": 5,
+   "tables": 1,
+   "accordions": 15,
+   "paragraphs": 28,
+   "lists": 3,
+   "links": 34,
+   "controls": 10
+  }
+ }
+};
 
 const META = {
   cmp:   {zh:'充气泵',   en:'HyperFlow 60D',        cat:'越野硬核', styles:{
@@ -2326,7 +8249,8 @@ const ORDER = ['cmp','light','cam','steps'];
 const STYLES = ['a','b'];
 const SEC_LABEL = {
   showcase:'展示视频', overview:'综合卖点', features:'核心卖点', specs:'规格参数',
-  fitment:'车型适配', box:'包装清单', install:'安装指导', contact:'联系我们', faq:'常见问题', reviews:'用户评价'
+  fitment:'车型适配', box:'包装清单', install:'安装指导', contact:'联系我们', faq:'常见问题', reviews:'用户评价',
+  live:'原版版块'
 };
 
 let cur = ORDER[0], curStyle = 'a';
@@ -2603,6 +8527,98 @@ function reviewsHTML(d){
   </section>`;
 }
 
+/* ---------- 原版详情页版块全览（原版内容组件逐块对照） ---------- */
+const LIVE_TAGS = {p:'段落', li:'列表', img:'图片', video:'视频', table:'表格', acc:'折叠问答', link:'链接', ctrl:'控件', field:'字段'};
+function liveNode(n){
+  const t = n.t;
+  if(t==='head')  return `<h4 class="live-h">${esc(n.x)}</h4>`;
+  if(t==='p')     return `<p class="live-p">${esc(n.x)}</p>`;
+  if(t==='quote') return `<blockquote class="live-q">${esc(n.x)}</blockquote>`;
+  if(t==='img')   return `<figure class="live-img"><img src="${sz(n.src,700)}" alt="${esc(n.x||'')}" loading="lazy"><figcaption>${esc(n.x||'图片 / Image')}</figcaption></figure>`;
+  if(t==='video'){
+    const src = n.src||'';
+    let kind='MP4';
+    if(/vimeo/i.test(src)) kind='Vimeo';
+    else if(/youtu/i.test(src)) kind='YouTube';
+    else if(/shopify\.com\/videos/.test(src)) kind='Shopify MP4';
+    return `<div class="live-vid"><span class="live-vid-k">${kind}</span><a href="${esc(src)}" target="_blank" rel="noopener">${esc(src)}</a><span class="live-vid-tag">视频组件 · Video</span></div>`;
+  }
+  if(t==='table'){
+    const rows = n.rows||[];
+    if(!rows.length) return '';
+    return `<div class="tbl-wrap live-scroll"><table><thead><tr>${rows[0].map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead>
+      <tbody>${rows.slice(1).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  }
+  if(t==='acc')  return `<details class="live-acc"><summary>${esc(n.q)}</summary><p>${esc(n.a)}</p></details>`;
+  if(t==='link') return `<a class="live-link" href="${esc(n.href||'#')}" target="_blank" rel="noopener">${esc(n.x)}<span class="live-link-u">${esc(n.href||'')}</span></a>`;
+  if(t==='ctrl'){
+    const items=(n.items||[]).slice(0,60);
+    return `<div class="live-ctrl"><span class="live-ctrl-l">${esc(n.label||'控件')}</span><div class="chips">${items.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div></div>`;
+  }
+  if(t==='field')return `<div class="live-field"><span class="live-field-l">表单字段 · Field</span><span>${esc(n.x)}</span></div>`;
+  return '';
+}
+function liveBody(nodes, ownTitle){
+  let out='', buf=[];
+  const flush=()=>{ if(buf.length){ out += `<ul class="live-ul">${buf.map(x=>`<li class="live-li">${esc(x)}</li>`).join('')}</ul>`; buf=[]; } };
+  for(const n of nodes){
+    if(n.t==='li'){ buf.push(n.x); continue; }
+    flush();
+    if(n.t==='head' && n.lv<=2 && n.x===ownTitle) continue;  /* 避免版块标题在正文里重复 */
+    out += liveNode(n);
+  }
+  flush();
+  return out;
+}
+function liveGroup(g,i){
+  const c = g.counts||{};
+  const tags = Object.keys(LIVE_TAGS).filter(k=>c[k]).map(k=>`<span class="live-tag">${LIVE_TAGS[k]} ${c[k]}</span>`).join('');
+  const own = g.self ? '' : `<span class="live-gctx">承接上版标题：${esc(g.ctx||'')}</span>`;
+  return `<article class="live-g">
+    <header class="live-gh">
+      <span class="live-n">${String(i+1).padStart(2,'0')}</span>
+      <div class="live-gt"><h3>${esc(g.title||'（无标题版块）')}</h3>${own}</div>
+      <code class="live-sec">${esc(g.sec)}</code>
+      <div class="live-tags">${tags}</div>
+    </header>
+    <div class="live-body">${liveBody(g.nodes||[], g.own||'')}</div>
+  </article>`;
+}
+function liveHTML(d){
+  const L = (typeof LIVE!=='undefined' && LIVE) ? LIVE[cur] : null;
+  if(!L || !L.groups || !L.groups.length) return '';
+  const s = L.stats||{};
+  const toc = L.groups.map((g,i)=>`<tr>
+      <td class="live-toc-n">${String(i+1).padStart(2,'0')}</td>
+      <td>${esc(g.title||'（无标题版块）')}${g.self?'':'<span class="live-toc-sub">└ 承接</span>'}</td>
+      <td><code>${esc(g.sec)}</code></td>
+      <td class="live-toc-c">${(g.counts.p||0)} 段 · ${(g.counts.img||0)} 图 · ${(g.counts.video||0)} 视频 · ${(g.counts.table||0)} 表 · ${(g.counts.acc||0)} 问答</td>
+    </tr>`).join('');
+  return `<section class="sec" id="live">
+    <div class="sec-head">
+      <div class="kicker">Live page blocks · 原版版块</div>
+      <h2>原版详情页版块全览</h2>
+      <p class="lead">这里是 wolfbox.com 原版详情页上出现的<b>全部</b>版块与内容组件，按原版顺序排列，并标注原始 Shopify section id，便于 UI 逐块一一对应重新设计。文案保持线上英文原文，未做翻译。</p>
+    </div>
+    <div class="live-stats">
+      <div class="live-stat"><b>${s.sections||0}</b><span>原版版块</span></div>
+      <div class="live-stat"><b>${s.nodes||0}</b><span>内容块</span></div>
+      <div class="live-stat"><b>${s.images||0}</b><span>图片</span></div>
+      <div class="live-stat"><b>${s.videos||0}</b><span>视频</span></div>
+      <div class="live-stat"><b>${s.tables||0}</b><span>表格</span></div>
+      <div class="live-stat"><b>${s.accordions||0}</b><span>折叠问答</span></div>
+    </div>
+    <div class="live-tocwrap">
+      <h4 class="live-toc-h">版块索引 · Block index</h4>
+      <div class="tbl-wrap live-scroll"><table class="live-toc">
+        <thead><tr><th>#</th><th>原版版块</th><th>Section ID</th><th>内容构成</th></tr></thead>
+        <tbody>${toc}</tbody></table></div>
+    </div>
+    <div class="live-groups">${L.groups.map((g,i)=>liveGroup(g,i)).join('')}</div>
+    <p class="live-src">来源页：<a href="${esc(L.url||'')}" target="_blank" rel="noopener">${esc(L.url||'')}</a></p>
+  </section>`;
+}
+
 /* ---------- render ---------- */
 function renderMain(d){
   return {
@@ -2610,6 +8626,7 @@ function renderMain(d){
     showcase: showcaseHTML(d),
     rest: [overviewHTML(d), featuresHTML(d), specsHTML(d),
            fitmentHTML(d), boxHTML(d), installHTML(d), contactHTML(d), faqHTML(d), reviewsHTML(d),
+           liveHTML(d),
            newsletterHTML()].join('')
   };
 }
