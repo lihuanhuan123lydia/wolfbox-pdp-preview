@@ -255,6 +255,30 @@ html[data-theme="cam"][data-style="b"] .art-big::after{content:'';display:block;
 html[data-theme="steps"][data-style="b"] .art-big{font-weight:800;text-transform:none;letter-spacing:-.025em;line-height:1}
 html[data-theme="steps"][data-style="b"] .art-big::after{content:'';display:block;height:2px;width:110px;margin-top:16px;background:var(--accent2)}
 
+/* ============ 包装清单 What's in the box ============ */
+.box-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s16)}
+.box-item{background:var(--surface2);border:var(--linew) solid var(--line);border-radius:var(--radius-sm);
+  padding:18px 16px 16px;display:flex;flex-direction:column;gap:12px;min-height:132px;position:relative}
+.box-n{width:28px;height:28px;border-radius:var(--r-full);display:grid;place-items:center;flex:0 0 auto;
+  background:var(--surface);border:var(--linew) solid var(--line);
+  font:500 11px/1 var(--mono);letter-spacing:.06em;color:var(--accent)}
+.box-item b{font:600 15px/1.45 var(--body);color:var(--text);letter-spacing:0;flex:1 1 auto}
+.box-q{margin-top:auto;font:700 11px/1 var(--sci);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.box-variants{margin-top:var(--s24);border-top:var(--linew) solid var(--line);padding-top:var(--s16)}
+.box-vt{font:700 11px/1 var(--sci);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--s12)}
+.box-variants ul{list-style:none;margin:0;padding:0}
+.box-variants li{display:flex;gap:16px;align-items:baseline;padding:9px 0;border-top:var(--linew) solid var(--line)}
+.box-variants li:first-child{border-top:0}
+.box-variants li b{font:600 14px/1.5 var(--body);color:var(--text);min-width:min(42%,320px)}
+.box-variants li span{font:400 14px/1.5 var(--body);color:var(--muted)}
+.panel-note{font-size:13.5px;line-height:1.6;color:var(--muted);margin:0 0 12px}
+/* 风格 B：极简列表语言（发丝描边 / 直角） */
+html[data-style="b"] .box-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}
+html[data-style="b"] .box-item{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;
+  padding:16px 0 15px;min-height:0;gap:10px}
+html[data-style="b"] .box-n{width:auto;height:auto;border:0;border-radius:0;background:transparent;
+  font:500 11px/1 var(--mono);letter-spacing:.14em;color:var(--hl)}
+
 /* ============ sections ============ */
 .sec{margin:0 0 var(--secgap);scroll-margin-top:calc(var(--nav-h) + var(--embed-h) + 16px)}
 .sec-head{margin-bottom:20px}
@@ -583,6 +607,8 @@ footer.site-foot a{color:var(--accent)}
 }
 @media (max-width:1023px){
   :root{--secgap:56px}
+  .box-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  html[data-style="b"] .box-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .wrap{grid-template-columns:repeat(8,minmax(0,1fr));gap:20px}
   .maincol{grid-column:1/9;grid-row:1}
   .fullbg{grid-column:1/9;grid-row:3}
@@ -611,6 +637,10 @@ footer.site-foot a{color:var(--accent)}
   .switchbtn{right:14px;bottom:14px;padding:14px 16px;font-size:13px}
   .card{padding:18px}
   .c-points{grid-template-columns:1fr 1fr}
+  .box-grid,html[data-style="b"] .box-grid{grid-template-columns:1fr 1fr}
+  .box-item{min-height:116px;padding:14px 13px}
+  .box-variants li{flex-direction:column;gap:4px}
+  .box-variants li b{min-width:0}
   .price{font-size:27px}
   .contact{padding:22px}
   .sheet-card{padding:20px 16px 26px}
@@ -622,6 +652,8 @@ footer.site-foot a{color:var(--accent)}
 @media (max-width:479px){
   :root{--secgap:40px}
   .sec h2{font-size:22px}
+  .box-grid,html[data-style="b"] .box-grid{grid-template-columns:1fr}
+  .box-item{min-height:0}
   .toolbar-tag{display:none}
   .c-points{grid-template-columns:1fr}
   .newsletter{padding:24px 18px}
@@ -2294,7 +2326,7 @@ const ORDER = ['cmp','light','cam','steps'];
 const STYLES = ['a','b'];
 const SEC_LABEL = {
   showcase:'展示视频', overview:'综合卖点', features:'核心卖点', specs:'规格参数',
-  fitment:'车型适配', install:'安装指导', contact:'联系我们', faq:'常见问题', reviews:'用户评价'
+  fitment:'车型适配', box:'包装清单', install:'安装指导', contact:'联系我们', faq:'常见问题', reviews:'用户评价'
 };
 
 let cur = ORDER[0], curStyle = 'a';
@@ -2499,11 +2531,39 @@ function installHTML(d){
     <div class="inst">
       <ol class="steps">${(i.steps||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
       <div class="box-panel">
-        <h4>What's in the box</h4>
-        <div class="chips">${(i.box||[]).map(b=>`<span class="chip">${esc(b)}</span>`).join('')}</div>
+        <h4>Full installation guide</h4>
+        <p class="panel-note">官方图文教程，含拆装步骤、线束走位与安全注意事项。</p>
         ${i.guide?`<a class="guide-link" href="${esc(i.guide)}" target="_blank" rel="noopener">Open installation guide →</a>`:''}
       </div>
     </div>
+  </section>`;
+}
+function boxHTML(d){
+  const items = (d.install && d.install.box) || [];
+  if(!items.length) return '';
+  const rows = items.map((raw,i)=>{
+    const m = String(raw).match(/^(.*?)\s*[×x]\s*(\d+)\s*$/);
+    const name = m ? m[1].trim() : String(raw);
+    const qty = m ? m[2] : '';
+    return `<div class="box-item">
+      <span class="box-n">${String(i+1).padStart(2,'0')}</span>
+      <b>${esc(name)}</b>
+      ${qty?`<span class="box-q">× ${esc(qty)}</span>`:''}
+    </div>`;
+  }).join('');
+  /* 套装差异：仅在选项不是车型筛选时展示 */
+  const o = d.options;
+  const variants = (o.kind==='vehicle') ? [] : (o.items||[]).map(it=>({t:it.title,n:it.note})).filter(x=>x.n);
+  const vhtml = variants.length ? `<div class="box-variants">
+      <h4 class="box-vt">What's different per pack · 套装差异</h4>
+      <ul>${variants.map(v=>`<li><b>${esc(v.t)}</b><span>${esc(v.n)}</span></li>`).join('')}</ul>
+    </div>` : '';
+  return `<section class="sec" id="box">
+    <div class="sec-head"><div class="kicker">What's in the box</div>
+      <h2>包装清单</h2>
+      <p class="lead">开箱即用：下列配件随整机装在包装箱内，无需额外购买。</p></div>
+    <div class="box-grid">${rows}</div>
+    ${vhtml}
   </section>`;
 }
 function contactHTML(d){
@@ -2549,7 +2609,7 @@ function renderMain(d){
     gallery: galleryHTML(d),
     showcase: showcaseHTML(d),
     rest: [overviewHTML(d), featuresHTML(d), specsHTML(d),
-           fitmentHTML(d), installHTML(d), contactHTML(d), faqHTML(d), reviewsHTML(d),
+           fitmentHTML(d), boxHTML(d), installHTML(d), contactHTML(d), faqHTML(d), reviewsHTML(d),
            newsletterHTML()].join('')
   };
 }
