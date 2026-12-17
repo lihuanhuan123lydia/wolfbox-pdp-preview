@@ -222,8 +222,13 @@ a{color:inherit}
 .fullbg .sec{margin:0}
 .fullbg{background:var(--bg-soft);border-top:var(--linew) solid var(--line);border-bottom:var(--linew) solid var(--line)}
 .fullbg-in{max-width:none;margin:0;padding:40px 0}
-.sidecol{grid-column:9/13;grid-row:1/span 3;position:static;align-self:start;
-  max-height:none;overflow:visible;padding-right:0}
+.sidecol{grid-column:9/13;grid-row:1/span 3;position:sticky;
+  top:calc(var(--nav-h) + var(--embed-h) + 20px);align-self:start;
+  max-height:calc(100vh - var(--nav-h) - var(--embed-h) - 108px);
+  overflow-y:auto;overscroll-behavior:auto;padding-right:6px;scrollbar-width:thin}
+.sidecol::-webkit-scrollbar{width:6px}
+.sidecol::-webkit-scrollbar-thumb{background:var(--surface3);border-radius:99px}
+.sidecol::-webkit-scrollbar-track{background:transparent}
 
 /* ===== style B：扁平编辑 / 仪表语言（直角 · 发丝线 · 无阴影 · 编号 · 紧凑） ===== */
 html[data-style="b"] .maincol{counter-reset:sec}
@@ -495,7 +500,8 @@ html[data-theme="steps"] .contact h3,html[data-theme="cmp"] .contact h3{text-tra
 .newsletter .sub-form input::placeholder{color:rgba(255,255,255,.4)}
 
 /* ============ right card ============ */
-.card{background:var(--surface);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);position:relative}
+.card{background:var(--surface);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);position:relative;
+  overflow:hidden;overflow:clip}
 .c-eyebrow{font:500 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
 .c-title{font-family:var(--display);font-weight:700;font-size:26px;line-height:1.12;margin:11px 0 0}
 html[data-theme="light"] .c-title{font-weight:600}
@@ -548,7 +554,8 @@ html[data-theme="steps"] .c-title,html[data-theme="cmp"] .c-title{text-transform
 .veh-chip:hover{color:var(--text)}
 .veh-chip.on{border-color:var(--wb-primary);color:var(--wb-primary);background:color-mix(in srgb,var(--wb-primary) 8%,transparent)}
 
-.cta{margin-top:18px;display:flex;flex-direction:column;gap:9px}
+.cta{margin-top:18px;display:flex;flex-direction:column;gap:9px;position:sticky;bottom:0;z-index:4;
+  padding:10px 0 2px;background:var(--surface);box-shadow:0 -16px 22px -18px rgba(0,0,0,.38)}
 .cta .btn{width:100%;min-height:48px;font-size:14px}
 .trust{display:flex;flex-direction:column;gap:8px;margin-top:16px}
 .trust div{display:flex;align-items:flex-start;gap:9px;font-size:12.5px;color:var(--muted);line-height:1.45}
