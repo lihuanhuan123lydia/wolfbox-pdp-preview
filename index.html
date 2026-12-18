@@ -1006,8 +1006,7 @@ html[data-style="b"] .newsletter{border:0}
   .fullbg{grid-column:1;grid-row:2;max-width:var(--content-max);margin-inline:auto;width:100%}
   .maincol-b{grid-column:1;grid-row:3;max-width:var(--content-max);margin-inline:auto;width:100%}
   .sidecol{grid-column:2;grid-row:1/span 3;align-self:stretch;background:var(--rail-bg);
-    position:relative;max-height:none;overflow:visible;padding:0;
-    border-left:1px solid color-mix(in srgb,var(--text) 24%,transparent)}   /* r22：左右栏竖线加深，便于看清两栏各自可滚动 */
+    position:relative;max-height:none;overflow:visible;padding:0}
   .card{position:sticky;top:calc(var(--nav-h) + var(--embed-h) + 14px);
     max-height:calc(100vh - var(--nav-h) - var(--embed-h) - 28px);
     overflow-y:auto;overflow-x:hidden;overscroll-behavior:auto;scrollbar-width:thin;
@@ -1016,6 +1015,12 @@ html[data-style="b"] .newsletter{border:0}
     padding:14px 0 12px;margin-bottom:0}
   .toolbar-in,.wbnav-in,.secnav-row{max-width:var(--content-max);
     margin-left:max(0px,calc((100% - var(--rail-w) - var(--content-max))/2));margin-right:auto}
+  /* r25：竖线落在「左栏盒子右缘 ↔ 右栏左缘」的中点，不再贴着右侧版块，两侧都留出呼吸空间
+     几何：左栏盒子右缘 = (栏宽 + 内容宽)/2，右栏左缘 = 视口宽 - 右栏宽
+           间隙 G = (100vw - rail-w + colgap - content-max)/2 → 中点偏移 = -G/2 = -(...)/4 */
+  .sidecol::before{content:"";position:absolute;top:0;bottom:0;
+    left:calc(-1 * ((100vw - var(--rail-w) + var(--colgap) - var(--content-max)) / 4));width:1px;
+    background:color-mix(in srgb,var(--text) 24%,transparent)}
 }
 
 /* ================= r18 · PC / 移动端预览切换 ================= */
