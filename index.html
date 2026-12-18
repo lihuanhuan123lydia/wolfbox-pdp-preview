@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="cmp" data-style="a">
+<html lang="zh-CN" data-theme="cmp" data-style="a" data-view="pc">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -555,7 +555,7 @@ html[data-theme="steps"] .c-title,html[data-theme="cmp"] .c-title{text-transform
 
 .cta{margin-top:18px;display:flex;flex-direction:column;gap:9px;position:sticky;bottom:0;z-index:4;
   padding:14px 0 10px;background:var(--surface);box-shadow:none}
-html[data-style="b"] .cta{background:var(--bg)}
+html[data-style="b"] .cta{background:var(--surface)}   /* r17：加购条白底，与右栏一致 */
 .cta .btn{width:100%;min-height:48px;font-size:14px}
 .trust{display:flex;flex-direction:column;gap:8px;margin-top:16px}
 .trust div{display:flex;align-items:flex-start;gap:9px;font-size:12.5px;color:var(--muted);line-height:1.45}
@@ -1000,8 +1000,8 @@ html[data-style="b"] .newsletter{border:0}
 @media (min-width:1024px){
   :root{--rail-w:clamp(360px,32vw,460px);
     --content-max:min(792px,calc(100vw - var(--rail-w) - 48px));
-    --rail-bg:var(--surface)}
-  html[data-style="b"]{--rail-bg:var(--bg)}
+    --rail-bg:#FFFFFF}   /* r17：右栏统一白底 */
+  html[data-style="b"]{--rail-bg:#FFFFFF}   /* r17：B 版右栏也白底 */
   .wrap{max-width:none;margin:0;padding:32px 0 80px;
     grid-template-columns:minmax(0,1fr) var(--rail-w);gap:0 var(--colgap)}
   .maincol{grid-column:1;grid-row:1;max-width:var(--content-max);margin-inline:auto;width:100%}
@@ -1015,8 +1015,43 @@ html[data-style="b"] .newsletter{border:0}
     padding:0 22px 0 0;background:transparent;border:0;border-radius:0;box-shadow:none}
   .cta{background:var(--rail-bg);box-shadow:0 -16px 22px -18px rgba(0,0,0,.55);
     padding:14px 0 12px;margin-bottom:0}
+  html[data-style="b"] .cta{background:var(--rail-bg)}   /* r17：B 版吸底条同样白底 */
   .toolbar-in,.wbnav-in,.secnav-row{max-width:var(--content-max);
     margin-left:max(0px,calc((100% - var(--rail-w) - var(--content-max))/2));margin-right:auto}
+}
+
+/* ================= r18 · PC / 移动端预览切换 ================= */
+/* 导航最右侧：PC / 移动端 设备切换（黑色 WOLFBOX 导航内） */
+.devtoggle{display:flex;align-items:center;gap:2px;height:30px;padding:3px;border-radius:999px;
+  background:rgba(255,255,255,.10);flex:0 0 auto}
+.devtoggle button{border:0;background:transparent;color:rgba(255,255,255,.72);cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 11px;border-radius:999px;
+  font:600 10.5px/1 var(--sci);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.devtoggle button svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.7;
+  stroke-linecap:round;stroke-linejoin:round}
+.devtoggle button:hover{color:#fff}
+.devtoggle button.on{background:var(--wb-primary);color:#fff}
+/* r19：设备切换钉在黑色导航的屏幕最右端（与 A/B 按钮上下对齐） */
+.wbnav .devtoggle{position:absolute;right:var(--gutter);top:50%;transform:translateY(-50%);z-index:3}
+@media (max-width:900px){ .devtoggle button{padding:0 8px} .devtoggle .lbl{display:none} }
+/* 移动端预览舞台：iPhone SE 375×667 真实比例 */
+.phone-stage{display:none}
+html[data-view="mobile"] .phone-stage{display:flex;flex-direction:column;align-items:center;gap:16px;
+  padding:26px 0 70px}
+html[data-view="mobile"] .secnav-wrap,html[data-view="mobile"] .wrap,
+html[data-view="mobile"] footer.site-foot,html[data-view="mobile"] .quicknav,
+html[data-view="mobile"] .switchbtn{display:none}
+.phone{background:#0B0C0E;border-radius:44px;padding:13px;position:relative;
+  box-shadow:0 30px 70px rgba(0,0,0,.38),0 0 0 2px #33363C}
+.phone-screen{width:375px;height:667px;border-radius:32px;overflow:hidden;background:#fff}
+.phone-screen iframe{display:block;width:375px;height:667px;border:0}
+.phone-cap{margin:0;font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+/* iframe 内页（?preview=mobile）：隐藏外层预览工具条与设备切换按钮 */
+html[data-preview="mobile"] .toolbar{display:none}
+html[data-preview="mobile"] .devtoggle{display:none}
+/* r18：桌面端 A/B 切换按钮钉在导航行最右端 */
+@media (min-width:1024px){
+  .secnav-wrap .seg{position:absolute;right:var(--gutter);top:50%;transform:translateY(-50%);z-index:3}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -1125,6 +1160,10 @@ html[data-style="b"] .newsletter{border:0}
       <button class="wb-ico" aria-label="购物袋"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9.2 8V6.6a2.8 2.8 0 015.6 0V8"/></svg></button>
     </div>
   </div>
+  <div class="devtoggle" id="devToggle" title="切换 PC / 移动端预览">
+    <button data-view="pc" class="on" aria-label="PC 预览"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span class="lbl">PC</span></button>
+    <button data-view="mobile" aria-label="移动端预览"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.6 18.6h2.8"/></svg><span class="lbl">移动端</span></button>
+  </div>
 </header>
 
 <div class="secnav-wrap">
@@ -1140,6 +1179,15 @@ html[data-style="b"] .newsletter{border:0}
   <div class="maincol-b" id="maincolB"></div>
   <aside class="sidecol" id="sidecol"></aside>
 </main>
+
+<div class="phone-stage" id="phoneStage" hidden>
+  <div class="phone">
+    <div class="phone-screen">
+      <iframe id="phoneFrame" title="移动端预览 · iPhone SE 375×667"></iframe>
+    </div>
+  </div>
+  <p class="phone-cap">移动端预览 · iPhone SE · 375 × 667</p>
+</div>
 
 <footer class="site-foot">
   模板预览 · 四个品类 × 每类两套 UI 风格（共 8 套） · 文案与参数取自 wolfbox.com 实时商品页 ·
@@ -8640,6 +8688,11 @@ const SEC_LABEL = {
 };
 
 let cur = ORDER[0], curStyle = 'a';
+/* r18：URL 参数 —— ?preview=mobile&theme=cmp&style=b（iframe 内页用它决定初始态） */
+const QS = new URLSearchParams(location.search);
+if(QS.get('preview') === 'mobile') document.documentElement.dataset.preview = 'mobile';
+if(QS.get('theme') && PAYLOAD[QS.get('theme')]) cur = QS.get('theme');
+if(QS.get('style') === 'a' || QS.get('style') === 'b') curStyle = QS.get('style');
 const $ = s => document.querySelector(s);
 const money = n => '$' + Number(n).toFixed(2);
 const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -9629,6 +9682,7 @@ function render(){
   bind();
   initMotion();
   moveInd();
+  if(document.documentElement.dataset.view === 'mobile') syncFrame();
   window.scrollTo({top:0,behavior:'auto'});
 }
 
@@ -9856,6 +9910,20 @@ $('#pvList').addEventListener('click', e=>{
 });
 $('#pvClose').onclick = ()=>{ $('#pvSheet').hidden = true; };
 $('#pvSheet').onclick = e=>{ if(e.target.id==='pvSheet') $('#pvSheet').hidden = true; };
+/* r18：PC / 移动端预览切换 —— 移动端用 iPhone SE（375×667）真实比例，iframe 内部按 375px 视口渲染 */
+function frameBase(){ return location.href.split('#')[0].split('?')[0]; }
+function syncFrame(){
+  const f=$('#phoneFrame'); if(!f) return;
+  const url = frameBase()+'?preview=mobile&theme='+cur+'&style='+curStyle;
+  if(f.getAttribute('src') !== url) f.setAttribute('src', url);
+}
+function setView(v){
+  document.documentElement.dataset.view = v;
+  document.querySelectorAll('#devToggle button').forEach(b=>b.classList.toggle('on', b.dataset.view === v));
+  const st=$('#phoneStage');
+  if(v === 'mobile'){ st.hidden = false; syncFrame(); } else { st.hidden = true; }
+}
+document.querySelectorAll('#devToggle button').forEach(b=>b.onclick = ()=>setView(b.dataset.view));
 
 window.addEventListener('resize', moveInd);
 render();
