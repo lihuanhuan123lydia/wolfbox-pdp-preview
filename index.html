@@ -163,9 +163,9 @@ a{color:inherit}
   display:flex;align-items:center;gap:14px}
 .toolbar-tag{font:700 10px/1 var(--sci);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
   padding:6px 9px;border:var(--linew) solid var(--line);border-radius:var(--r-xs);white-space:nowrap}
-.switcher{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none;padding:2px}
+.switcher{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none;padding:2px 0}  /* r21：去掉左右内边距，4 个产品标签完整可见 */
 .switcher::-webkit-scrollbar{display:none}
-.tab{background:transparent;border:0;border-radius:var(--r-full);padding:7px 14px;cursor:pointer;
+.tab{background:transparent;border:0;border-radius:var(--r-full);padding:7px 12px;cursor:pointer;
   color:var(--muted);display:flex;flex-direction:column;gap:2px;line-height:1.1;white-space:nowrap;transition:.2s}
 .tab b{font-size:12.5px;font-weight:600;color:var(--text)}
 .tab span{font:500 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;opacity:.72}
@@ -554,8 +554,7 @@ html[data-theme="steps"] .c-title,html[data-theme="cmp"] .c-title{text-transform
 .veh-chip.on{border-color:var(--wb-primary);color:var(--wb-primary);background:color-mix(in srgb,var(--wb-primary) 8%,transparent)}
 
 .cta{margin-top:18px;display:flex;flex-direction:column;gap:9px;position:sticky;bottom:0;z-index:4;
-  padding:14px 0 10px;background:var(--surface);box-shadow:none}
-html[data-style="b"] .cta{background:var(--surface)}   /* r17：加购条白底，与右栏一致 */
+  padding:14px 0 10px;background:var(--bg);box-shadow:none}   /* r20：加购条随页面底色 */
 .cta .btn{width:100%;min-height:48px;font-size:14px}
 .trust{display:flex;flex-direction:column;gap:8px;margin-top:16px}
 .trust div{display:flex;align-items:flex-start;gap:9px;font-size:12.5px;color:var(--muted);line-height:1.45}
@@ -1000,22 +999,21 @@ html[data-style="b"] .newsletter{border:0}
 @media (min-width:1024px){
   :root{--rail-w:clamp(360px,32vw,460px);
     --content-max:min(792px,calc(100vw - var(--rail-w) - 48px));
-    --rail-bg:#FFFFFF}   /* r17：右栏统一白底 */
-  html[data-style="b"]{--rail-bg:#FFFFFF}   /* r17：B 版右栏也白底 */
+    --rail-bg:var(--bg)}   /* r20：右栏底色 = 页面底色，不再叠白色 */
   .wrap{max-width:none;margin:0;padding:32px 0 80px;
     grid-template-columns:minmax(0,1fr) var(--rail-w);gap:0 var(--colgap)}
   .maincol{grid-column:1;grid-row:1;max-width:var(--content-max);margin-inline:auto;width:100%}
   .fullbg{grid-column:1;grid-row:2;max-width:var(--content-max);margin-inline:auto;width:100%}
   .maincol-b{grid-column:1;grid-row:3;max-width:var(--content-max);margin-inline:auto;width:100%}
   .sidecol{grid-column:2;grid-row:1/span 3;align-self:stretch;background:var(--rail-bg);
-    position:relative;max-height:none;overflow:visible;padding:0}
+    position:relative;max-height:none;overflow:visible;padding:0;
+    border-left:1px solid color-mix(in srgb,var(--text) 24%,transparent)}   /* r22：左右栏竖线加深，便于看清两栏各自可滚动 */
   .card{position:sticky;top:calc(var(--nav-h) + var(--embed-h) + 14px);
     max-height:calc(100vh - var(--nav-h) - var(--embed-h) - 28px);
     overflow-y:auto;overflow-x:hidden;overscroll-behavior:auto;scrollbar-width:thin;
     padding:0 22px 0 0;background:transparent;border:0;border-radius:0;box-shadow:none}
   .cta{background:var(--rail-bg);box-shadow:0 -16px 22px -18px rgba(0,0,0,.55);
     padding:14px 0 12px;margin-bottom:0}
-  html[data-style="b"] .cta{background:var(--rail-bg)}   /* r17：B 版吸底条同样白底 */
   .toolbar-in,.wbnav-in,.secnav-row{max-width:var(--content-max);
     margin-left:max(0px,calc((100% - var(--rail-w) - var(--content-max))/2));margin-right:auto}
 }
@@ -1031,8 +1029,17 @@ html[data-style="b"] .newsletter{border:0}
   stroke-linecap:round;stroke-linejoin:round}
 .devtoggle button:hover{color:#fff}
 .devtoggle button.on{background:var(--wb-primary);color:#fff}
-/* r19：设备切换钉在黑色导航的屏幕最右端（与 A/B 按钮上下对齐） */
-.wbnav .devtoggle{position:absolute;right:var(--gutter);top:50%;transform:translateY(-50%);z-index:3}
+/* r20：导航右端容器 = 设备切换（+ 移动端预览时的 A/B 切换），整组钉在屏幕最右端 */
+.navright{position:absolute;right:var(--gutter);top:50%;transform:translateY(-50%);
+  display:flex;align-items:center;gap:10px;z-index:3}
+.wbnav .seg{height:30px;background:rgba(255,255,255,.10);border-radius:999px}
+.wbnav .seg button{line-height:30px;padding:0 14px;color:rgba(255,255,255,.72);font-size:10.5px}
+.wbnav .seg button:hover{color:#fff}
+.wbnav .seg button.on{background:var(--wb-primary);color:#fff}
+/* r20：顶部风格说明文字钉在最右侧，把整条宽度让给切换产品按钮 */
+@media (min-width:1024px){
+  .themetag{position:absolute;right:var(--gutter);top:50%;transform:translateY(-50%);z-index:2}
+}
 @media (max-width:900px){ .devtoggle button{padding:0 8px} .devtoggle .lbl{display:none} }
 /* 移动端预览舞台：iPhone SE 375×667 真实比例 */
 .phone-stage{display:none}
@@ -1046,9 +1053,10 @@ html[data-view="mobile"] .switchbtn{display:none}
 .phone-screen{width:375px;height:667px;border-radius:32px;overflow:hidden;background:#fff}
 .phone-screen iframe{display:block;width:375px;height:667px;border:0}
 .phone-cap{margin:0;font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-/* iframe 内页（?preview=mobile）：隐藏外层预览工具条与设备切换按钮 */
+/* iframe 内页（?preview=mobile）：隐藏外层预览工具条、设备切换与页内 A/B（改由外层导航控制） */
 html[data-preview="mobile"] .toolbar{display:none}
 html[data-preview="mobile"] .devtoggle{display:none}
+html[data-preview="mobile"] .secnav-wrap{display:none}
 /* r18：桌面端 A/B 切换按钮钉在导航行最右端 */
 @media (min-width:1024px){
   .secnav-wrap .seg{position:absolute;right:var(--gutter);top:50%;transform:translateY(-50%);z-index:3}
@@ -1160,9 +1168,11 @@ html[data-preview="mobile"] .devtoggle{display:none}
       <button class="wb-ico" aria-label="购物袋"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9.2 8V6.6a2.8 2.8 0 015.6 0V8"/></svg></button>
     </div>
   </div>
+  <div class="navright" id="navright">
   <div class="devtoggle" id="devToggle" title="切换 PC / 移动端预览">
     <button data-view="pc" class="on" aria-label="PC 预览"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span class="lbl">PC</span></button>
     <button data-view="mobile" aria-label="移动端预览"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.6 18.6h2.8"/></svg><span class="lbl">移动端</span></button>
+  </div>
   </div>
 </header>
 
@@ -8886,7 +8896,7 @@ function fitmentHTML(d){
       ${f.note?`<p class="lead">${esc(f.note)}</p>`:''}</div>
     <div class="tbl-wrap"><table><thead><tr>${f.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead>
       <tbody>${f.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-    ${fuseFitment()}
+    <!-- r20：车型适配只保留上方主表；原版重复的年份下拉 / 说明 / 第二份表已移除 -->
   </section>`;
 }
 function installHTML(d){
@@ -9382,25 +9392,6 @@ function fuseFaq(d){
     items:items.map(n=>`<div class="faq-item"><button class="faq-q">${esc(n.q)}<span class="plus">+</span></button><div class="faq-a">${fuseMd(n.a)}</div></div>`).join(''),
     extras:extras
   };
-}
-function fuseFitment(){
-  const F=FUSE&&FUSE.zones.fitment; if(!F) return '';
-  const notes=[], tables=[], chips=[], texts=[];
-  for(const b of F.blocks){
-    if(b.paras) notes.push.apply(notes,b.paras);
-    if(b.chips) chips.push.apply(chips,b.chips);
-    if(b.note) texts.push(b.note);
-    for(const n of b.nodes){
-      if(n.t==='p') notes.push(n.x);
-      else if(n.t==='table') tables.push(n);
-    }
-  }
-  if(!notes.length && !tables.length && !chips.length && !texts.length) return '';
-  return `<div class="fuse">
-    ${chips.length?`<div class="chips fuse-chips">${chips.map(c=>`<span class="chip">${esc(c)}</span>`).join('')}</div>`:''}
-    ${notes.length?`<ul class="fuse-notes">${notes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
-    ${tables.map(t=>fuseTable(t.rows)).join('')}
-    ${texts.map(t=>`<p class="fuse-note">${esc(t)}</p>`).join('')}</div>`;
 }
 function fuseBox(){
   const F=FUSE&&FUSE.zones.box; if(!F) return '';
@@ -9920,8 +9911,16 @@ function syncFrame(){
 function setView(v){
   document.documentElement.dataset.view = v;
   document.querySelectorAll('#devToggle button').forEach(b=>b.classList.toggle('on', b.dataset.view === v));
+  placeSeg(v);
   const st=$('#phoneStage');
   if(v === 'mobile'){ st.hidden = false; syncFrame(); } else { st.hidden = true; }
+}
+/* r20：移动端预览时 A/B 切换搬到顶部黑色导航，不占用手机预览画面 */
+function placeSeg(v){
+  const seg=$('#stylebar'), row=document.querySelector('.secnav-row'), navright=$('#navright');
+  if(!seg||!row||!navright) return;
+  if(v === 'mobile'){ if(seg.parentElement!==navright) navright.insertBefore(seg, navright.firstChild); }
+  else { if(seg.parentElement!==row) row.appendChild(seg); }
 }
 document.querySelectorAll('#devToggle button').forEach(b=>b.onclick = ()=>setView(b.dataset.view));
 
